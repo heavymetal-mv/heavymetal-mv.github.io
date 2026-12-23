@@ -809,8 +809,12 @@ html[lang="en"] .tl-row.sel .tl-n::after{content:"selected"}
 .atile.has-cover::before{content:"";display:block;position:absolute;inset:0;width:auto;aspect-ratio:auto;right:0;top:0;border-radius:0;box-shadow:none;opacity:1;z-index:1;background:linear-gradient(180deg,transparent 38%,rgba(0,0,0,.9) 82%)}
 .atile.has-cover > :not(.at-cv){z-index:2}
 .atile.has-cover::after{z-index:3}
-.alb-cover{display:grid;grid-template-columns:120px 1fr;align-items:end;gap:12px;color:#c9b98a;font-size:.84rem;font-weight:700;margin-bottom:4px}
-.alb-cover img{width:120px;height:120px;object-fit:cover;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.alb-cover-row{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:start}
+.alb-cover img{display:block;width:132px;height:132px;object-fit:cover;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.alb-cover-side{display:grid;gap:10px;min-width:0}
+.alb-cover-side .alb-top{flex-direction:column;gap:2px}
+.alb-cover-side .alb-acts{flex-direction:column;align-items:stretch}
+.alb-cover-side .alb-acts .btn,.alb-cover-side .alb-acts .heard{text-align:center;justify-content:center}
 .atile.is-heard::after{content:"✓";position:absolute;top:8px;left:8px;font-weight:900;font-size:.85rem;color:#0d0d0d;background:var(--c10);border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
 .atile.flash{animation:pflash 1.6s ease-out}
 html.big .atile{aspect-ratio:auto;min-height:150px}
@@ -3420,17 +3424,25 @@ function albDetail(a) {
   const desc = el("p", "alb-d", d ? T(...d.s) : T(dj, de));
   const acts = el("div", "alb-acts"); const hb = heardBtn(key);
   hb.addEventListener("click", () => { document.querySelectorAll(`.atile[data-s="${albSlug(a)}"]`).forEach(t => t.classList.toggle("is-heard", !!HEARD[key])); });
-  acts.append(play(el("a", "btn small", T("聴く", "Listen")), `${art} ${ttl} album`), hb);
+  // listen buttons side by side: Apple Music (with its official artwork) and the service picked in "▶ Play on"
+  const cv = coverOf(a), svcSel = $("#svcSel"), svcName = svcSel ? svcSel.options[svcSel.selectedIndex].textContent : "";
+  const other = play(el("a", "btn small" + (cv ? " steel" : ""), cv ? T(`${svcName}で聴く`, `Listen on ${svcName}`) : T("聴く", "Listen")), `${art} ${ttl} album`);
+  if (cv && svcSel && svcSel.value !== "apple") {
+    const am = el("a", "btn small", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, other, hb);
+  } else if (cv) { const am = el("a", "btn small", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, hb); }
+  else acts.append(other, hb);
   const meta = el("div", "alb-meta");
   const gl = el("a", "pgenre", gName(byId[gid])); gl.prepend(gIcon(gid)); gl.href = "#tree"; gl.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); closeAlbum(); selectGenre(gid, true); }); meta.append(gl);
   if (rs) meta.append(el("span", "alb-rs", T(`Rolling Stone ${rs}位`, `Rolling Stone No. ${rs}`)));
   const bk = bandByName[art] ? "#b-" + bslug(art) : SOLO_P[art] ? "#p-" + SOLO_P[art] : null;
   if (bk) { const bl = el("a", "alb-band", T(SOLO_P[art] ? "人物辞典で見る" : "バンド辞典で見る", SOLO_P[art] ? "See in Who's Who" : "See the band")); bl.href = bk; bl.addEventListener("click", () => closeAlbum(true)); meta.append(bl); }
   meta.append(ext(el("a", "alb-wiki", T("Wikipediaで調べる ↗", "Look up on Wikipedia ↗")), `https://${LANG === "en" ? "en" : "ja"}.wikipedia.org/w/index.php?search=${encodeURIComponent(art + " " + ttl)}`));
-  { const c = coverOf(a); if (c) { const fig = el("a", "alb-cover"); fig.href = c.url; fig.target = "_blank"; fig.rel = "noopener";
-    const im = new Image(); im.src = c.img.replace("600x600bb", "400x400bb"); im.alt = `${ttl} / ${art}`; im.referrerPolicy = "no-referrer"; im.onerror = () => fig.remove();
-    fig.append(im, el("span", null, T("Apple Musicで開く ↗", "Open in Apple Music ↗"))); wrap.append(fig); } }
-  wrap.append(top, desc, acts, meta);
+  if (cv) {
+    const row = el("div", "alb-cover-row"), fig = el("a", "alb-cover"); fig.href = cv.url; fig.target = "_blank"; fig.rel = "noopener"; fig.setAttribute("aria-label", T("Apple Musicで開く", "Open in Apple Music"));
+    const im = new Image(); im.src = cv.img.replace("600x600bb", "400x400bb"); im.alt = `${ttl} / ${art}`; im.referrerPolicy = "no-referrer"; im.onerror = () => fig.remove(); fig.append(im);
+    const side = el("div", "alb-cover-side"); side.append(top, acts); row.append(fig, side);
+    wrap.append(row, desc, meta);
+  } else wrap.append(top, desc, acts, meta);
   const dl = el("dl", "alb-dl");
   if (d) {
     [["bg", "背景", "Background"], ["hl", "聴きどころ", "What to listen for"], ["pos", "歴史的な位置", "Place in history"]].forEach(([k, j, e]) => { if (d[k]) dl.append(el("dt", null, T(j, e)), el("dd", null, T(...d[k]))); });
