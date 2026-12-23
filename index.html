@@ -2619,14 +2619,10 @@ function wrapLines(ctx, text, maxW) {
   if (line.trim()) out.push(line.trim()); return out;
 }
 async function resultImage(top, user) {
-  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+  const W = 1080; let H = 1350; const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
   // The page's Japanese web fonts arrive in pieces (only the characters the page shows), so a canvas drawn with them
   // mixes in fallback glyphs and the lines look misaligned. System fonts cover every character, so the image uses them.
   const disp = `"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif`;
-  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#3a3d42"); g.addColorStop(.5, "#1c1e21"); g.addColorStop(1, "#2b2e33"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.strokeStyle = "rgba(255,255,255,.035)"; x.lineWidth = 2; for (let i = -H; i < W; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + H, H); x.stroke(); }
-  x.strokeStyle = "#5b6068"; x.lineWidth = 6; x.strokeRect(40, 40, W - 80, H - 80);
-  [[70, 70], [W - 70, 70], [70, H - 70], [W - 70, H - 70]].forEach(([cx, cy]) => { const r = x.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, 14); r.addColorStop(0, "#d8dce0"); r.addColorStop(1, "#4a4e54"); x.fillStyle = r; x.beginPath(); x.arc(cx, cy, 13, 0, 7); x.fill(); });
   // lay out every line first, then centre the block between the frame's top and the footer
   x.textAlign = "center";
   // each row: its line height (lh) and the space after it (gap)
@@ -2645,7 +2641,14 @@ async function resultImage(top, user) {
   if (L) { add(T("入門の3曲", "Three songs to start"), `700 30px ${disp}`, C.forge || "#ff6a13", 42, 10);
     L.s.forEach(([ar, ti], k) => { x.font = `400 32px ${disp}`; let line = `${k + 1}. ${flag(ar)}${T(`${ar}「${ti}」`, `${ar} – "${ti}"`)}`; while (x.measureText(line).width > W - 200 && line.length > 8) line = line.slice(0, -2) + "…"; add(line, `400 32px ${disp}`, "#e8e4dc", 48, k === 2 ? 40 : 0); }); }
   add(T(`次点：${gName(top[1].g)}／${gName(top[2].g)}`, `Close behind: ${gName(top[1].g)} / ${gName(top[2].g)}`), `400 32px ${disp}`, "#aeb4bb", 44, 0);
-  const total = rows.reduce((a, r) => a + r.lh + r.gap, 0), topY = 120, bottomY = H - 220;
+  const total = rows.reduce((a, r) => a + r.lh + r.gap, 0), topY = 120;
+  // grow the canvas when the text is long, so nothing runs into the footer
+  H = Math.max(1350, Math.ceil(topY + total + 60 + 220)); cv.height = H; x.textAlign = "center";
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#3a3d42"); g.addColorStop(.5, "#1c1e21"); g.addColorStop(1, "#2b2e33"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "rgba(255,255,255,.035)"; x.lineWidth = 2; for (let i = -H; i < W; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + H, H); x.stroke(); }
+  x.strokeStyle = "#5b6068"; x.lineWidth = 6; x.strokeRect(40, 40, W - 80, H - 80);
+  [[70, 70], [W - 70, 70], [70, H - 70], [W - 70, H - 70]].forEach(([cx, cy]) => { const r = x.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, 14); r.addColorStop(0, "#d8dce0"); r.addColorStop(1, "#4a4e54"); x.fillStyle = r; x.beginPath(); x.arc(cx, cy, 13, 0, 7); x.fill(); });
+  const bottomY = H - 220;
   let y = topY + Math.max(0, (bottomY - topY - total) / 2);
   const cText = (t, yy) => { x.textAlign = "left"; x.fillText(t, (W - x.measureText(t).width) / 2, yy); };
   rows.forEach(r => {
@@ -2675,7 +2678,7 @@ async function resultImage(top, user) {
 }
 
 /* ---------- share a result ---------- */
-const PAGE_URL = "https://claude.ai/artifact/DV7Ea7YmvKdAyVFUfMVVPy";
+const PAGE_URL = "https://heavymetal-mv.github.io/";
 function shareBox(text, tag) {
   const box = el("div", "share"), lb = el("p", "label", "Share"); lb.append(el("i", null, T("結果をシェアして、友だちにも診断してもらう", "share it and get your friends to take the test")));
   const row = el("div", "field"), full = `${text} ${tag}\n${PAGE_URL}`;
@@ -4033,7 +4036,7 @@ function calLink() {
   const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + add, 11, 0)), e = new Date(d.getTime() + 30 * 60e3);
   const f = x => x.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const q = new URLSearchParams({ action: "TEMPLATE", text: T("今週の1枚（ヘヴィメタル・マルチバース）", "This week's album – Heavy Metal Multiverse"),
-    details: T("今週の1枚と今週のジャンルが更新されました。\nhttps://claude.ai/artifact/DV7Ea7YmvKdAyVFUfMVVPy", "This week's album and genre are up.\nhttps://claude.ai/artifact/DV7Ea7YmvKdAyVFUfMVVPy"),
+    details: T("今週の1枚と今週のジャンルが更新されました。\nhttps://heavymetal-mv.github.io/", "This week's album and genre are up.\nhttps://heavymetal-mv.github.io/"),
     dates: f(d) + "/" + f(e), recur: "RRULE:FREQ=WEEKLY;BYDAY=MO" });
   return "https://calendar.google.com/calendar/render?" + q.toString();
 }
