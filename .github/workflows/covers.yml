@@ -1,8 +1,8 @@
 name: Album covers
 on:
   workflow_dispatch:
-  push:
-    paths: [index.html]
+  schedule:
+    - cron: "17 18 * * *"
 permissions:
   contents: write
 concurrency: covers
