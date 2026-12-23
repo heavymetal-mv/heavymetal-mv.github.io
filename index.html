@@ -850,6 +850,11 @@ html.big .atile{aspect-ratio:auto;min-height:150px}
 .history-sec .era.chron:nth-of-type(1){--ec:var(--c70)} .history-sec .era.chron:nth-of-type(2){--ec:var(--c80)} .history-sec .era.chron:nth-of-type(3){--ec:var(--c90)}
 .history-sec .era.chron:nth-of-type(4){--ec:var(--c00)} .history-sec .era.chron:nth-of-type(5){--ec:var(--c10)} .history-sec .era.chron:nth-of-type(6){--ec:#e0607e}
 @media (max-width:680px){.era.chron{padding:24px 16px 30px 44px}.era.chron::before{left:16px}.era.chron::after{left:8px;top:28px}.era.chron .yr b{font-size:2.6rem}}
+.era-photo{margin:0 0 4px;display:grid;gap:6px}
+.era-photo img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:3px;filter:saturate(.85) contrast(1.05);box-shadow:0 6px 18px rgba(0,0,0,.5);border-top:3px solid var(--ec,#ff6a13)}
+.era-photo figcaption{font-size:.8rem;color:#b9b3a8;line-height:1.5}
+.era-photo figcaption small{font-size:.72rem;color:#8f897f}
+.era-photo figcaption a{color:#b9b3a8}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -2809,6 +2814,16 @@ const ERA_TOP = [
   [["Crossfaith","We Are the Future",2013],["Deafheaven","Dream House",2013],["BABYMETAL","ギミチョコ！！",2014],["Bring Me the Horizon","Throne",2015],["Ghost","Square Hammer",2016],["Gojira","Stranded",2016],["Architects","Gone with the Wind",2016],["Power Trip","Executioner's Tax (Swing of the Axe)",2017],["Code Orange","Forever",2017],["Knocked Loose","Counting Worms",2019]],
   [["Spiritbox","Holy Roller",2020],["Turnstile","Mystery",2021],["Lorna Shore","Sun//Eater",2022],["Bad Omens","Just Pretend",2022],["SiM","The Rumbling",2022],["Polyphia","Playing God",2022],["Metallica","Lux Æterna",2022],["Sleep Token","The Summoning",2023],["Gojira","Mea Culpa (Ah! Ça ira!)",2024],["BABYMETAL","RATATATA",2024]]
 ];
+// scenery photos for each chapter (Wikimedia Commons, free licences; credit shown under each)
+const ERA_PHOTO = {"0": {"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/45_054_and_45_051_Birmingham_New_Street_020576.jpg/1280px-45_054_and_45_051_Birmingham_New_Street_020576.jpg", "page": "https://commons.wikimedia.org/wiki/File:45_054_and_45_051_Birmingham_New_Street_020576.jpg", "lic": "CC BY 2.0", "licUrl": "https://creativecommons.org/licenses/by/2.0/", "by": "kitmasterbloke", "j": "1970年代のバーミンガム・ニューストリート駅", "e": "Birmingham New Street station in the 1970s"}, "1": {"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Los_Angeles_nighttime_pano_from_above_Sunset_Strip_01.jpg/1280px-Los_Angeles_nighttime_pano_from_above_Sunset_Strip_01.jpg", "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles_nighttime_pano_from_above_Sunset_Strip_01.jpg", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "by": "Joe Mabel", "j": "サンセット・ストリップの上から見たロサンゼルスの夜景", "e": "Los Angeles at night, seen from above the Sunset Strip"}, "2": {"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Downtown_Tampa%2C_Florida.jpg/1280px-Downtown_Tampa%2C_Florida.jpg", "page": "https://commons.wikimedia.org/wiki/File:Downtown_Tampa,_Florida.jpg", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "by": "Clément Bardot", "j": "フロリダ州タンパの中心街", "e": "Downtown Tampa, Florida"}, "3": {"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Wacken_True_Metal_stage_by_night.JPG/1280px-Wacken_True_Metal_stage_by_night.JPG", "page": "https://commons.wikimedia.org/wiki/File:Wacken_True_Metal_stage_by_night.JPG", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "by": "Kevin.B", "j": "ドイツのヴァッケン・オープン・エア、夜のステージ", "e": "A night stage at Wacken Open Air, Germany"}, "5": {"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Birmingham_aston_villa_park_stadium.jpg/1280px-Birmingham_aston_villa_park_stadium.jpg", "page": "https://commons.wikimedia.org/wiki/File:Birmingham_aston_villa_park_stadium.jpg", "lic": "CC BY-SA 3.0 de", "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en", "by": "Arne Müseler", "j": "バーミンガムのヴィラ・パーク", "e": "Villa Park, Birmingham"}};
+function eraPhoto(k, en) {
+  const ph = ERA_PHOTO[k]; if (!ph) return document.createComment("");
+  const fig = el("figure", "era-photo"), im = new Image(); im.loading = "lazy"; im.decoding = "async"; im.src = ph.img; im.alt = en ? ph.e : ph.j;
+  im.onerror = () => fig.remove();
+  const cap = el("figcaption"); cap.append(en ? ph.e : ph.j, el("br"));
+  const cr = el("small"); cr.append(en ? "Photo: " : "写真：", ext(el("a", null, ph.by), ph.page), " / ", ext(el("a", null, ph.lic), ph.licUrl), " (Wikimedia Commons)"); cap.append(cr);
+  fig.append(im, cap); return fig;
+}
 function eraQuick(k, en) {
   const box = el("div", "era-quick"), lb = el("p", "label", en ? "Listen first" : "まず聴く"); lb.append(el("i", null, en ? "three songs from this era" : "この時代の3曲"));
   const row = el("div", "chips");
@@ -2894,7 +2909,7 @@ function renderEnjoy() {
       btn.textContent = open ? closeTxt : openTxt;
       if (!open) art.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    body.append(eraQuick(i % 6, en), lead, eraTop(i % 6, en), btn, more);
+    body.append(eraPhoto(i % 6, en), eraQuick(i % 6, en), lead, eraTop(i % 6, en), btn, more);
   });
 })();
 
