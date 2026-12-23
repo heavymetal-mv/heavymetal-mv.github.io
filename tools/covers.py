@@ -16,10 +16,18 @@ def norm(s):
     s = re.sub(r"\b(remaster(ed)?|deluxe|edition|expanded|anniversary|version|bonus|tracks?)\b", "", s)
     return re.sub(r"[^0-9a-z\u3040-\u30ff\u4e00-\u9fff]+", "", s)
 
+BAD = re.compile(r"live|single|ep$|instrumental|^i+[iv]|^iv|^v[0-9i]|envivo|karaoke|acoustic|demo|remix|tavastia|cover|tribute|best|greatest|collection")
+
 def search(term, country):
     q = urllib.parse.urlencode({"term": term, "entity": "album", "limit": 25, "country": country})
-    with urllib.request.urlopen("https://itunes.apple.com/search?" + q, timeout=30) as r:
-        return json.load(r).get("results", [])
+    for wait in (0, 30, 90, 180):
+        if wait: print("  backoff", wait); time.sleep(wait)
+        try:
+            with urllib.request.urlopen("https://itunes.apple.com/search?" + q, timeout=30) as r:
+                return json.load(r).get("results", [])
+        except Exception as e:
+            print("  error", e)
+    raise RuntimeError("search failed")
 
 def pick(res, art, ttl, yr):
     na, nt = norm(art), norm(ttl)
@@ -28,7 +36,10 @@ def pick(res, art, ttl, yr):
         a, t = norm(x.get("artistName", "")), norm(x.get("collectionName", ""))
         if not a or not t: continue
         if not (a == na or na in a or a in na): continue
-        if not (t == nt or t.startswith(nt) or nt.startswith(t)): continue
+        if t != nt:
+            if not t.startswith(nt): continue
+            rest = t[len(nt):]
+            if BAD.search(rest): continue
         score = (t == nt) * 4 + (a == na) * 2 + (str(x.get("releaseDate", ""))[:4] == yr) * 1
         if not best or score > best[0]: best = (score, x)
     return best and best[1]
@@ -37,12 +48,14 @@ n = 0
 for art, ttl, yr in albums:
     art = art.replace('\\"', '"'); ttl = ttl.replace('\\"', '"'); k = f"{art}|{ttl}"
     if k in covers or miss.get(k, 0) >= 2: continue
-    hit = None
+    hit = None; failed = False
     for country in ("jp", "us"):
         try: hit = pick(search(f"{art} {ttl}", country), art, ttl, yr)
-        except Exception as e: print("error", k, e); time.sleep(20)
-        time.sleep(3.2)
+        except Exception: failed = True
+        time.sleep(4)
         if hit: break
+    if failed and not hit:
+        print("skip", k); continue
     if hit:
         url = hit["artworkUrl100"].replace("100x100bb", "600x600bb")
         covers[k] = {"img": url, "url": hit["collectionViewUrl"].split("?")[0]}
