@@ -2127,14 +2127,14 @@ function selectGenre(id, scroll) {
 /* ---------- phone-friendly list view of the tree ---------- */
 // narrow screens default to a vertical list by era; the drawn tree stays one tap away
 let treeMode = "auto"; try { treeMode = localStorage.getItem("hmm-treemode") || "auto"; } catch (e) {}
-const treeIsList = () => treeMode === "list" || (treeMode === "auto" && matchMedia("(max-width:640px)").matches);
+const treeIsList = () => treeMode === "list";
 const TL_ROWS = {};
 function renderTreeList() {
   const box = $("#treeList"), modeBox = $("#treeMode"); if (!box) return;
   // genres the 7-question test put at the top (if the test was finished)
   const forYou = new Set(); try { if (qi >= Q.length) compute().top.forEach(x => forYou.add(x.g.id)); } catch (e) {}
   box.replaceChildren(); modeBox.replaceChildren();
-  [["list", T("リストで見る", "List")], ["chart", T("図で見る", "Chart")]].forEach(([k, lab]) => {
+  [["chart", T("図で見る", "Chart")], ["list", T("リストで見る", "List")]].forEach(([k, lab]) => {
     const b = el("button", "chip", lab); b.type = "button"; b.dataset.k = k;
     b.addEventListener("click", () => { treeMode = k; try { localStorage.setItem("hmm-treemode", k); } catch (e) {} applyTreeMode(); });
     modeBox.append(b);
