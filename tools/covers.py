@@ -13,6 +13,7 @@ miss = json.load(open("tools/misses.json", encoding="utf-8")) if os.path.exists(
 def norm(s):
     s = unicodedata.normalize("NFKC", s).lower()
     s = re.sub(r"\(.*?\)|\[.*?\]", "", s)
+    s = re.sub(r"\bpt\.?\s", "part ", s); s = re.sub(r"\bpart (1|one)\b", "part i", s); s = re.sub(r"\bpart (2|two)\b", "part ii", s)
     s = re.sub(r"\b(remaster(ed)?|deluxe|edition|expanded|anniversary|version|bonus|tracks?)\b", "", s)
     return re.sub(r"[^0-9a-z\u3040-\u30ff\u4e00-\u9fff]+", "", s)
 
@@ -30,6 +31,24 @@ def search(term, country):
             print("  error", e)
     raise RuntimeError("search failed")
 
+ART = {}
+def catalogue(art):
+    """All albums of the artist from the US store (English names), via artist search + lookup."""
+    if art in ART: return ART[art]
+    out = []
+    try:
+        q = urllib.parse.urlencode({"term": art, "entity": "musicArtist", "limit": 10, "country": "us"})
+        with urllib.request.urlopen("https://itunes.apple.com/search?" + q, timeout=30) as r: res = json.load(r).get("results", [])
+        ids = [x["artistId"] for x in res if norm(x.get("artistName", "")) == norm(art)][:2]
+        time.sleep(4)
+        for aid in ids:
+            with urllib.request.urlopen(f"https://itunes.apple.com/lookup?id={aid}&entity=album&limit=200&country=us", timeout=30) as r:
+                out += [x for x in json.load(r).get("results", []) if x.get("wrapperType") == "collection"]
+            time.sleep(4)
+    except Exception as e:
+        print("  catalogue error", art, e)
+    ART[art] = out; return out
+
 def pick(res, art, ttl, yr):
     na, nt = norm(art), norm(ttl)
     best = None
@@ -39,6 +58,7 @@ def pick(res, art, ttl, yr):
         if RAW_BAD.search(raw) and not RAW_BAD.search(ttl.lower()): continue
         if not a or not t: continue
         if not (a == na or na in a or a in na): continue
+        if t != nt and t in (na + "s" + nt, na + nt): t = nt
         if t != nt:
             if not t.startswith(nt): continue
             rest = t[len(nt):]
@@ -53,7 +73,9 @@ for art, ttl, yr in albums:
     art = art.replace('\\"', '"'); ttl = ttl.replace('\\"', '"'); k = f"{art}|{ttl}"
     if k in covers or miss.get(k, 0) >= 3: continue
     hit = None; failed = False
-    for country in ("jp", "us"):
+    cat = catalogue(art)
+    if cat: hit = pick(cat, art, ttl, yr)
+    for country in (() if hit else ("us", "jp")):
         try:
             res = search(f"{art} {ttl}", country)
             dbg.setdefault(k, []).extend([f'{country}: {x.get("artistName")} | {x.get("collectionName")}' for x in res[:6]])
