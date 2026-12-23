@@ -834,7 +834,6 @@ html.big .atile{aspect-ratio:auto;min-height:150px}
 .shelf-row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;scrollbar-width:thin}
 .shelf-row .atile{flex:none;width:min(40vw,160px);scroll-snap-align:start}
 .alb-shelves,.alb-allh,.alb-grid{padding-right:0}
-@media (max-width:640px){#albums .alb-shelves,#albums .alb-grid,#albums .alb-allh{margin-right:22px}}
 .alb-sent{height:1px}
 .asheet .tsheet-body{padding:14px}
 .asheet .alb-full{border-left:0;background:none;padding:0;overflow:visible}
@@ -890,6 +889,7 @@ html.big .atile{aspect-ratio:auto;min-height:150px}
 .tree-tip{flex-basis:auto;margin:6px 0 0;background:rgba(10,10,10,.82);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:2px 2px 2px 10px;color:#d8d2c8}
 .tree-mode::after{content:"";flex-basis:100%;order:1}
 .tree-tip{order:2}
+.wk-cal{display:block;margin-top:10px;font-size:.84rem;color:#8fb8d6}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -1404,8 +1404,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
       <input type="text" id="glossQ" placeholder="言葉で探す（例：ブレイクダウン）" autocomplete="off" aria-label="用語を探す">
       <div id="glossList"></div>
     </div>
-    <h3 class="dict-sub" id="enjoySub">ライブ・文化の楽しみ方</h3>
-    <div id="enjoyHome"></div>
+
   </section>
 
 </main>
@@ -3585,7 +3584,7 @@ function renderAlbums() {
   const flags = el("div", "chips"); flags.append(gs, tg(T("まだ聴いていない", "Not heard yet"), "unheard"), tg(T("隠れた名盤", "Hidden classics"), "hidden"), tg(T("英米以外", "Beyond US/UK"), "abroad"), tg(T("🇯🇵 日本", "🇯🇵 Japan"), "jp"), tg(T("Rolling Stone選出", "Rolling Stone pick"), "rs"));
   const count = el("p", "alb-count"), grid = el("div", "alb-grid"), shelves = el("div", "alb-shelves");
   document.querySelectorAll('.band-rail[data-for="albums"]').forEach(x => x.remove());
-  const rail = el("nav", "band-rail yr"); rail.dataset.for = "albums"; rail.setAttribute("aria-label", T("年代で移動", "Jump by year")); document.body.append(rail);
+  const rail = el("nav", "band-rail yr"); rail.dataset.for = "albums"; // not shown any more: the era buttons above do this job
   const yKey = y => { const b = Math.floor(y / 5) * 5; return String(Math.max(b, 1969) % 100).padStart(2, "0"); };
   const more = el("div", "alb-more"), mb = el("button", "chip alb-mbtn"); mb.type = "button";
   more.hidden = true; more.append(flags);
@@ -3594,7 +3593,7 @@ function renderAlbums() {
   const resume = el("button", "chip alb-resume"); resume.type = "button"; resume.hidden = true;
   const cnt = el("div", "alb-cnt"); cnt.append(count, resume);
   tools.append(top, more);
-  const srow = el("div", "alb-search"); srow.append(q, cnt, playOnPicker());
+  const srow = el("div", "alb-search"); srow.append(q, cnt);
   // draw only what is near the screen: 40 cards first, then 40 more as you scroll
   const STEP = 40; let rows = [], shown = 0;
   const sentinel = el("div", "alb-sent");
@@ -3787,7 +3786,7 @@ function renderBands() {
       card.append(meta);
       const det = el("details", "alb-det"), sm = el("summary", null, T("くわしく", "More")), dl = el("dl");
       dl.append(el("dt", null, T("歩み", "Story")), el("dd", null, T(...b.h)));
-      if (b.songs.length) { const dd = el("dd", "band-songs"); b.songs.forEach(sg => dd.append(play(el("a", "chip", "♪ " + sg), `${b.n} ${sg}`))); dl.append(el("dt", null, T("代表曲（押すと再生先で開く）", "Signature songs (tap to play)")), dd); }
+      if (b.songs.length) { const dd = el("dd", "band-songs"); b.songs.slice(0, 1).forEach(sg => dd.append(play(el("a", "chip", "♪ " + sg), `${b.n} ${sg}`))); dl.append(el("dt", null, T("代表曲（押すと再生先で開く）", "Signature song (tap to play)")), dd); }
       const al = albumsOf(b.n);
       if (al.length) { const dd = el("dd", "band-links"); dd.classList.add("cv-list"); al.forEach(a => { const l = el("a", "chip cv-chip"); l.href = "#a-" + bslug(a[0] + "-" + a[1]); l.dataset.cv = a[0] + "|" + a[1]; l.append(el("span", "cv-ph"), el("span", "cv-tx", `${a[2]}『${a[1]}』`)); miniCover(l); dd.append(l); }); dl.append(el("dt", null, T("名盤の解説を読む", "Read the album notes")), dd); }
       const pp = (b.p || []).filter(id => pById[id]);
@@ -3956,7 +3955,7 @@ function renderDictTabs() {
 }
 function openSec(id) {
   if (id === "dict") id = dictLast();
-  if (id === "enjoy") { showView("glossary"); requestAnimationFrame(() => scrollToEl($("#enjoySub"))); return; }
+  if (id === "enjoy") { showView("glossary"); return; }
   if (id in TAB_OF) { showView("quiz"); setFindTab(TAB_OF[id]); return; }
   if (id === "hub") { showView("hub"); return; }
   if (id.startsWith("p-") && peopleFilter) peopleFilter("all");
@@ -4123,10 +4122,8 @@ function renderWeekly() {
   const fresh = NEWS.filter(x => LAST_VISIT && x.d > LAST_VISIT).length, top = NEWS[0];
   const l2 = el("li"), nd = el("details", "wk-news"), na = el("summary", "wk-link");
   na.append(el("span", "wk-lk", T("新着", "New")), ...(fresh ? [el("span", "new-b", `NEW ${fresh}`)] : []), " " + T(top.j, top.e), el("span", "wk-go", T("一覧 ▼", "List ▼")));
-  nd.append(na, newsList()); l2.append(nd);
-  const l3 = el("li"), cal = ext(el("a", "wk-link"), calLink());
-  cal.append(el("span", "wk-lk", "📅"), " " + T("毎週月曜にカレンダーで知らせる（Googleカレンダー・外部）", "Remind me every Monday (Google Calendar, external)"));
-  l3.append(cal);
+  const nl = newsList(), cal = ext(el("a", "wk-cal"), calLink()); cal.textContent = "📅 " + T("毎週月曜にカレンダーで知らせる（Googleカレンダー・外部）", "Remind me every Monday (Google Calendar, external)");
+  nl.append(cal); nd.append(na, nl); l2.append(nd);
   // this week's playlist: 10 official videos, the same for everyone this week
   const lp = el("li"); lp.id = "wkPlaylist"; weeklyPlaylist(lp);
   // add-to-home-screen hint: only from the second visit, never in the installed app, gone for good once closed
@@ -4142,7 +4139,7 @@ function renderWeekly() {
       d.append(sm, how, x); l4.append(d);
     }
   } catch (e) {}
-  lines.append(l1, lp, l2, l3); if (l4) lines.append(l4);
+  lines.append(l1, lp, l2); if (l4) lines.append(l4);
   card.append(prog, lines);
   wrap.append(card);
 }
@@ -4251,7 +4248,7 @@ const I18N = [
   ["#backBtn", "← Top"],
   ['nav.top a[href^="#history"] span', "History"], ['nav.top a[href="#tree"] span', "Tree"], ['nav.top a[href="#quiz"] span', "Find"], ['nav.top a[href="#dict"] span', "Dictionary"], ['nav.top a[href="#mine"] span', "Mine"],  ['nav.top a[href="#albums"] span', "Albums"],  ["#mine .sec-head h2", "My Abyss"], ["#mine .sec-head .lede", "Your listening log, today's track, cleared genres and moving to another device."],
   ['label[for="svcSel"] .svc-l', "Play on"], ['label[for="fsSel"] .svc-l', "Text"], ["#setClose", "✕ Close"], ['#fsSel option[value="n"]', "Standard"], ['#fsSel option[value="l"]', "Large"], ['#aiSel option[value="auto"]', "Claude (auto)"],
-  ["#tree .sec-head h2", "Metal Family Tree"], ["#enjoySub", "Live shows & culture"], ["#srcSum", "Sources and references"],
+  ["#tree .sec-head h2", "Metal Family Tree"], ["#srcSum", "Sources and references"],
   ["#tree .sec-head .lede", "Follow how the genres connect, era by era. Tap a genre for three starter songs, its influences and what grew from it."],
   ["#treeScrollHint", "On narrow screens you can scroll sideways."],
   ["#quiz .sec-head h2", "Find Your Metal"], ["#quiz .sec-head .lede", "Three ways in: a seven-question test, what you already listen to, or ask AI about an artist you like."], ["#ft0", "1. The 7-question test"], ["#ft1", "2. From what you listen to"], ["#ft2", "3. Ask AI"],
