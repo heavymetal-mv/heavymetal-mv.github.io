@@ -859,6 +859,11 @@ html.big .atile{aspect-ratio:auto;min-height:150px}
 .era-photo figcaption{font-size:.8rem;color:#b9b3a8;line-height:1.5}
 .era-photo figcaption small{font-size:.72rem;color:#8f897f}
 .era-photo figcaption a{color:#b9b3a8}
+.cv-list{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cv-chip{display:flex !important;align-items:center;gap:8px;padding:6px 8px 6px 6px !important;text-align:left;line-height:1.35}
+.cv-ph{flex:none;width:44px;height:44px;border-radius:2px;overflow:hidden;background:repeating-radial-gradient(circle at 50% 50%,#0c0c0c 0 2px,#1b1b1b 2px 3px);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.cv-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-tx{font-size:.82rem}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -3479,12 +3484,17 @@ function closeAlbum(keepStack) {
 // official artwork (Apple Music), collected into covers.json on the published site; each image links to its Apple Music page
 let COVERS = {};
 const coverOf = a => COVERS[a[0] + "|" + a[1]];
+// small artwork in album links elsewhere (band dictionary): a placeholder square until the cover loads
+function miniCover(l) {
+  const c = COVERS[l.dataset.cv], ph = l.querySelector(".cv-ph"); if (!c || !ph || ph.querySelector("img")) return;
+  const im = new Image(); im.loading = "lazy"; im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = () => im.remove(); im.src = c.img.replace("600x600bb", "100x100bb"); ph.append(im);
+}
 function applyCover(t, a) {
   const c = coverOf(a); if (!c || t.classList.contains("has-cover")) return;
   const im = new Image(); im.loading = "lazy"; im.decoding = "async"; im.alt = ""; im.className = "at-cv"; im.referrerPolicy = "no-referrer";
   im.onload = () => t.classList.add("has-cover"); im.onerror = () => im.remove(); im.src = c.img; t.prepend(im);
 }
-try { if (location.protocol.startsWith("http")) fetch("covers.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => { COVERS = j || {}; document.querySelectorAll(".atile").forEach(t => { const a = albBySlug(t.dataset.s); if (a) applyCover(t, a); }); }).catch(() => {}); } catch (e) {}
+try { if (location.protocol.startsWith("http")) fetch("covers.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => { COVERS = j || {}; document.querySelectorAll(".atile").forEach(t => { const a = albBySlug(t.dataset.s); if (a) applyCover(t, a); }); document.querySelectorAll(".cv-chip").forEach(miniCover); }).catch(() => {}); } catch (e) {}
 // one small card: year, title, flag + band, genre; tap opens the sheet
 function albTile(a) {
   const s = albSlug(a), t = el("button", "atile"); t.type = "button"; t.dataset.s = s; t.dataset.era = albEra(a[2]);
@@ -3706,7 +3716,7 @@ function renderBands() {
       dl.append(el("dt", null, T("歩み", "Story")), el("dd", null, T(...b.h)));
       if (b.songs.length) { const dd = el("dd", "band-songs"); b.songs.forEach(sg => dd.append(play(el("a", "chip", "♪ " + sg), `${b.n} ${sg}`))); dl.append(el("dt", null, T("代表曲（押すと再生先で開く）", "Signature songs (tap to play)")), dd); }
       const al = albumsOf(b.n);
-      if (al.length) { const dd = el("dd", "band-links"); al.forEach(a => { const l = el("a", "chip", `${a[2]}『${a[1]}』`); l.href = "#a-" + bslug(a[0] + "-" + a[1]); dd.append(l); }); dl.append(el("dt", null, T("名盤100の解説を読む", "Read the album notes")), dd); }
+      if (al.length) { const dd = el("dd", "band-links"); dd.classList.add("cv-list"); al.forEach(a => { const l = el("a", "chip cv-chip"); l.href = "#a-" + bslug(a[0] + "-" + a[1]); l.dataset.cv = a[0] + "|" + a[1]; l.append(el("span", "cv-ph"), el("span", "cv-tx", `${a[2]}『${a[1]}』`)); miniCover(l); dd.append(l); }); dl.append(el("dt", null, T("名盤の解説を読む", "Read the album notes")), dd); }
       const pp = (b.p || []).filter(id => pById[id]);
       if (pp.length) { const dd = el("dd", "band-links"); pp.forEach(id => { const x = pById[id], l = el("a", "chip", flagEmoji(x.cc) + " " + T(x.nj, x.ne)); l.href = "#p-" + id; dd.append(l); }); dl.append(el("dt", null, T("人物辞典", "Who's Who")), dd); }
       const src = el("p", "psrc", T("出典：", "Sources: ")); b.src.forEach(([lab, url], k) => { if (k) src.append("、"); src.append(ext(el("a", null, lab + " ↗"), url)); });
