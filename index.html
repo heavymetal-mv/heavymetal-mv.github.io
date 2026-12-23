@@ -867,6 +867,11 @@ html.big .atile{aspect-ratio:auto;min-height:150px}
 .mv-box{display:grid;gap:4px}
 .mv-box iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:3px;background:#000}
 .mv-cap{font-size:.74rem;color:#8f897f;margin:0}
+.svc-note{display:grid;gap:4px;padding:8px 10px;border:1px dashed rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.25)}
+.svc-note small{font-size:.76rem;color:#b9b3a8;line-height:1.5}
+.svc-note .play-on{font-size:.82rem;white-space:nowrap}
+.svc-note{grid-template-columns:1fr}
+.svc-note .play-on select{min-height:34px;font-size:15px}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -3424,6 +3429,12 @@ function albSheetEl() {
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !albSheet.hidden) closeAlbum(); });
   return albSheet;
 }
+// "which service opens" note under the listen buttons, with the picker right there
+function svcNote(a) {
+  const box = el("div", "svc-note"); box.append(el("small", null, T("再生先はここで変えられます（ページ上部の「⚙ 設定」と同じ）", "Change where it plays here (same as \"⚙ Settings\" at the top)")));
+  const pk = playOnPicker(); pk.querySelector("select").addEventListener("change", () => setTimeout(() => { const cur = albStack[albStack.length - 1]; if (cur) { albStack.pop(); openAlbum(cur); } }, 0));
+  box.append(pk); return box;
+}
 function albDetail(a) {
   const [art, ttl, yr, cc, gid, rs, dj, de, fact] = a, key = albKey(a), d = ALB_D[art + "|" + ttl];
   const wrap = el("article", "alb alb-full"); wrap.dataset.era = albEra(yr);
@@ -3449,8 +3460,8 @@ function albDetail(a) {
     const row = el("div", "alb-cover-row"), fig = el("a", "alb-cover"); fig.href = cv.url; fig.target = "_blank"; fig.rel = "noopener"; fig.setAttribute("aria-label", T("Apple Musicで開く", "Open in Apple Music"));
     const im = new Image(); im.src = cv.img.replace("600x600bb", "400x400bb"); im.alt = `${ttl} / ${art}`; im.referrerPolicy = "no-referrer"; im.onerror = () => fig.remove(); fig.append(im);
     const side = el("div", "alb-cover-side"); side.append(top, acts); row.append(fig, side);
-    wrap.append(row, desc, meta);
-  } else wrap.append(top, desc, acts, meta);
+    wrap.append(row); if (svcSel && svcSel.value !== "apple") wrap.append(svcNote(a)); wrap.append(desc, meta);
+  } else { wrap.append(top, desc, acts, svcNote(a), meta); }
   const dl = el("dl", "alb-dl");
   if (d) {
     [["bg", "背景", "Background"], ["hl", "聴きどころ", "What to listen for"], ["pos", "歴史的な位置", "Place in history"]].forEach(([k, j, e]) => { if (d[k]) dl.append(el("dt", null, T(j, e)), el("dd", null, T(...d[k]))); });
@@ -3669,7 +3680,7 @@ function mountAiPicker() { const h = $("#aiPickHost"); if (h) h.replaceChildren(
 let MVS = {};
 function mvButton(acts) {
   const m = MVS[acts.dataset.band]; if (!m || acts.querySelector(".mv-btn")) return;
-  const b = el("button", "btn small steel mv-btn", T(`▶ MV「${m.song}」`, `▶ Video: "${m.song}"`)); b.type = "button";
+  const b = el("button", "btn small steel mv-btn", T(`▶ 公式動画「${m.song}」`, `▶ Official video: "${m.song}"`)); b.type = "button";
   b.addEventListener("click", () => {
     const card = acts.closest("article"); let box = card.querySelector(".mv-box");
     if (box) { box.remove(); b.classList.remove("on"); return; }
