@@ -872,6 +872,7 @@ html.big .atile{aspect-ratio:auto;min-height:150px}
 .svc-note .play-on{font-size:.82rem;white-space:nowrap}
 .svc-note{grid-template-columns:1fr}
 .svc-note .play-on select{min-height:34px;font-size:15px}
+.p-wiki{font-size:.82rem;font-weight:700;color:#8fb8d6}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -3137,6 +3138,9 @@ function renderPeople() {
       if (x.g.length) x.g.forEach(gid => { const gl = el("a", "pgenre", gName(byId[gid])); gl.href = "#tree"; gl.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); selectGenre(gid, true); }); foot.append(gl); });
       const sr = el("span", "psrc", T("出典：", "Source: "));
       x.src.forEach(([lab, url], k) => { if (k) sr.append("、"); sr.append(ext(el("a", null, lab + " ↗"), url)); });
+      // photos and the full biography live on Wikipedia: link to the person's page (or a search when no page is in the sources)
+      const wp = (x.src.find(([lab, url]) => /wikipedia\.org\/wiki\//.test(url)) || [])[1] || `https://${LANG === "en" ? "en" : "ja"}.wikipedia.org/w/index.php?search=${encodeURIComponent(LANG === "en" ? x.ne : x.nj)}`;
+      foot.append(ext(el("a", "p-wiki", T("写真・詳しい経歴をWikipediaで見る ↗", "Photos and full biography on Wikipedia ↗")), wp));
       foot.append(sr); card.append(foot); g.append(card);
       if (typeof glossify === "function") glossify(pdesc);
     });
