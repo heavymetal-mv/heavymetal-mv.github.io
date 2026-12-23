@@ -803,6 +803,13 @@ html[lang="en"] .tl-row.sel .tl-n::after{content:"selected"}
 .at-t{font-family:var(--f-disp);font-weight:900;font-size:.98rem;line-height:1.32;padding-bottom:1px;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 2px #000}
 .at-a{font-size:.78rem;font-weight:700;color:#e8e2d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .at-g{font-size:.7rem;color:#b5aea3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atile .at-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.atile.has-cover{isolation:isolate;background:#000}
+.atile.has-cover::before{content:"";display:block;position:absolute;inset:0;width:auto;aspect-ratio:auto;right:0;top:0;border-radius:0;box-shadow:none;opacity:1;z-index:1;background:linear-gradient(180deg,transparent 38%,rgba(0,0,0,.9) 82%)}
+.atile.has-cover > :not(.at-cv){z-index:2}
+.atile.has-cover::after{z-index:3}
+.alb-cover{display:grid;grid-template-columns:120px 1fr;align-items:end;gap:12px;color:#c9b98a;font-size:.84rem;font-weight:700;margin-bottom:4px}
+.alb-cover img{width:120px;height:120px;object-fit:cover;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .atile.is-heard::after{content:"✓";position:absolute;top:8px;left:8px;font-weight:900;font-size:.85rem;color:#0d0d0d;background:var(--c10);border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
 .atile.flash{animation:pflash 1.6s ease-out}
 html.big .atile{aspect-ratio:auto;min-height:150px}
@@ -3404,6 +3411,9 @@ function albDetail(a) {
   const bk = bandByName[art] ? "#b-" + bslug(art) : SOLO_P[art] ? "#p-" + SOLO_P[art] : null;
   if (bk) { const bl = el("a", "alb-band", T(SOLO_P[art] ? "人物辞典で見る" : "バンド辞典で見る", SOLO_P[art] ? "See in Who's Who" : "See the band")); bl.href = bk; bl.addEventListener("click", () => closeAlbum(true)); meta.append(bl); }
   meta.append(ext(el("a", "alb-wiki", T("Wikipediaで調べる ↗", "Look up on Wikipedia ↗")), `https://${LANG === "en" ? "en" : "ja"}.wikipedia.org/w/index.php?search=${encodeURIComponent(art + " " + ttl)}`));
+  { const c = coverOf(a); if (c) { const fig = el("a", "alb-cover"); fig.href = c.url; fig.target = "_blank"; fig.rel = "noopener";
+    const im = new Image(); im.src = c.img.replace("600x600bb", "400x400bb"); im.alt = `${ttl} / ${art}`; im.referrerPolicy = "no-referrer"; im.onerror = () => fig.remove();
+    fig.append(im, el("span", null, T("Apple Musicで開く ↗", "Open in Apple Music ↗"))); wrap.append(fig); } }
   wrap.append(top, desc, acts, meta);
   const dl = el("dl", "alb-dl");
   if (d) {
@@ -3438,6 +3448,15 @@ function closeAlbum(keepStack) {
   const t = last && document.querySelector(`#albumBox .alb-grid .atile[data-s="${last}"]`);
   if (t) { t.focus({ preventScroll: true }); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }
 }
+// official artwork (Apple Music), collected into covers.json on the published site; each image links to its Apple Music page
+let COVERS = {};
+const coverOf = a => COVERS[a[0] + "|" + a[1]];
+function applyCover(t, a) {
+  const c = coverOf(a); if (!c || t.classList.contains("has-cover")) return;
+  const im = new Image(); im.loading = "lazy"; im.decoding = "async"; im.alt = ""; im.className = "at-cv"; im.referrerPolicy = "no-referrer";
+  im.onload = () => t.classList.add("has-cover"); im.onerror = () => im.remove(); im.src = c.img; t.prepend(im);
+}
+try { if (location.protocol.startsWith("http")) fetch("covers.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => { COVERS = j || {}; document.querySelectorAll(".atile").forEach(t => { const a = albBySlug(t.dataset.s); if (a) applyCover(t, a); }); }).catch(() => {}); } catch (e) {}
 // one small card: year, title, flag + band, genre; tap opens the sheet
 function albTile(a) {
   const s = albSlug(a), t = el("button", "atile"); t.type = "button"; t.dataset.s = s; t.dataset.era = albEra(a[2]);
@@ -3446,6 +3465,7 @@ function albTile(a) {
   t.append(el("span", "at-y", String(a[2])), el("b", "at-t", a[1]), el("span", "at-a", flagEmoji(a[3]) + " " + a[0]), el("span", "at-g", gName(byId[a[4]])));
   t.setAttribute("aria-label", `${a[2]} ${a[1]} / ${a[0]}`);
   t.addEventListener("click", () => openAlbum(s));
+  applyCover(t, a);
   return t;
 }
 function renderAlbums() {
