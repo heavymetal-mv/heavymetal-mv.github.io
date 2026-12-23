@@ -16,7 +16,7 @@ def norm(s):
     s = re.sub(r"\b(remaster(ed)?|deluxe|edition|expanded|anniversary|version|bonus|tracks?)\b", "", s)
     return re.sub(r"[^0-9a-z\u3040-\u30ff\u4e00-\u9fff]+", "", s)
 
-RAW_BAD = re.compile(r"\blive\b|\bsingle\b|\bep\b|instrumental|karaoke|en vivo|tavastia|\bdemos?\b|remix|tribute|\bpart ii\b")
+RAW_BAD = re.compile(r" / |\blive\b|\bsingle\b|\bep\b|instrumental|karaoke|en vivo|tavastia|\bdemos?\b|remix|tribute|\bpart ii\b")
 BAD = re.compile(r"live|single|ep$|instrumental|^i+[iv]|^iv|^v[0-9i]|envivo|karaoke|acoustic|demo|remix|tavastia|cover|tribute|best|greatest|collection")
 
 def search(term, country):
@@ -47,6 +47,7 @@ def pick(res, art, ttl, yr):
         if not best or score > best[0]: best = (score, x)
     return best and best[1]
 
+dbg = {}
 n = 0
 for art, ttl, yr in albums:
     art = art.replace('\\"', '"'); ttl = ttl.replace('\\"', '"'); k = f"{art}|{ttl}"
@@ -55,6 +56,7 @@ for art, ttl, yr in albums:
     for country in ("jp", "us"):
         try:
             res = search(f"{art} {ttl}", country)
+            dbg.setdefault(k, []).extend([f'{country}: {x.get("artistName")} | {x.get("collectionName")}' for x in res[:6]])
             if not res: failed = True  # an empty answer usually means throttling
             hit = pick(res, art, ttl, yr)
         except Exception: failed = True
@@ -73,4 +75,5 @@ for art, ttl, yr in albums:
         json.dump(covers, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
 json.dump(covers, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
 json.dump(miss, open("tools/misses.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+json.dump({k: v for k, v in dbg.items() if k not in covers}, open("tools/miss_debug.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(covers), "covers,", len(miss), "misses")
