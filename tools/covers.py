@@ -16,6 +16,7 @@ def norm(s):
     s = re.sub(r"\b(remaster(ed)?|deluxe|edition|expanded|anniversary|version|bonus|tracks?)\b", "", s)
     return re.sub(r"[^0-9a-z\u3040-\u30ff\u4e00-\u9fff]+", "", s)
 
+RAW_BAD = re.compile(r"\blive\b|\bsingle\b|\bep\b|instrumental|karaoke|en vivo|tavastia|\bdemos?\b|remix|tribute|\bpart ii\b")
 BAD = re.compile(r"live|single|ep$|instrumental|^i+[iv]|^iv|^v[0-9i]|envivo|karaoke|acoustic|demo|remix|tavastia|cover|tribute|best|greatest|collection")
 
 def search(term, country):
@@ -34,6 +35,8 @@ def pick(res, art, ttl, yr):
     best = None
     for x in res:
         a, t = norm(x.get("artistName", "")), norm(x.get("collectionName", ""))
+        raw = x.get("collectionName", "").lower()
+        if RAW_BAD.search(raw) and not RAW_BAD.search(ttl.lower()): continue
         if not a or not t: continue
         if not (a == na or na in a or a in na): continue
         if t != nt:
@@ -47,12 +50,15 @@ def pick(res, art, ttl, yr):
 n = 0
 for art, ttl, yr in albums:
     art = art.replace('\\"', '"'); ttl = ttl.replace('\\"', '"'); k = f"{art}|{ttl}"
-    if k in covers or miss.get(k, 0) >= 2: continue
+    if k in covers or miss.get(k, 0) >= 3: continue
     hit = None; failed = False
     for country in ("jp", "us"):
-        try: hit = pick(search(f"{art} {ttl}", country), art, ttl, yr)
+        try:
+            res = search(f"{art} {ttl}", country)
+            if not res: failed = True  # an empty answer usually means throttling
+            hit = pick(res, art, ttl, yr)
         except Exception: failed = True
-        time.sleep(4)
+        time.sleep(6)
         if hit: break
     if failed and not hit:
         print("skip", k); continue
