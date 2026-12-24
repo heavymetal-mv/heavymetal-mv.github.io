@@ -984,7 +984,11 @@ html.v2 #bands .play-on{display:none}
 .alb-sort{font-size:15px;min-height:38px;width:auto;min-width:5.5em;flex:1 1 0;max-width:12em}
 @media (max-width:380px){.seg button{padding:8px 10px;font-size:.8rem}}
 .atile.ess .at-y{color:#ffd166}
-.v2-lead{margin:2px 0 12px;color:#d9d3c8;font-size:.95rem;line-height:1.6}
+.v2-title{margin:4px 0 14px}
+.v2-eye{margin:0;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#ff6a13;font-weight:800}
+.v2-title h1{margin:4px 0 6px;font-size:1.6rem;line-height:1.25;color:#f3eee6}
+.v2-stats{margin:0 0 6px;font-weight:800;color:#e3b06a;font-size:.88rem}
+.v2-lead{margin:0;color:#cfc9be;font-size:.92rem;line-height:1.6}
 .v2-start{margin:14px 0 18px;padding:14px;border:1px solid #3a2a1c;border-radius:14px;background:linear-gradient(160deg,#1d1610,#141414)}
 .v2-start h2{margin:0 0 10px;font-size:1.15rem}
 .v2-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -4319,10 +4323,14 @@ function openScene(id) {
 }
 function renderHomeV2(box) {
   const wrapX = $("#hubExtra"); if (wrapX) wrapX.remove();
-  box.append(el("p", "v2-lead", T(`何から聴けばいい？に答える名盤ガイド。${ALBUMS.length}枚の1枚ずつに「どこから来て、どこへつながるか」がある。`, `A guide that answers "where do I start?" Each of ${ALBUMS.length} albums shows where it came from and where it led.`)));
+  { const hd = el("div", "v2-title"); const gN = new Set(ALBUMS.map(a => a[4])).size;
+    hd.append(el("h1", null, T("ヘヴィメタルの名盤ガイド", "A guide to heavy metal's essential albums")),
+      el("p", "v2-stats", T(`名盤${ALBUMS.length}枚 ・ 1970年から今まで ・ 系統樹でつながる`, `${ALBUMS.length} albums · 1970 to now · linked by a family tree`)),
+      el("p", "v2-lead", T("1枚ずつに、どこから来て、どこへつながるかの解説つき。メタルが初めての人も、昔聴いていた人も。", "Every album explains where it came from and where it led. For first-timers and returning listeners alike.")));
+    box.append(hd); }
   box.append(searchBox(false));
   // where to start: three ways in, then situations
-  const st = el("section", "v2-start"); st.append(el("h2", null, T("何から聴けばいい？", "Where do I start?")));
+  const st = el("section", "v2-start"); st.append(el("h2", null, T("メタル、何から聴けばいい？", "Metal: where do I start?")));
   const ways = el("div", "v2-ways");
   const way = (ic, k, b, fn) => { const w = el("button", "v2-way"); w.type = "button"; w.append(el("span", "v2-way-i", ic), el("b", null, k), el("span", null, b)); w.addEventListener("click", fn); ways.append(w); };
   way("★", T("はじめての10枚", "Your first ten"), T("時代もジャンルも違う10枚から", "Ten albums, ten directions"), () => openScene("start"));
