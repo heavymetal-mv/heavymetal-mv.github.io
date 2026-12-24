@@ -951,8 +951,9 @@ html.v2 .back-fab{bottom:76px}
 html.v2 .setbtn.hd-gear{min-width:36px;height:36px;border-radius:18px;font-size:1.05rem;padding:0;max-width:none}
 html.v2 nav.top .ctrls{gap:0;padding-block:6px}
 html.v2 #bands .play-on{display:none}
-.band-cv{flex:none;align-self:center}
-.band-cv .cv-ph{display:block;width:56px;height:56px}
+.band-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.band-cv{display:grid;justify-items:center;gap:1px;color:#9a958c;font-size:.62rem}
+.band-cv .cv-ph{display:block;width:44px;height:44px}
 .ab-move{margin-top:12px;padding:10px 12px;border:1px solid #2a2a2a;border-radius:8px;background:#151515;display:grid;gap:8px}
 .ab-move summary{cursor:pointer;font-weight:700;color:#e8e2d6}
 .ab-move textarea{width:100%;box-sizing:border-box;font:12px/1.4 var(--f-mono,monospace);color:#e8e2d6;background:#0f0f0f;border:1px solid #333;border-radius:6px;padding:8px}
@@ -974,6 +975,17 @@ html.v2 #bands .play-on{display:none}
 .hd-svc select{min-width:0 !important;width:auto;max-width:5.4em !important;min-height:0 !important;height:30px;background:none !important;box-shadow:none !important;border:0 !important;padding:0 2px !important;color:#ffb27a !important;text-overflow:ellipsis;overflow:hidden;-webkit-appearance:none;appearance:none;font-size:.78rem !important}
 .hd-svc::after{content:"▾";font-size:.7rem;color:#ffb27a;margin-right:6px}
 @media (max-width:380px){.hd-svc{max-width:100px;padding-left:10px}.hd-svc .hd-play,.hd-svc::after{display:none}.hd-svc select{max-width:5.4em !important}}
+.alb-fams{margin-bottom:8px;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.alb-fams::-webkit-scrollbar{display:none}
+.alb-fams .chip{flex:none;white-space:nowrap}
+.alb-tierrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:nowrap;margin:8px 0 4px}
+.alb-tierrow .seg{flex:none}
+.seg{display:inline-flex;border:1px solid #333;border-radius:20px;overflow:hidden}
+.seg button{font:inherit;font-size:.82rem;font-weight:800;padding:8px 11px;white-space:nowrap;background:#181818;color:#b9b3a8;border:0;cursor:pointer;min-height:38px}
+.seg button.on{background:#ff6a13;color:#111}
+.alb-sort{font-size:15px;min-height:38px;width:auto;min-width:5.5em;flex:1 1 0;max-width:12em}
+@media (max-width:380px){.seg button{padding:8px 10px;font-size:.8rem}}
+.atile.ess .at-y{color:#ffd166}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -1528,7 +1540,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
 
 <script>
 /* ---------- country flags for band names ---------- */
-const CC = {"Blue Öyster Cult":"US","Dokken":"US","Ratt":"US","Gary Moore":"GB","Michael Schenker Group":"DE","Tygers of Pan Tang":"GB","Raven":"GB","Witchfinder General":"GB","Manilla Road":"US","Cirith Ungol":"US","Omen":"US","Warlord":"US","Virgin Steele":"US","Tankard":"DE","Death Angel":"US","Suicidal Tendencies":"US","D.R.I.":"US","S.O.D.":"US","Watchtower":"US","Sabbat (UK)":"GB","Onslaught":"GB","Heathen":"US","Razor":"CA","Pestilence":"NL","Asphyx":"NL","Immolation":"US","Incantation":"US","Cryptopsy":"CA","Necrophagist":"DE","Decapitated":"PL","Vader":"PL","Hate Eternal":"US","Origin":"US","Ulcerate":"NZ","Spawn of Possession":"SE","Insomnium":"FI","Omnium Gatherum":"FI","Kalmah":"FI","Wintersun":"FI","Uriah Heep":"GB","Thin Lizzy":"IE","Riot":"US","W.A.S.P.":"US","Metal Church":"US","Gamma Ray":"DE","Iced Earth":"US","Nuclear Assault":"US","Sacred Reich":"US","Vio-lence":"US","Forbidden":"US","White Zombie":"US","Faith No More":"US","Helmet":"US","Life of Agony":"US","Static-X":"US","Disturbed":"US","Mudvayne":"US","Soulfly":"US","Blood Incantation":"US","Pallbearer":"US","Zeal & Ardor":"CH","Loathe":"GB","Tribulation":"SE","Galneryus":"JP","Crystal Lake":"JP","Krisiun":"BR","Mägo de Oz":"ES","Arkona":"RU","Septicflesh":"GR","Heilung":"DK","Outrage":"JP","Anthem":"JP","Sabbat":"JP","Coldrain":"JP","Band-Maid":"JP","Chthonic":"TW","Senyawa":"ID","Skid Row":"US","Whitesnake":"GB","Destruction":"DE","Annihilator":"CA","Suffocation":"US","Deicide":"US","Nile":"US","Bolt Thrower":"GB","Dismember":"SE","Gorguts":"CA","Satyricon":"NO","Cradle of Filth":"GB","Marduk":"SE","Gorgoroth":"NO","Wolves in the Throne Room":"US","Mgła":"PL","Batushka":"PL","Savatage":"US","Overkill":"US","Immortal":"NO","Ulver":"NO","Dissection":"SE","Katatonia":"SE","My Dying Bride":"GB","Cathedral":"GB","Strapping Young Lad":"CA","Soilwork":"SE","Kyuss":"US","Down":"US","Agalloch":"US","Baroness":"US","Parkway Drive":"AU","Sólstafir":"IS","Rotting Christ":"GR","Myrath":"TN","Ensiferum":"FI","Angra":"BR","Rata Blanca":"AR","Aria":"RU","Orphaned Land":"IL","Coroner":"CH","Atheist":"US","The Gathering":"NL","Jinjer":"UA","Bloodywood":"IN","Cynic":"US","AKB48":"JP","Antonio Vivaldi":"IT","As I Lay Dying":"US","Bauhaus":"GB","Cream":"GB","Discharge":"GB","Einstürzende Neubauten":"DE","Finntroll":"FI","Harakiri for the Sky":"AT","Howlin' Wolf":"US","I See Stars":"US","J.S. Bach":"DE","Jimi Hendrix":"US","King Crimson":"GB","Minor Threat":"US","Morning Musume":"JP","Muddy Waters":"US","Niccolò Paganini":"IT","Pendulum":"AU","Pentagram":"US","Perfume":"JP","Poison":"US","Public Enemy":"US","Red Hot Chili Peppers":"US","Richard Wagner":"DE","Robert Johnson":"US","Run-DMC":"US","Rush":"CA","Skrillex":"US","Suicide Silence":"US","The Cure":"GB","The Jimi Hendrix Experience":"GB","The Prodigy":"GB","The Sisters of Mercy":"GB","Vinnie Moore":"US","Yes":"GB","Yngwie J. Malmsteen":"SE","バッハ":"DE","パガニーニ":"IT","ワーグナー":"DE","AC/DC":"AU","ANTHEM":"JP","Aerosmith":"US","Alcest":"FR","Amesoeurs":"FR","Angel Witch":"GB","Animals as Leaders":"US","Anthrax":"US","Arch Enemy":"SE","Architects":"GB","At the Gates":"SE","Attack Attack!":"US","Autopsy":"US","Avenged Sevenfold":"US","BABYMETAL":"JP","BAND-MAID":"JP","BOW WOW":"JP","Bad Omens":"US","Bathory":"SE","Black Sabbath":"GB","Blue Cheer":"US","Blues Creation":"JP","Bon Jovi":"US","Boris":"JP","Botch":"US","Bring Me the Horizon":"GB","Budgie":"GB","Cacophony":"US","Candlemass":"SE","Carcass":"GB","Celtic Frost":"CH","Church of Misery":"JP","City Morgue":"US","Coal Chamber":"US","Code Orange":"US","Converge":"US","Crossfaith":"JP","Cult of Luna":"SE","DIR EN GREY":"JP","Dark Angel":"US","Dark Tranquillity":"SE","Darkthrone":"NO","Deafheaven":"US","Death":"US","Deep Purple":"GB","Def Leppard":"GB","Deftones":"US","Despised Icon":"CA","Diamond Head":"GB","Dimmu Borgir":"NO","Dio":"US","DragonForce":"GB","Dream Theater":"US","Earth Crisis":"US","Electric Wizard":"GB","Eluveitie":"CH","Emperor":"NO","Enter Shikari":"GB","Epica":"NL","Exhorder":"US","Eyehategod":"US","Fates Warning":"US","Flower Travellin' Band":"JP","GALNERYUS":"JP","Ghost":"SE","Ghostemane":"US","Godflesh":"GB","Gojira":"FR","Guns N' Roses":"US","Hanabie.":"JP","Hanoi Rocks":"FI","Helloween":"DE","Integrity":"US","Iron Maiden":"GB","Isis":"US","Judas Priest":"GB","KISS":"US","Killswitch Engage":"US","Knocked Loose":"US","Korn":"US","Korpiklaani":"FI","Kreator":"DE","LADYBABY":"JP","LOUDNESS":"JP","LOVEBITES":"JP","Lamb of God":"US","Led Zeppelin":"GB","Linkin Park":"US","Lorna Shore":"US","Mari Hamada":"JP","Mastodon":"US","Maximum the Hormone":"JP","Mayhem":"NO","Megadeth":"US","Melvins":"US","Meshuggah":"SE","Metallica":"US","Ministry":"US","Morbid Angel":"US","Motörhead":"GB","Murasaki":"JP","Mötley Crüe":"US","Neurosis":"US","Nightwish":"FI","Ningen Isu":"JP","Opeth":"SE","Ozzy Osbourne":"GB","Pantera":"US","Paradise Lost":"GB","PassCode":"JP","Periphery":"US","Phantom Excaliver":"JP","Polyphia":"US","Possessed":"US","Power Trip":"US","Queensrÿche":"US","Quiet Riot":"US","Rainbow":"GB","Rammstein":"DE","Running Wild":"DE","SHOW-YA":"JP","Sable Hills":"JP","Saint Vitus":"US","Samson":"GB","Saxon":"GB","Scarlxrd":"GB","Scorpions":"DE","Seikima-II":"JP","Sepultura":"BR","SiM":"JP","Sigh":"JP","Skyclad":"GB","Slayer":"US","Sleep Token":"GB","Slipknot":"US","Spiritbox":"CA","System of a Down":"US","The Dillinger Escape Plan":"US","Therion":"SE","Tiamat":"SE","Tony MacAlpine":"US","Turnstile":"US","Type O Negative":"US","UFO":"GB","Van Halen":"US","Venom":"GB","Vildhjarta":"SE","Whitechapel":"US","X":"JP","X JAPAN":"JP","Yngwie Malmsteen":"SE","マキシマム ザ ホルモン":"JP","人間椅子":"JP","和楽器バンド":"JP","浜田麻里":"JP","紫":"JP","聖飢魔II":"JP",
+const CC = {"Watain":"SE","Deathspell Omega":"FR","Drudkh":"UA","Summoning":"AT","Negură Bunget":"RO","Panopticon":"US","Weakling":"US","Altar of Plagues":"IE","Blut Aus Nord":"FR","Kvelertak":"NO","Liturgy":"US","Trouble":"US","Solitude Aeturnus":"US","Sleep":"US","Yob":"US","Om":"US","Windhand":"US","Anathema":"GB","Swallow the Sun":"FI","Novembers Doom":"US","Draconian":"SE","Theatre of Tragedy":"NO","High on Fire":"US","Kylesa":"US","Torche":"US","Queens of the Stone Age":"US","Fu Manchu":"US","Clutch":"US","Russian Circles":"US","Pelican":"US","Amenra":"BE","The Ocean":"DE","Rosetta":"US","Year of No Light":"FR","Sumac":"US","Symphony X":"US","Pain of Salvation":"SE","Devin Townsend":"CA","Between the Buried and Me":"US","Riverside":"PL","Leprous":"NO","Haken":"GB","Blue Öyster Cult":"US","Dokken":"US","Ratt":"US","Gary Moore":"GB","Michael Schenker Group":"DE","Tygers of Pan Tang":"GB","Raven":"GB","Witchfinder General":"GB","Manilla Road":"US","Cirith Ungol":"US","Omen":"US","Warlord":"US","Virgin Steele":"US","Tankard":"DE","Death Angel":"US","Suicidal Tendencies":"US","D.R.I.":"US","S.O.D.":"US","Watchtower":"US","Sabbat (UK)":"GB","Onslaught":"GB","Heathen":"US","Razor":"CA","Pestilence":"NL","Asphyx":"NL","Immolation":"US","Incantation":"US","Cryptopsy":"CA","Necrophagist":"DE","Decapitated":"PL","Vader":"PL","Hate Eternal":"US","Origin":"US","Ulcerate":"NZ","Spawn of Possession":"SE","Insomnium":"FI","Omnium Gatherum":"FI","Kalmah":"FI","Wintersun":"FI","Uriah Heep":"GB","Thin Lizzy":"IE","Riot":"US","W.A.S.P.":"US","Metal Church":"US","Gamma Ray":"DE","Iced Earth":"US","Nuclear Assault":"US","Sacred Reich":"US","Vio-lence":"US","Forbidden":"US","White Zombie":"US","Faith No More":"US","Helmet":"US","Life of Agony":"US","Static-X":"US","Disturbed":"US","Mudvayne":"US","Soulfly":"US","Blood Incantation":"US","Pallbearer":"US","Zeal & Ardor":"CH","Loathe":"GB","Tribulation":"SE","Galneryus":"JP","Crystal Lake":"JP","Krisiun":"BR","Mägo de Oz":"ES","Arkona":"RU","Septicflesh":"GR","Heilung":"DK","Outrage":"JP","Anthem":"JP","Sabbat":"JP","Coldrain":"JP","Band-Maid":"JP","Chthonic":"TW","Senyawa":"ID","Skid Row":"US","Whitesnake":"GB","Destruction":"DE","Annihilator":"CA","Suffocation":"US","Deicide":"US","Nile":"US","Bolt Thrower":"GB","Dismember":"SE","Gorguts":"CA","Satyricon":"NO","Cradle of Filth":"GB","Marduk":"SE","Gorgoroth":"NO","Wolves in the Throne Room":"US","Mgła":"PL","Batushka":"PL","Savatage":"US","Overkill":"US","Immortal":"NO","Ulver":"NO","Dissection":"SE","Katatonia":"SE","My Dying Bride":"GB","Cathedral":"GB","Strapping Young Lad":"CA","Soilwork":"SE","Kyuss":"US","Down":"US","Agalloch":"US","Baroness":"US","Parkway Drive":"AU","Sólstafir":"IS","Rotting Christ":"GR","Myrath":"TN","Ensiferum":"FI","Angra":"BR","Rata Blanca":"AR","Aria":"RU","Orphaned Land":"IL","Coroner":"CH","Atheist":"US","The Gathering":"NL","Jinjer":"UA","Bloodywood":"IN","Cynic":"US","AKB48":"JP","Antonio Vivaldi":"IT","As I Lay Dying":"US","Bauhaus":"GB","Cream":"GB","Discharge":"GB","Einstürzende Neubauten":"DE","Finntroll":"FI","Harakiri for the Sky":"AT","Howlin' Wolf":"US","I See Stars":"US","J.S. Bach":"DE","Jimi Hendrix":"US","King Crimson":"GB","Minor Threat":"US","Morning Musume":"JP","Muddy Waters":"US","Niccolò Paganini":"IT","Pendulum":"AU","Pentagram":"US","Perfume":"JP","Poison":"US","Public Enemy":"US","Red Hot Chili Peppers":"US","Richard Wagner":"DE","Robert Johnson":"US","Run-DMC":"US","Rush":"CA","Skrillex":"US","Suicide Silence":"US","The Cure":"GB","The Jimi Hendrix Experience":"GB","The Prodigy":"GB","The Sisters of Mercy":"GB","Vinnie Moore":"US","Yes":"GB","Yngwie J. Malmsteen":"SE","バッハ":"DE","パガニーニ":"IT","ワーグナー":"DE","AC/DC":"AU","ANTHEM":"JP","Aerosmith":"US","Alcest":"FR","Amesoeurs":"FR","Angel Witch":"GB","Animals as Leaders":"US","Anthrax":"US","Arch Enemy":"SE","Architects":"GB","At the Gates":"SE","Attack Attack!":"US","Autopsy":"US","Avenged Sevenfold":"US","BABYMETAL":"JP","BAND-MAID":"JP","BOW WOW":"JP","Bad Omens":"US","Bathory":"SE","Black Sabbath":"GB","Blue Cheer":"US","Blues Creation":"JP","Bon Jovi":"US","Boris":"JP","Botch":"US","Bring Me the Horizon":"GB","Budgie":"GB","Cacophony":"US","Candlemass":"SE","Carcass":"GB","Celtic Frost":"CH","Church of Misery":"JP","City Morgue":"US","Coal Chamber":"US","Code Orange":"US","Converge":"US","Crossfaith":"JP","Cult of Luna":"SE","DIR EN GREY":"JP","Dark Angel":"US","Dark Tranquillity":"SE","Darkthrone":"NO","Deafheaven":"US","Death":"US","Deep Purple":"GB","Def Leppard":"GB","Deftones":"US","Despised Icon":"CA","Diamond Head":"GB","Dimmu Borgir":"NO","Dio":"US","DragonForce":"GB","Dream Theater":"US","Earth Crisis":"US","Electric Wizard":"GB","Eluveitie":"CH","Emperor":"NO","Enter Shikari":"GB","Epica":"NL","Exhorder":"US","Eyehategod":"US","Fates Warning":"US","Flower Travellin' Band":"JP","GALNERYUS":"JP","Ghost":"SE","Ghostemane":"US","Godflesh":"GB","Gojira":"FR","Guns N' Roses":"US","Hanabie.":"JP","Hanoi Rocks":"FI","Helloween":"DE","Integrity":"US","Iron Maiden":"GB","Isis":"US","Judas Priest":"GB","KISS":"US","Killswitch Engage":"US","Knocked Loose":"US","Korn":"US","Korpiklaani":"FI","Kreator":"DE","LADYBABY":"JP","LOUDNESS":"JP","LOVEBITES":"JP","Lamb of God":"US","Led Zeppelin":"GB","Linkin Park":"US","Lorna Shore":"US","Mari Hamada":"JP","Mastodon":"US","Maximum the Hormone":"JP","Mayhem":"NO","Megadeth":"US","Melvins":"US","Meshuggah":"SE","Metallica":"US","Ministry":"US","Morbid Angel":"US","Motörhead":"GB","Murasaki":"JP","Mötley Crüe":"US","Neurosis":"US","Nightwish":"FI","Ningen Isu":"JP","Opeth":"SE","Ozzy Osbourne":"GB","Pantera":"US","Paradise Lost":"GB","PassCode":"JP","Periphery":"US","Phantom Excaliver":"JP","Polyphia":"US","Possessed":"US","Power Trip":"US","Queensrÿche":"US","Quiet Riot":"US","Rainbow":"GB","Rammstein":"DE","Running Wild":"DE","SHOW-YA":"JP","Sable Hills":"JP","Saint Vitus":"US","Samson":"GB","Saxon":"GB","Scarlxrd":"GB","Scorpions":"DE","Seikima-II":"JP","Sepultura":"BR","SiM":"JP","Sigh":"JP","Skyclad":"GB","Slayer":"US","Sleep Token":"GB","Slipknot":"US","Spiritbox":"CA","System of a Down":"US","The Dillinger Escape Plan":"US","Therion":"SE","Tiamat":"SE","Tony MacAlpine":"US","Turnstile":"US","Type O Negative":"US","UFO":"GB","Van Halen":"US","Venom":"GB","Vildhjarta":"SE","Whitechapel":"US","X":"JP","X JAPAN":"JP","Yngwie Malmsteen":"SE","マキシマム ザ ホルモン":"JP","人間椅子":"JP","和楽器バンド":"JP","浜田麻里":"JP","紫":"JP","聖飢魔II":"JP",
  "Within Temptation":"NL","Twisted Sister":"US","Cannibal Corpse":"US","Crowbar":"US","In Flames":"SE","TesseracT":"GB","Blind Guardian":"DE","Amorphis":"FI","Machine Head":"US","Rob Zombie":"US","Electric Callboy":"DE","Enslaved":"NO","Burzum":"NO","Entombed":"SE","Obituary":"US","Testament":"US","Exodus":"US","Sodom":"DE","Accept":"DE","Manowar":"US","Stratovarius":"FI","Children of Bodom":"FI","Behemoth":"PL","Moonspell":"PT","Tool":"US","Fear Factory":"US","Sabaton":"SE","Amon Amarth":"SE","Rage Against the Machine":"US","Limp Bizkit":"US","Nine Inch Nails":"US","Killing Joke":"GB","Throbbing Gristle":"GB","Black Flag":"US","Cypress Hill":"US","Avatar":"SE","Trivium":"US","Lacuna Coil":"IT","Rhapsody of Fire":"IT","Arch Enemy":"SE","Infant Annihilator":"GB","Cryptic Shift":"GB","Urne":"GB","MØL":"DK","Nervosa":"BR","Mötley Crue":"US"};
 const flagEmoji = cc => cc ? cc.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0))) : "";
 const flag = name => { const cc = CC[String(name || "").trim()]; return cc ? flagEmoji(cc) + " " : ""; };
@@ -2477,6 +2489,11 @@ function renderPanel(g) {
     }
     (infl ? [kindTag, infl, pBranch, desc, pLadder, more] : [kindTag, pMeter, pProg, pLadder, pBranch, desc, more]).forEach(x => { if (x) P.append(x); });
   } else P.classList.remove("sheet-mode");
+  // albums of this genre, then a jump to the full filtered list
+  try { const ga = ALBUMS.filter(x => x[4] === g.id).sort((p, q) => (isEssential(q) - isEssential(p)) || p[2] - q[2]);
+    if (ga.length) { const sh = el("section", "shelf rel-shelf g-albums"), hd = el("div", "shelf-h"); hd.append(el("h3", null, T(`${gName(g)}の名盤（${ga.length}枚）`, `${gName(g)} albums (${ga.length})`)));
+      const all = el("button", "shelf-all", T("すべて見る →", "See all →")); all.type = "button"; all.addEventListener("click", () => { if (typeof closeSheet === "function") try { closeSheet(); } catch (e) {} openSec("albums"); setTimeout(() => window.albGenre && window.albGenre(g.id), 0); });
+      hd.append(all); const row = el("div", "shelf-row"); ga.slice(0, 12).forEach(x => row.append(albTile(x))); sh.append(hd, row); P.append(sh); } } catch (e) {}
   if (typeof updateProgress === "function") updateProgress();
 }
 
@@ -3660,7 +3677,77 @@ const ALBUMS = [["Black Sabbath","Black Sabbath",1970,"GB","heavy",5,"雨音と�
 ["Omnium Gatherum","The Burning Cold",2018,"FI","melodeath",0,"Dan Swanöが仕上げた、伸びやかなメロデスの8作目","Melodic eighth album mixed by Dan Swanö"],
 ["Children of Bodom","Follow the Reaper",2000,"FI","melodeath",0,"パワーメタル色を強めフィンランド3位を記録した3作目","Power-metal-leaning third album, No. 3 in Finland"],
 ["Kalmah","Swampsong",2003,"FI","melodeath",0,"ケミ録音、キーボードのHiltula参加最後となる3作目","Third album, the last with keyboardist Pasi Hiltula"],
-["Wintersun","Wintersun",2004,"FI","melodeath",0,"Jari Mäenpääがほぼ一人で作り上げた壮大なデビュー作","Sweeping debut built almost single-handedly by Jari Mäenpää"]
+["Wintersun","Wintersun",2004,"FI","melodeath",0,"Jari Mäenpääがほぼ一人で作り上げた壮大なデビュー作","Sweeping debut built almost single-handedly by Jari Mäenpää"],
+["Bathory","Blood Fire Death",1988,"SE","black",0,"ブラックメタルにヴァイキング・メタルの萌芽を持ち込んだ4作目","Fourth album, black metal with the first seeds of Viking metal"],
+["Mayhem","Deathcrush",1987,"NO","black",0,"スラッシュ色が濃く、ブラックメタルに影響を与えたEP","Thrash-soaked EP that left its mark on black metal"],
+["Darkthrone","A Blaze in the Northern Sky",1992,"NO","black",0,"デスメタルから転じた初のブラック作、「Unholy Trinity」の第1作","First black metal album and opener of the \"Unholy Trinity\""],
+["Emperor","Anthems to the Welkin at Dusk",1997,"NO","black",0,"速さとギターを前に出したシンフォニック・ブラックの2作目","Faster, guitar-driven symphonic black metal second album"],
+["Immortal","Pure Holocaust",1993,"NO","black",0,"氷と雪の世界を高速で描いたImmortalの2作目","Immortal's faster second album of ice, snow and storms"],
+["Burzum","Filosofem",1996,"NO","black",0,"反復とローファイ音響でダーク・アンビエントに迫る4作目","Repetitive, lo-fi fourth album bordering on dark ambient"],
+["Dissection","The Somberlain",1993,"SE","black",0,"ブラックメタルに旋律を重ねた、原点ラインナップ唯一の作品","Melodic black metal debut, the original lineup's only album"],
+["Watain","Lawless Darkness",2010,"SE","black",0,"グラミス賞も得た70分超の大作ブラックメタル","Grammis-winning, 70-minute-plus epic black metal"],
+["Deathspell Omega","Si monumentum requires, circumspice",2004,"FR","black",0,"前衛へ踏み出した、悪魔をめぐる三部作の第1部","Avant-garde turn and first part of a Devil-themed trilogy"],
+["Bathory","Hammerheart",1990,"SE","folk",0,"ヴァイキング・メタルの礎とされる5作目","Fifth album, regarded as a cornerstone of Viking metal"],
+["Drudkh","Autumn Aurora",2004,"UA","black",0,"初めてシンセを導入した、秋の気配漂う2作目","Second album and the first to add synths, steeped in autumn atmosphere"],
+["Summoning","Minas Morgul",1995,"AT","black",0,"トールキン世界を中世風シンセで描いた出世作","Tolkien-inspired breakthrough built on medieval-tinged synths"],
+["Negură Bunget","Om",2006,"RO","black",0,"民族楽器とプログレを織り込んだルーマニアのコンセプト作","Romanian concept album weaving folk instruments and prog into black metal"],
+["Panopticon","Kentucky",2012,"US","black",0,"ブラックメタルとブルーグラスで政治と環境を歌う","Black metal meets bluegrass, with political and environmental themes"],
+["Weakling","Dead as Dreams",2000,"US","black",0,"全曲10分超、解散後に世に出た唯一作","Their only album, released after the split; every song over ten minutes"],
+["Altar of Plagues","Mammal",2011,"IE","black",0,"4曲52分、ポストメタルに迫るアイルランド産長尺作","Four tracks in 52 minutes, atmospheric black metal edging into post-metal"],
+["Blut Aus Nord","The Work Which Transforms God",2003,"FR","black",0,"不協和音とインダストリアルで変貌した4作目","Fourth album, reshaped by dissonance and industrial textures"],
+["Kvelertak","Kvelertak",2010,"NO","black",0,"Kurt Ballou制作、ノルウェー語のブラックンロール","Kurt Ballou-produced black 'n' roll sung in Norwegian"],
+["Liturgy","Aesthethica",2011,"US","black",0,"マスロックやノイズを取り込んだ賛否両論の2作目","Divisive second album folding in math rock and noise"],
+["Wolves in the Throne Room","Celestial Lineage",2011,"US","black",0,"女性ボーカルとアンビエントを交えたポスト・ブラック","Post-black metal threaded with female vocals and ambient interludes"],
+["Black Sabbath","13",2013,"GB","doom",0,"オジー復帰の最終作、英米1位とグラミー獲得","Final album with Ozzy back; UK/US No. 1 and a Grammy"],
+["Candlemass","Nightfall",1987,"SE","doom",0,"メサイア・マーコリン初参加のエピック・ドゥーム","Epic doom debut of vocalist Messiah Marcolin"],
+["Trouble","Psalm 9",1984,"US","doom",0,"初期ドゥームの一枚に数えられるデビュー作","Debut often cited among the first doom metal records"],
+["Pentagram","Relentless",1985,"US","doom",0,"80年代初頭の録音をまとめた米国ドゥームの原点","Early-80s recordings that anchor American doom"],
+["Solitude Aeturnus","Into the Depths of Sorrow",1991,"US","doom",0,"Robert Loweの歌が映えるエピック・ドゥーム","Epic doom debut led by Robert Lowe's voice"],
+["Electric Wizard","Come My Fanatics...",1997,"GB","doom",0,"英国ドゥームの転機となった轟音の2作目","Crushing second album that turned UK doom around"],
+["Sleep","Dopesmoker",2003,"US","doom",0,"約63分1曲、お蔵入りを経て世に出た大作","A single 63-minute track, released after years shelved"],
+["Yob","Clearing the Path to Ascend",2014,"US","doom",0,"Rolling Stone誌が年間メタル1位に選んだ4曲","Four long tracks, Rolling Stone's top metal album of 2014"],
+["Om","Advaitic Songs",2012,"US","doom",0,"弦や民族楽器を加え、3言語で歌う5作目","Doom widened with strings and traditional instruments"],
+["Windhand","Grief's Infernal Flower",2015,"US","doom",0,"Jack Endino制作、71分に及ぶ重いドゥーム","Jack Endino-produced doom, 71 minutes long"],
+["Paradise Lost","Draconian Times",1995,"GB","gothic",0,"ゴシック・ロックの陰りとメタルの重さを結んだ5作目","Fifth album fusing goth-rock gloom with metal heft"],
+["Anathema","The Silent Enigma",1995,"GB","doom",0,"ヴィンセントが歌い始めた、霧のようなドゥーム","Misty doom, Vincent Cavanagh's first album on lead vocals"],
+["My Dying Bride","The Angel and the Dark River",1995,"GB","doom",0,"バイオリンが泣く、ゆったりとした英国ドゥーム","Slow British doom led by weeping violin"],
+["Type O Negative","October Rust",1996,"US","gothic",0,"米国ゴールドを得たType O Negativeの4作目","Gold-certified fourth album of brooding gothic metal"],
+["Tiamat","Wildhoney",1994,"SE","gothic",0,"Century Media屈指の売上を記録したゴシック作","Gothic metal classic and a Century Media best-seller"],
+["Katatonia","The Great Cold Distance",2006,"SE","doom",0,"「My Twin」「July」を収めた7作目","Seventh album, home of \"My Twin\" and \"July\""],
+["Swallow the Sun","Ghosts of Loss",2005,"FI","doom",0,"『ツイン・ピークス』の影が漂うメロディック・ドゥーム","Melodic doom haunted by the mood of Twin Peaks"],
+["Novembers Doom","The Pale Haunt Departure",2005,"US","doom",0,"Dan Swanöがミックスした5作目のドゥーム作","Fifth album of doom, mixed by Dan Swanö"],
+["Draconian","Arcane Rain Fell",2005,"SE","gothic",0,"ルシファーの堕天を描く男女ボーカルの大作","Male/female-voiced epic on Lucifer's fall from Heaven"],
+["Theatre of Tragedy","Velvet Darkness They Fear",1996,"NO","gothic",0,"美女と野獣の掛け合いで聴かせるゴシック・メタル","Gothic metal built on beauty-and-beast vocal duets"],
+["Crowbar","Crowbar",1993,"US","sludge",0,"Phil Anselmoがプロデュースした、遅く重いスラッジの2作目","Phil Anselmo-produced second album of slow, heavy sludge"],
+["Neurosis","Enemy of the Sun",1993,"US","sludge",0,"26分の「Cleanse」を含む、後の作風を形づくった4作目","Fourth album, closing with the 26-minute \"Cleanse\", that set Neurosis's later style"],
+["Mastodon","Remission",2002,"US","sludge",0,"「火」をテーマにした技巧派スラッジのデビュー作","Fire-themed debut of technical, progressive sludge"],
+["High on Fire","Blessed Black Wings",2005,"US","sludge",0,"Steve Albini録音、Matt Pike率いるトリオの3作目","Steve Albini-recorded third album from Matt Pike's trio"],
+["Kylesa","Static Tensions",2009,"US","sludge",0,"ツインドラムとツインボーカルを擁する編成での4作目","Fourth album from a lineup with twin drums and twin vocals"],
+["Torche","Meanderthal",2008,"US","sludge",0,"全13曲36分、Decibel誌の2008年1位に選ばれた2作目","13 songs in 36 minutes, Decibel's No. 1 extreme album of 2008"],
+["Sleep","The Sciences",2018,"US","doom",0,"約20年ぶりに不意打ちで出たストーナー・ドゥームの4作目","Surprise-released fourth album, Sleep's first in about 20 years"],
+["Queens of the Stone Age","Songs for the Deaf",2002,"US","doom",0,"Dave Grohl参加、砂漠へのドライブを描くコンセプト作","Desert-drive concept album with Dave Grohl on drums"],
+["Fu Manchu","The Action Is Go",1997,"US","doom",0,"元KyussのBrant Bjorkがドラムで参加した4作目","Fourth album with ex-Kyuss drummer Brant Bjork"],
+["Clutch","Blast Tyrant",2004,"US","doom",0,"「The Mob Goes Wild」を収めたDRT移籍第1弾の6作目","Sixth album and DRT debut, featuring \"The Mob Goes Wild\""],
+["Isis","Panopticon",2004,"US","postmetal",0,"監視社会を主題にしたコンセプト作、ポストメタルの代表作","Concept album on surveillance, a post-metal landmark"],
+["Cult of Luna","Somewhere Along the Highway",2006,"SE","postmetal",0,"男性の孤独を描く、納屋で一発録りしたコンセプト作","A concept album on male loneliness, cut live in a barn"],
+["Russian Circles","Station",2008,"US","postmetal",0,"歌なしで重さと静けさを行き来するインスト2作目","Instrumental second album swinging between heavy and calm"],
+["Pelican","The Fire in Our Throats Will Beckon the Thaw",2005,"US","postmetal",0,"自然を主題にしたポストメタル作、Decibel誌年間1位","Nature-themed post-metal album, Decibel's No. 1 of 2005"],
+["Amenra","Mass VI",2017,"BE","postmetal",0,"ベルギー発、Massシリーズで初のチャート入り作","Belgian Mass-series album, the band's first to chart"],
+["The Ocean","Pelagial",2013,"DE","postmetal",0,"海の深度帯を曲順でたどる、沈み込むコンセプト作","A concept album descending through the ocean's depth zones"],
+["Rosetta","The Galilean Satellites",2005,"US","postmetal",0,"2枚を同時再生できる、宇宙を描くデビュー作","Space-themed debut whose two discs play simultaneously"],
+["Neurosis","Times of Grace",1999,"US","postmetal",0,"Albiniと初めて組んだ、Neurosisの代表作の一つ","First Albini collaboration, among Neurosis's best"],
+["Year of No Light","Ausserwelt",2010,"FR","postmetal",0,"長尺4曲で描く、フランス発の重厚なポストメタル","Four long, heavy post-metal pieces from France"],
+["Sumac","Love in Shadow",2018,"US","postmetal",0,"即興を軸に長尺4曲で組んだSumacの3作目","Sumac's third: four long tracks built on improvisation"],
+["Dream Theater","Metropolis Pt. 2: Scenes from a Memory",1999,"US","prog",0,"前世と殺人の謎を描いた初のコンセプト作","Their first concept album, a past-life murder mystery"],
+["Opeth","Still Life",1999,"SE","prog",0,"悲恋と復讐を描くデス×叙情のコンセプト作","A death-meets-melody concept album of love and vengeance"],
+["Opeth","Ghost Reveries",2005,"SE","prog",0,"オカルトを題材にしたRoadrunner移籍第1弾","Occult-themed Roadrunner debut that topped 2005 lists"],
+["Symphony X","The Divine Wings of Tragedy",1997,"US","prog",0,"約21分の表題曲を擁するネオクラ・プログレ作","Neoclassical prog built around a 21-minute title epic"],
+["Pain of Salvation","Remedy Lane",2002,"SE","prog",0,"愛と喪失を3章で描くブレイクスルー作","A three-chapter breakthrough about love and loss"],
+["Devin Townsend","Ocean Machine: Biomech",1997,"CA","prog",0,"本人が「自分に近い音楽」と語ったソロ作","The solo record Townsend called the music closest to him"],
+["Between the Buried and Me","Colors",2007,"US","prog",0,"全編が一つの組曲のように流れる、初の全米トップ100入り作","A genre-hopping album that plays as one continuous suite"],
+["Riverside","Second Life Syndrome",2005,"PL","prog",0,"Reality Dream三部作の中編、重さを増した2作目","Heavier middle chapter of the Reality Dream trilogy"],
+["Leprous","Bilateral",2011,"NO","prog",0,"Ihsahn参加、アヴァンギャルド色を帯びた2作目","Avant-garde prog second album featuring Ihsahn"],
+["Haken","The Mountain",2013,"GB","prog",0,"「Cockroach King」を含む英国プログメタルの3作目","British prog metal third album with \"Cockroach King\""]
 ];
 let ALB_D = null;
 const RS_URL = "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/";
@@ -3681,6 +3768,12 @@ const albBySlug = s => { if (!ALB_BY_SLUG) { ALB_BY_SLUG = {}; ALBUMS.forEach(a 
 const albEra = y => y < 1980 ? "70" : y < 1990 ? "80" : y < 2000 ? "90" : y < 2010 ? "00" : "10";
 const HIDDEN_ALB = new Set(["Outrage|The Final Day", "Sabbat|Envenom", "Church of Misery|Master of Brutality", "Senyawa|Alkisah", "Bolt Thrower|...For Victory", "Gorguts|Obscura", "Dismember|Like an Ever Flowing Stream", "Destruction|Infernal Overkill", "Annihilator|Alice in Hell", "Mgła|Exercises in Futility", "Enslaved|Below the Lights", "Coroner|Mental Vortex", "Atheist|Unquestionable Presence", "Cynic|Focus", "Sigh|Scorn Defeat", "Eyehategod|Take as Needed for Pain", "Godflesh|Streetcleaner", "Melvins|Bullhead", "Diamond Head|Lightning to the Nations", "Voivod|Dimension Hatröss", "Dark Angel|Darkness Descends", "Autopsy|Mental Funeral", "Saint Vitus|Born Too Late", "Cathedral|Forest of Equilibrium", "Botch|We Are the Romans", "Agalloch|The Mantle", "Possessed|Seven Churches", "Fates Warning|Awaken the Guardian", "Ulver|Bergtatt", "Sólstafir|Svartir Sandar", "Myrath|Legacy", "Rotting Christ|Theogonia", "Aria|Hero of Asphalt", "Rata Blanca|Magos, espadas y rosas", "Orphaned Land|Mabool", "The Gathering|Mandylion", "Cult of Luna|Salvation", "Boris|Pink", "Kyuss|Welcome to Sky Valley"]);
 const isHidden = a => HIDDEN_ALB.has(a[0] + "|" + a[1]);
+// the starter 100: Rolling Stone's list plus 28 cornerstones it leaves out
+const ESSENTIAL_EXTRA = ["Led Zeppelin|Led Zeppelin", "Deep Purple|Machine Head", "Motörhead|Ace of Spades", "Helloween|Keeper of the Seven Keys Part I", "Pantera|Cowboys from Hell", "X JAPAN|BLUE BLOOD", "Nightwish|Oceanborn", "Slipknot|Slipknot", "BABYMETAL|BABYMETAL", "Judas Priest|Painkiller", "Rammstein|Mutter", "Ghost|Meliora", "Behemoth|The Satanist", "Bring Me the Horizon|Sempiternal", "Guns N' Roses|Appetite for Destruction", "Def Leppard|Hysteria", "AC/DC|Back in Black", "Linkin Park|Hybrid Theory", "Gojira|Magma", "Mastodon|Crack the Skye", "Death|Symbolic", "Arch Enemy|Wages of Sin", "In Flames|The Jester Race", "Sepultura|Roots", "Dimmu Borgir|Enthrone Darkness Triumphant", "Emperor|In the Nightside Eclipse", "LOUDNESS|THUNDER IN THE EAST"];
+let ESSENTIAL = null;
+const isEssential = a => { if (!ESSENTIAL) { ESSENTIAL = new Set(ESSENTIAL_EXTRA); ALBUMS.forEach(x => { if (x[5]) ESSENTIAL.add(x[0] + "|" + x[1]); }); } return ESSENTIAL.has(a[0] + "|" + a[1]); };
+// genre families: the tabs at the top of the album page
+const FAMILIES = [["classic", "正統派・ハード", "Classic & hard", ["hard", "heavy", "nwobhm", "glam"]], ["thrash", "スラッシュ", "Thrash", ["thrash", "groove"]], ["death", "デス", "Death", ["death", "melodeath"]], ["black", "ブラック", "Black", ["black", "blackgaze"]], ["doom", "ドゥーム・スラッジ・ゴシック", "Doom, sludge & gothic", ["doom", "sludge", "postmetal", "gothic"]], ["prog", "プログレ・ジェント", "Prog & djent", ["prog", "djent", "mathcore"]], ["power", "パワー・シンフォ・フォーク", "Power, symphonic & folk", ["power", "neoclassical", "symphonic", "folk"]], ["modern", "ニュー・コア・インダストリアル", "Nu, core & industrial", ["nu", "industrial", "metalcore", "deathcore", "electronicore", "trapmetal", "kawaii"]], ["jp", "🇯🇵 日本", "🇯🇵 Japan", null]];
 const isAbroad = a => a[3] !== "US" && a[3] !== "GB";
 const albLikeThis = a => { const g = byId[a[4]], near = new Set([a[4], ...(g ? [...g.par, ...g.kids] : [])]);
   return ALBUMS.filter(x => x !== a && x[0] !== a[0]).map(x => [x, (x[4] === a[4] ? 0 : near.has(x[4]) ? 50 : 999) + Math.abs(x[2] - a[2]) + (HEARD[albKey(x)] ? 30 : 0)]).sort((p, q) => p[1] - q[1]).slice(0, 3).map(p => p[0]); };
@@ -3794,7 +3887,8 @@ function albTile(a) {
   const s = albSlug(a), t = el("button", "atile"); t.type = "button"; t.dataset.s = s; t.dataset.era = albEra(a[2]);
   t.classList.toggle("is-heard", !!HEARD[albKey(a)]);
   { let h = 0; for (const c of a[0] + a[1]) h = (h * 31 + c.codePointAt(0)) % 360; t.style.setProperty("--h", h); }
-  t.append(el("span", "at-y", String(a[2])), el("b", "at-t", a[1]), el("span", "at-a", flagEmoji(a[3]) + " " + a[0]), el("span", "at-g", gName(byId[a[4]])));
+  if (isEssential(a)) t.classList.add("ess");
+  t.append(el("span", "at-y", String(a[2]) + (isEssential(a) ? " ★" : "")), el("b", "at-t", a[1]), el("span", "at-a", flagEmoji(a[3]) + " " + a[0]), el("span", "at-g", gName(byId[a[4]])));
   t.setAttribute("aria-label", `${a[2]} ${a[1]} / ${a[0]}`);
   t.addEventListener("click", () => openAlbum(s));
   applyCover(t, a);
@@ -3804,8 +3898,20 @@ function renderAlbums() {
   const box = $("#albumBox"); if (!box) return; box.replaceChildren();
   $("#albumH").textContent = T(`名盤${ALBUMS.length}`, `${ALBUMS.length} Essential Albums`);
   $("#albumLede").textContent = T(`1969年から2020年代まで、まず聴いてほしい${ALBUMS.length}枚（追加中）。カードを押すと解説が開きます。解説はこのサイト独自のもので、評価の記録には出典を付けています。`, `From 1969 to the 2020s, ${ALBUMS.length} albums to hear first (still growing). Tap a card for the notes. The notes are this site's own; recorded accolades come with sources.`);
-  const st = { q: "", era: "all", g: "all", jp: false, rs: false, unheard: false, abroad: false, hidden: false };
+  const st = { q: "", era: "all", g: "all", jp: false, rs: false, unheard: false, abroad: false, hidden: false, fam: "all", tier: "ess", sort: "year" };
   const tools = el("div", "alb-tools");
+  // genre families as tabs
+  const fams = el("div", "chips alb-fams");
+  [["all", T("すべてのジャンル", "All genres"), "All genres"], ...FAMILIES].forEach(([k, j, e]) => { const b = el("button", "chip" + (k === "all" ? " on" : ""), k === "all" ? j : T(j, e)); b.type = "button"; b.dataset.f = k;
+    b.addEventListener("click", () => { st.fam = k; st.g = "all"; gs.value = "all"; fams.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); b.scrollIntoView({ inline: "nearest", block: "nearest" }); }); fams.append(b); });
+  // starter 100 or everything
+  const tier = el("div", "seg alb-tier"), tEss = el("button", "on"), tAll = el("button"); tEss.type = tAll.type = "button";
+  const paintTier = () => { tEss.classList.toggle("on", st.tier === "ess"); tAll.classList.toggle("on", st.tier === "all"); tEss.textContent = T("★ 入門の100枚", "★ Starter 100"); tAll.textContent = T(`すべて ${ALBUMS.length}`, `All ${ALBUMS.length}`); };
+  tEss.addEventListener("click", () => { st.tier = "ess"; paintTier(); draw(); }); tAll.addEventListener("click", () => { st.tier = "all"; paintTier(); draw(); }); tier.append(tEss, tAll); paintTier();
+  // sort order
+  const so = el("select", "alb-sort"); so.setAttribute("aria-label", T("並び順", "Sort"));
+  [["year", T("年代順", "By year")], ["new", T("新しく入った順", "Newly added")], ["unheard", T("まだ聴いていない順", "Not heard first")]].forEach(([v, l]) => so.append(new Option(l, v)));
+  so.addEventListener("change", () => { st.sort = so.value; draw(); });
   const q = el("input"); q.type = "search"; q.placeholder = T("バンド名・アルバム名で探す（カタカナでもOK）", "Search band or album"); q.className = "alb-q";
   q.addEventListener("input", () => { st.q = q.value.trim().toLowerCase(); draw(); });
   const eras = el("div", "chips");
@@ -3827,9 +3933,10 @@ function renderAlbums() {
   more.hidden = true; more.append(flags);
   mb.addEventListener("click", () => { more.hidden = !more.hidden; mb.classList.toggle("on", !more.hidden); });
   const top = el("div", "alb-bar"); eras.classList.add("alb-eras"); top.append(eras, mb);
+  const tierRow = el("div", "alb-tierrow"); tierRow.append(tier, so);
   const resume = el("button", "chip alb-resume"); resume.type = "button"; resume.hidden = true;
   const cnt = el("div", "alb-cnt"); cnt.append(count, resume);
-  tools.append(top, more);
+  tools.append(fams, top, more);
   const srow = el("div", "alb-search"); srow.append(q, cnt);
   // draw only what is near the screen: 40 cards first, then 40 more as you scroll
   const STEP = 40; let rows = [], shown = 0;
@@ -3847,9 +3954,11 @@ function renderAlbums() {
   albumResume = () => { let id = ""; try { id = localStorage.getItem("hmm-albpos") || ""; } catch (e) {}
     const a = id && albBySlug(id); resume.hidden = !a || scrollY > 600; if (resume.hidden) return;
     resume.textContent = T("前回見た盤：", "Last opened: ") + a[2] + " " + a[1]; resume.onclick = () => openAlbum(id); };
-  albumReset = () => { st.q = ""; q.value = ""; st.era = "all"; st.g = "all"; gs.value = "all"; ["jp", "rs", "unheard", "abroad", "hidden"].forEach(k => st[k] = false); tools.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.k === "all")); draw(); };
+  albumReset = () => { st.q = ""; q.value = ""; st.era = "all"; st.g = "all"; gs.value = "all"; st.fam = "all"; ["jp", "rs", "unheard", "abroad", "hidden"].forEach(k => st[k] = false); tools.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.k === "all" || c.dataset.f === "all")); draw(); };
+  // from a genre elsewhere (tree): show every album of that genre
+  window.albGenre = gid => { albumReset(); st.g = gid; gs.value = gid; st.tier = "all"; paintTier(); more.hidden = false; mb.classList.add("on"); draw(); scrollToEl(grid); };
   const setOnly = key => { albumReset(); st[key] = true; TG[key].classList.add("on"); more.hidden = false; mb.classList.add("on"); draw(); scrollToEl(grid); };
-  const activeN = () => [st.q, st.g !== "all", st.jp, st.rs, st.unheard, st.abroad, st.hidden].filter(Boolean).length;
+  const activeN = () => [st.q, st.g !== "all", st.fam !== "all", st.jp, st.rs, st.unheard, st.abroad, st.hidden].filter(Boolean).length;
   // shelves: a few ways in when nothing is filtered yet
   const drawShelves = () => {
     shelves.replaceChildren(); if (activeN() || st.era !== "all") { shelves.hidden = true; return; } shelves.hidden = false;
@@ -3869,7 +3978,13 @@ function renderAlbums() {
     });
   };
   const draw = () => {
-    rows = ALBUMS.slice().sort((a, b) => a[2] - b[2]).filter(a => {
+    const order = ALBUMS.map((a, k) => [a, k]);
+    const byYear = (p, q2) => p[0][2] - q2[0][2] || p[1] - q2[1];
+    order.sort(st.sort === "new" ? (p, q2) => q2[1] - p[1] : st.sort === "unheard" ? (p, q2) => (!!HEARD[albKey(p[0])] - !!HEARD[albKey(q2[0])]) || byYear(p, q2) : byYear);
+    const fam = FAMILIES.find(f => f[0] === st.fam);
+    rows = order.map(p => p[0]).filter(a => {
+      if (st.tier === "ess" && !st.q && !isEssential(a)) return false;
+      if (fam && (fam[3] ? !fam[3].includes(a[4]) : a[3] !== "JP")) return false;
       const [art, ttl, yr, cc, gid, rs] = a;
       if (st.era !== "all" && albEra(yr) !== st.era) return false;
       if (st.g !== "all" && gid !== st.g) return false;
@@ -3889,9 +4004,10 @@ function renderAlbums() {
     const nh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 0, y0 = box.getBoundingClientRect().top + scrollY - nh;
     if (scrollY > y0) window.scrollTo({ top: y0, behavior: "instant" });
     if (!rows.length) grid.append(el("p", "disclaimer", T("条件に合うアルバムはありません。", "No albums match.")));
+    allH.textContent = (st.tier === "ess" && !st.q ? T("★ 入門の100枚", "★ Starter 100") : T("すべての名盤", "All albums")) + T(`（${rows.length}枚・${so.options[so.selectedIndex].text}）`, ` (${rows.length}, ${so.options[so.selectedIndex].text})`);
   };
   const allH = el("h3", "alb-allh", T("年代順にすべて", "Everything, by year"));
-  box.append(srow, shelves, tools, allH, grid, sentinel, el("p", "disclaimer", T("「Wikipediaで調べる」は検索結果を開きます。Rolling Stoneの順位は2017年の「The 100 Greatest Metal Albums of All Time」に基づきます。名盤は今後も追加していきます。", "\"Look up on Wikipedia\" opens a search. Rolling Stone ranks are from its 2017 \"The 100 Greatest Metal Albums of All Time\". More albums will be added.")));
+  box.append(srow, shelves, tools, tierRow, allH, grid, sentinel, el("p", "disclaimer", T("「Wikipediaで調べる」は検索結果を開きます。Rolling Stoneの順位は2017年の「The 100 Greatest Metal Albums of All Time」に基づきます。名盤は今後も追加していきます。", "\"Look up on Wikipedia\" opens a search. Rolling Stone ranks are from its 2017 \"The 100 Greatest Metal Albums of All Time\". More albums will be added.")));
   draw();
 }
 
@@ -4141,7 +4257,10 @@ function renderBands() {
       const top = el("div", "alb-top"); top.append(el("span", "alb-y", String(b.y)));
       const nm = el("div", "alb-name"); nm.append(el("b", null, flagEmoji(b.cc) + " " + b.n), el("span", null, T(`${b.fr[0]}で結成`, `Formed in ${b.fr[1]}`))); top.append(nm);
       // a small cover of the band's earliest album in the list, once covers are known
-      { const al = ALBUMS.filter(x => x[0] === b.n).sort((p, q) => p[2] - q[2])[0]; if (al) { const bc = el("a", "band-cv"); bc.href = "#" + albSlug(al); bc.dataset.cv = al[0] + "|" + al[1]; bc.setAttribute("aria-label", `『${al[1]}』`); bc.append(el("span", "cv-ph")); top.prepend(bc); miniCover(bc); } }
+      // every album of the band in the list, as small covers under its name
+      { const als = ALBUMS.filter(x => x[0] === b.n).sort((p, q) => p[2] - q[2]); if (als.length) { const strip = el("div", "band-strip");
+        als.forEach(al => { const bc = el("a", "band-cv"); bc.href = "#" + albSlug(al); bc.dataset.cv = al[0] + "|" + al[1]; bc.title = `${al[2]}『${al[1]}』`; bc.setAttribute("aria-label", bc.title); bc.append(el("span", "cv-ph"), el("small", null, String(al[2]))); miniCover(bc); strip.append(bc); });
+        nm.append(strip); } }
       card.append(top, el("p", "alb-d", T(...b.s)));
       const meta = el("div", "alb-meta");
       b.g.forEach(gid => { if (!byId[gid]) return; const gl = el("a", "pgenre", gName(byId[gid])); gl.prepend(gIcon(gid)); gl.href = "#tree"; gl.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); selectGenre(gid, true); }); meta.append(gl); });
@@ -4414,7 +4533,7 @@ function nextAlbum(from) {
 }
 // newest first. d = date added (YYYY-MM-DD)
 const NEWS = [
-  { d: "2026-12-24", j: "名盤を120枚追加して339枚に（80年代正統派・NWOBHM、スラッシュ、デス、メロデス、パワーメタル、聖飢魔II・GALNERYUSなど英米以外）", e: "120 more albums (339 in total)", h: "#albums" },
+  { d: "2026-12-24", j: "名盤を140枚追加して409枚に。名盤ページに「★入門の100枚／すべて」の切り替え、ジャンル系統タブ、並び順（年代順・新しく入った順・まだ聴いていない順）を追加。系統樹のジャンルからその名盤一覧へ、バンド辞典に全名盤のジャケを表示", e: "140 more albums (409 in total). The album page now has a Starter 100 / All switch, genre-family tabs and sort orders; the tree and the band list link to every album", h: "#albums" },
   { d: "2026-12-24", j: "名盤を99枚追加して219枚に（80年代正統派・スラッシュ・デス・ブラック、日本とアジアを拡充）。名盤ページはカード式になり、押すと解説が下から開きます。「まだ聴いていない」「隠れた名盤」「英米以外から」の棚も追加", e: "99 more albums (219 in total). The album page is now a card grid; tap a card and the notes slide up. New shelves: not heard yet, hidden classics, beyond the US/UK", h: "#albums" },
   { d: "2026-12-24", j: "名盤を10枚追加（隠れた名盤と英米以外：Angra、Rata Blanca、Aria、Orphaned Land、Coroner、Atheist、The Gathering、Jinjer、Bloodywood、Cynic）。合計120枚に", e: "10 albums added (hidden classics and beyond the US/UK: Angra, Rata Blanca, Aria, Orphaned Land, Coroner, Atheist, The Gathering, Jinjer, Bloodywood, Cynic): 120 in total", h: "#albums" },
   { d: "2026-12-24", j: "歴史の各時代に「この時代の3曲」、見つけるの結果に「決め手になった答え」、私の沼に「深掘りのおすすめ」", e: "Three songs per era in History, the deciding answers in Find, and deep-cut picks in My Abyss", h: "#history" },
