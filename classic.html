@@ -4268,6 +4268,8 @@ function albDetail(a) {
   return wrap;
 }
 let ALB_D_LOADING = null;
+const ALB_CHUNKS = 8;
+const albChunk = a => { const k = a[0] + "|" + a[1]; let h = 5381; for (let i = 0; i < k.length; i++) h = ((h * 33) ^ k.charCodeAt(i)) >>> 0; return h % ALB_CHUNKS; };
 // links you can send: /a/<album>.html and /s/<situation>.html carry a preview card, then open the page here
 const SITE_URL = "https://heavymetal-mv.github.io/";
 function setParam(k, v) { try { const u = new URL(location.href); ["a", "s"].forEach(x => u.searchParams.delete(x)); if (v) u.searchParams.set(k, v); history.replaceState(history.state, "", u.pathname + (u.search || "") ); } catch (e) {} }
@@ -4282,9 +4284,13 @@ function shareBtn(url, title) {
 function openAlbum(slug) {
   const a = albBySlug(slug); if (!a) return false; track("album/open"); track("album/" + slug, true);
   // the notes live in albums.json on the site and load the first time an album opens
-  if (ALB_D === null) {
-    if (!ALB_D_LOADING) ALB_D_LOADING = fetch("albums.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { ALB_D = j || {}; });
-    ALB_D_LOADING.then(() => openAlbum(slug)); return true;
+  // on the site the notes are split into 8 small files; only the one holding this album is fetched
+  if (ALB_D === null || (ALB_D.__split && !ALB_D.__got[albChunk(a)])) {
+    if (ALB_D === null) ALB_D = { __split: true, __got: {} };
+    const k = albChunk(a);
+    if (!ALB_D_LOADING) ALB_D_LOADING = {};
+    if (!ALB_D_LOADING[k]) ALB_D_LOADING[k] = fetch(`albums/${k}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { Object.assign(ALB_D, j || {}); ALB_D.__got[k] = true; });
+    ALB_D_LOADING[k].then(() => openAlbum(slug)); return true;
   }
   const sh = albSheetEl(), body = sh.querySelector(".tsheet-body");
   if (albStack[albStack.length - 1] !== slug) albStack.push(slug);
