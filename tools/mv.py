@@ -7,6 +7,8 @@ src = open("index.html", encoding="utf-8").read()
 i = src.index("const BAND_DB = ") + 16; j = src.index("];", i) + 1
 bands = json.loads(src[i:j])
 out = json.load(open("mv.json", encoding="utf-8")) if os.path.exists("mv.json") else {}
+# channels checked by hand and found not to be official
+BLOCK = json.load(open("tools/mv_block.json", encoding="utf-8")) if os.path.exists("tools/mv_block.json") else {}
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "en-US,en;q=0.8"}
 LABELS = re.compile(r"vevo|nuclear ?blast|century ?media|napalm ?records|roadrunner|metal ?blade|spinefarm|sumerian|epitaph|rise ?records|universal ?music|sony ?music|warner|bmg|toy'?s factory|amuse|avex|pony ?canyon|victor|king ?records|relapse|season ?of ?mist|peaceville|earache|svart|prosthetic|solid ?state|fearless", re.I)
 def norm(s): return re.sub(r"[^0-9a-z\u3040-\u30ff\u4e00-\u9fff]+", "", unicodedata.normalize("NFKC", s).lower())
@@ -25,7 +27,10 @@ for b in bands:
             except Exception: continue
             au, ti = o.get("author_name", ""), o.get("title", "")
             if norm(song) not in norm(ti): continue
-            if not (norm(n) in norm(au) or (LABELS.search(au) and norm(n) in norm(ti))): continue
+            if au in BLOCK.get(n, []): continue
+            a2 = norm(au)
+            own = a2 in (norm(n), norm(n) + "official", norm(n) + "vevo", norm(n) + "topic", norm(n) + "band", "the" + norm(n), norm(n) + "officialchannel")
+            if not (own or (LABELS.search(au) and norm(n) in norm(ti))): continue
             if re.search(r"\b(cover|lyrics?|karaoke|reaction|tutorial|lesson|guitar|drum|bass|remix|fan ?made)\b", ti, re.I) and not re.search(r"official", ti, re.I): continue
             found = {"id": vid, "song": song, "title": ti, "author": au}; break
         time.sleep(2)
