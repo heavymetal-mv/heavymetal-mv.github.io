@@ -4920,7 +4920,7 @@ function renderHomeV2(box) {
     hd.append(el("h1", null, T("ヘヴィメタルの名盤ガイド", "A guide to heavy metal's essential albums")),
       el("p", "v2-tag", T("知るほど、聴きたくなる。", "The more you know, the more you want to hear.")),
       el("p", "v2-stats", T(`名盤${ALBUMS.length.toLocaleString()}枚 ・ ${Math.min(...ALBUMS.map(a => a[2]))}年から今まで ・ 系統樹でつながる`, `${ALBUMS.length.toLocaleString()} albums · ${Math.min(...ALBUMS.map(a => a[2]))} to now · linked by a family tree`)),
-      el("p", "v2-lead", T("1枚ずつに、出典つきの解説と「どこから来て、どこへつながるか」。読んだその場で、あなたの配信サービスで聴けます。メタルが初めての人も、昔聴いていた人も。", "Every album comes with sourced notes and where it came from and where it led, and plays right there on your own streaming service. For first-timers and returning listeners alike.")));
+      el("p", "v2-lead", T("解説を読んで、その場で聴ける。初めての人も、昔聴いていた人も。", "Read the story, then play it right there. For first-timers and returning listeners.")));
     box.append(hd); }
   box.append(searchBox(false));
   // where to start: three ways in, then situations
