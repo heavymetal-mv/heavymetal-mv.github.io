@@ -2,6 +2,7 @@
 Each entry keeps the artwork URL and the Apple Music page it must link to.
 Runs on GitHub Actions; only albums not yet in covers.json are looked up."""
 import json, re, time, unicodedata, urllib.parse, urllib.request, os
+START = time.time(); BUDGET = 45 * 60  # stop in time to save what was found before the job limit
 
 HTML = "index.html"; OUT = "covers.json"
 src = open(HTML, encoding="utf-8").read()
@@ -70,6 +71,7 @@ def pick(res, art, ttl, yr):
 dbg = {}
 n = 0
 for art, ttl, yr in albums:
+    if time.time() - START > BUDGET: print("time budget reached; the next run continues"); break
     art = art.replace('\\"', '"'); ttl = ttl.replace('\\"', '"'); k = f"{art}|{ttl}"
     if k in covers or miss.get(k, 0) >= 3: continue
     hit = None; failed = False
