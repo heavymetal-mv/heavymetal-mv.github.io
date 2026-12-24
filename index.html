@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="1970年のバーミンガムから現在まで。ヘヴィメタルの歴史・系統樹・名盤・辞典を日本語と英語でたどる探求ガイド。">
+<title>ヘヴィメタルの名盤ガイド｜Heavy Metal Multiverse</title>
+<meta name="description" content="メタル、何から聴けばいい？に答える名盤ガイド。1970年から今までの名盤を、どこから来てどこへつながるかの解説つきで。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heavy Metal Multiverse">
+<meta property="og:title" content="ヘヴィメタルの名盤ガイド">
+<meta property="og:description" content="メタル、何から聴けばいい？に答える名盤ガイド。1970年から今までの名盤を、どこから来てどこへつながるかの解説つきで。">
+<meta property="og:url" content="https://heavymetal-mv.github.io/">
+<meta property="og:image" content="https://heavymetal-mv.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
 <style>html,body{margin:0;padding:0}</style>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,7 +22,7 @@
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
-<title>ヘヴィメタル・マルチバース</title>
+<title>ヘヴィメタルの名盤ガイド</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Big+Shoulders+Display:wght@700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -1003,6 +1011,8 @@ html.v2 #bands .play-on{display:none}
 .scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
 .scene-pair{grid-template-columns:repeat(2,minmax(0,1fr));position:relative;padding-bottom:12px;border-bottom:1px dashed #333}
 .scene-h{margin:16px 0 8px;font-size:1rem}
+.scene-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.share-btn{white-space:nowrap}
 /* off-screen cards skip layout and paint until they come near the screen */
 .alb.band,.person{content-visibility:auto;contain-intrinsic-size:auto 360px}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
@@ -2533,7 +2543,7 @@ function renderPanel(g) {
 /* ---------- deep dive modal ---------- */
 const overlay = $("#overlay"); let lastFocus = null, ddCtl = null;
 function openModal(title, eye) { lastFocus = document.activeElement; $("#mTitle").textContent = title; { const me = $("#mEye"); if (me) me.textContent = eye || "AI Deep Dive"; } $("#mBody").classList.remove("scene-body"); overlay.hidden = false; $("#mClose").focus(); }
-function closeModal() { overlay.hidden = true; if (ddCtl) { ddCtl.abort(); ddCtl = null; } if (lastFocus) lastFocus.focus(); }
+function closeModal() { overlay.hidden = true; setParam("s", null); if (ddCtl) { ddCtl.abort(); ddCtl = null; } if (lastFocus) lastFocus.focus(); }
 $("#mClose").addEventListener("click", closeModal);
 overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
@@ -4033,7 +4043,7 @@ const RS_URL = "https://www.rollingstone.com/music/music-lists/the-100-greatest-
 })();
 let albumResume = null, albumReset = null;
 // ---------- album detail: opens as a bottom sheet from anywhere (cards, shelves, links) ----------
-const albSlug = a => "a-" + bslug(a[0] + "-" + a[1]);
+const albSlug = a => { const b = bslug(a[0] + "-" + a[1]); return "a-" + b + (b.startsWith("jp") ? "-" + a[2] : ""); };
 let ALB_BY_SLUG = null;
 const albBySlug = s => { if (!ALB_BY_SLUG) { ALB_BY_SLUG = {}; ALBUMS.forEach(a => { ALB_BY_SLUG[albSlug(a)] = a; }); } return ALB_BY_SLUG[s]; };
 const albEra = y => y < 1980 ? "70" : y < 1990 ? "80" : y < 2000 ? "90" : y < 2010 ? "00" : "10";
@@ -4082,6 +4092,7 @@ function albDetail(a) {
     const am = el("a", "btn small", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, other, hb);
   } else if (cv) { const am = el("a", "btn small", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, hb); }
   else acts.append(other, hb);
+  acts.append(shareBtn(SITE_URL + "a/" + albSlug(a) + ".html", `${ttl} / ${art}（${yr}）`));
   const meta = el("div", "alb-meta");
   const gl = el("a", "pgenre", gName(byId[gid])); gl.prepend(gIcon(gid)); gl.href = "#tree"; gl.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); closeAlbum(); selectGenre(gid, true); }); meta.append(gl);
   if (rs) meta.append(el("span", "alb-rs", T(`Rolling Stone ${rs}位`, `Rolling Stone No. ${rs}`)));
@@ -4114,6 +4125,17 @@ function albDetail(a) {
   return wrap;
 }
 let ALB_D_LOADING = null;
+// links you can send: /a/<album>.html and /s/<situation>.html carry a preview card, then open the page here
+const SITE_URL = "https://heavymetal-mv.github.io/";
+function setParam(k, v) { try { const u = new URL(location.href); ["a", "s"].forEach(x => u.searchParams.delete(x)); if (v) u.searchParams.set(k, v); history.replaceState(history.state, "", u.pathname + (u.search || "") ); } catch (e) {} }
+function shareBtn(url, title) {
+  const b = el("button", "btn small steel share-btn", T("🔗 共有", "🔗 Share")); b.type = "button";
+  b.addEventListener("click", async () => { track("share/" + url.replace(SITE_URL, ""));
+    if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(url); b.textContent = T("✓ リンクをコピーしました", "✓ Link copied"); setTimeout(() => b.textContent = T("🔗 共有", "🔗 Share"), 2200); }
+    catch (e) { window.prompt(T("このリンクをコピーしてください", "Copy this link"), url); } });
+  return b;
+}
 function openAlbum(slug) {
   const a = albBySlug(slug); if (!a) return false; track("album/open"); track("album/" + slug, true);
   // the notes live in albums.json on the site and load the first time an album opens
@@ -4128,13 +4150,14 @@ function openAlbum(slug) {
   const back = sh.querySelector(".asheet-back"); back.hidden = albStack.length < 2; back.textContent = T("← 前の盤", "← Back");
   sh.querySelector(".tsheet-x:not(.asheet-back)").textContent = T("✕ 閉じる", "✕ Close");
   if (sh.hidden) { sh.hidden = false; document.documentElement.classList.add("sheet-open"); }
+  setParam("a", slug);
   try { localStorage.setItem("hmm-albpos", slug); const rc = JSON.parse(localStorage.getItem("hmm-recent") || "[]").filter(x => x !== slug); rc.unshift(slug); localStorage.setItem("hmm-recent", JSON.stringify(rc.slice(0, 12))); } catch (e) {}
   sh.querySelector(".tsheet-x:not(.asheet-back)").focus({ preventScroll: true });
   return true;
 }
 function closeAlbum(keepStack) {
   if (!albSheet || albSheet.hidden) return;
-  albSheet.hidden = true; if (!(sheetEl && !sheetEl.hidden)) document.documentElement.classList.remove("sheet-open");
+  albSheet.hidden = true; setParam("a", null); if (!(sheetEl && !sheetEl.hidden)) document.documentElement.classList.remove("sheet-open");
   const last = albStack[albStack.length - 1]; if (keepStack !== true) albStack.length = 0;
   const t = last && document.querySelector(`#albumBox .alb-grid .atile[data-s="${last}"]`);
   if (t) { t.focus({ preventScroll: true }); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }
@@ -4446,7 +4469,9 @@ function openScene(id) {
   if (sc.pairs) { sc.pairs.forEach(([o, n]) => { const r = grid([o, n]); r.classList.add("scene-pair"); body.append(r); });
     body.append(el("h3", "scene-h", T(sc.thenJ, sc.thenE)), grid(sc.then)); }
   else body.append(grid(sc.a));
-  const more = el("button", "btn steel small", T("名盤ページで探す →", "Browse all albums →")); more.type = "button"; more.addEventListener("click", () => { closeModal(); openSec("albums"); }); body.append(more);
+  const more = el("button", "btn steel small", T("名盤ページで探す →", "Browse all albums →")); more.type = "button"; more.addEventListener("click", () => { closeModal(); openSec("albums"); });
+  const fr = el("div", "scene-foot"); fr.append(shareBtn(SITE_URL + "s/" + sc.id + ".html", T(sc.j, sc.e) + T("｜ヘヴィメタルの名盤ガイド", " | Heavy metal album guide")), more); body.append(fr);
+  setParam("s", sc.id);
 }
 function renderHomeV2(box) {
   const wrapX = $("#hubExtra"); if (wrapX) wrapX.remove();
@@ -5202,7 +5227,11 @@ applyLang();
 try { history.scrollRestoration = "manual"; } catch (e) {}
 if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
 const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-renderHub(); showView("hub", true); try { history.replaceState({ v: "hub" }, ""); } catch (e) {}
+renderHub(); showView("hub", true);
+{ let qa = null, qs = null; try { const sp = new URLSearchParams(location.search); qa = sp.get("a"); qs = sp.get("s"); } catch (e) {}
+  try { history.replaceState({ v: "hub" }, ""); } catch (e) {}
+  if (qa && albBySlug(qa)) { track("arrive/album", true); setTimeout(() => openAlbum(qa), 0); }
+  else if (qs && SCENES.some(x => x.id === qs)) { track("arrive/scene/" + qs, true); setTimeout(() => openScene(qs), 0); } }
 toTop(); requestAnimationFrame(toTop);
 window.addEventListener("load", () => { toTop(); setTimeout(toTop, 120); }, { once: true });
 renderQuiz();
