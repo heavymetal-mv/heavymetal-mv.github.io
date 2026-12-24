@@ -4591,7 +4591,7 @@ function miniCover(l) {
 function applyCover(t, a) {
   const c = coverOf(a); if (!c || t.classList.contains("has-cover")) return;
   const im = new Image(); im.loading = "lazy"; im.decoding = "async"; im.alt = ""; im.className = "at-cv"; im.referrerPolicy = "no-referrer";
-  im.onload = () => t.classList.add("has-cover"); im.onerror = () => im.remove(); im.src = c.img; t.prepend(im);
+  im.onload = () => t.classList.add("has-cover"); im.onerror = () => im.remove(); im.src = c.img.replace("600x600bb", "300x300bb"); t.prepend(im);
 }
 try { if (location.protocol.startsWith("http")) fetch("covers.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => { COVERS = j || {}; if (typeof UIV2 !== "undefined" && UIV2 && VIEW === "hub") renderHub(); document.querySelectorAll(".atile").forEach(t => { const a = albBySlug(t.dataset.s); if (a) applyCover(t, a); }); document.querySelectorAll(".cv-chip, .band-cv").forEach(miniCover); }).catch(() => {}); } catch (e) {}
 // one small card: year, title, flag + band, genre; tap opens the sheet
