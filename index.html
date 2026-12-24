@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ヘヴィメタルの名盤ガイド｜Heavy Metal Multiverse</title>
-<meta name="description" content="メタル、何から聴けばいい？に答える名盤ガイド。1970年から今までの名盤を、どこから来てどこへつながるかの解説つきで。">
+<meta name="description" content="知るほど、聴きたくなる。メタルの名盤1,000枚超を、出典つきの解説と「どこから来て、どこへつながるか」の系譜つきで。読んだその場で聴けます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heavy Metal Multiverse">
 <meta property="og:title" content="ヘヴィメタルの名盤ガイド">
-<meta property="og:description" content="メタル、何から聴けばいい？に答える名盤ガイド。1970年から今までの名盤を、どこから来てどこへつながるかの解説つきで。">
+<meta property="og:description" content="知るほど、聴きたくなる。メタルの名盤1,000枚超を、出典つきの解説と「どこから来て、どこへつながるか」の系譜つきで。読んだその場で聴けます。">
 <meta property="og:url" content="https://heavymetal-mv.github.io/">
 <meta property="og:image" content="https://heavymetal-mv.github.io/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -994,6 +994,7 @@ html.v2 #bands .play-on{display:none}
 .v2-title{margin:4px 0 14px}
 .v2-eye{margin:0;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#ff6a13;font-weight:800}
 .v2-title h1{margin:4px 0 6px;font-size:1.6rem;line-height:1.25;color:#f3eee6}
+.v2-tag{margin:0 0 6px;font-size:1.05rem;font-weight:900;color:#ff8a3d;letter-spacing:.02em}
 .v2-stats{margin:0 0 6px;font-weight:800;color:#e3b06a;font-size:.88rem}
 .v2-lead{margin:0;color:#cfc9be;font-size:.92rem;line-height:1.6}
 .v2-start{margin:14px 0 18px;padding:14px;border:1px solid #3a2a1c;border-radius:14px;background:linear-gradient(160deg,#1d1610,#141414)}
@@ -1011,6 +1012,10 @@ html.v2 #bands .play-on{display:none}
 .scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
 .scene-pair{grid-template-columns:repeat(2,minmax(0,1fr));position:relative;padding-bottom:12px;border-bottom:1px dashed #333}
 .scene-h{margin:16px 0 8px;font-size:1rem}
+.keytrack{margin:14px 0 6px;padding:12px;border:1px solid #ff6a13;border-radius:12px;background:linear-gradient(160deg,#2a1708,#171310)}
+.kt-k{margin:0 0 8px;font-size:.78rem;font-weight:800;color:#ffb37a;letter-spacing:.04em}
+.kt-btn{display:flex;justify-content:center;width:100%;min-height:46px;font-size:.95rem;text-align:center;overflow-wrap:anywhere}
+.kt-note{margin:6px 0 0;font-size:.7rem;color:#8d887e}
 .lineage{margin:14px 0;padding:12px;border:1px solid #3a2a1c;border-radius:12px;background:#17130f}
 .lineage h3{margin:0 0 10px;font-size:.95rem;color:#f0c08a}
 .ln-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:6px}
@@ -1043,7 +1048,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
     <p class="eyebrow">Birmingham 1970 → Now</p>
     <h1 class="logo" aria-label="Heavy Metal Multiverse"><em>Heavy Metal</em><em>Multiverse</em></h1>
     <p class="sub">ヘヴィメタル・マルチバース探求ガイド</p>
-    <p class="lede">メタルが気になるけど、何から聴けばいいか分からない。昔聴いていたけど、今どうなっているか知りたい。そんな人のための名盤ガイド。1枚ごとに「どこから来て、どこへつながるか」が分かる。</p>
+    <p class="lede">知るほど、聴きたくなる。メタルが気になる人、昔聴いていた人のための名盤ガイド。1枚ごとに出典つきの解説と「どこから来て、どこへつながるか」があり、読んだその場で聴ける。</p>
     <p class="abyss-line" id="abyssLine"></p>
     <div class="hub" id="hub" aria-label="入口"></div>
   </header>
@@ -4461,6 +4466,24 @@ function svcNote(a) {
   const pk = playOnPicker(); pk.querySelector("select").addEventListener("change", () => setTimeout(() => { const cur = albStack[albStack.length - 1]; if (cur) { albStack.pop(); openAlbum(cur); } }, 0));
   box.append(pk); return box;
 }
+// "listen here first": the first song the notes name, one tap from reading to hearing
+function keyTrack(a, d) {
+  const hl = d && d.hl ? (Array.isArray(d.hl) ? d.hl[0] : d.hl) : ""; if (!hl) return null;
+  const q = hl.indexOf("「"), t = hl.indexOf("表題曲");
+  if (t >= 0 && (q < 0 || t < q)) return a[1];
+  const m = hl.match(/「([^」]{1,60})」/); return m ? m[1] : null;
+}
+const ktLabel = song => T(`▶ 「${song}」を${SVC[svc].name}で聴く`, `▶ Play "${song}" on ${SVC[svc].name}`);
+function keyTrackBox(a, d) {
+  const song = keyTrack(a, d); if (!song) return document.createTextNode("");
+  const box = el("section", "keytrack");
+  box.append(el("p", "kt-k", T("まずはこの1曲から", "Start with this song")));
+  const b = play(el("a", "btn forge kt-btn"), `${a[0]} ${song}`);
+  b.dataset.kt = song; b.textContent = ktLabel(song);
+  b.addEventListener("click", () => track("play/keytrack"));
+  box.append(b, el("p", "kt-note", T("解説で最初に名前が挙がっている曲です。", "The first song the notes mention.")));
+  return box;
+}
 // where this album came from and where it led, along the genre family tree
 function lineagePick(a) {
   const [art, , yr, , gid] = a, g = byId[gid]; if (!g) return {};
@@ -4514,7 +4537,7 @@ function albDetail(a) {
     const side = el("div", "alb-cover-side"); side.append(top, acts); row.append(fig, side);
     wrap.append(row); if (svcSel && svcSel.value !== "apple") wrap.append(svcNote(a)); wrap.append(desc, meta);
   } else { wrap.append(top, desc, acts, svcNote(a), meta); }
-  wrap.append(lineageBox(a));
+  wrap.append(keyTrackBox(a, d), lineageBox(a));
   const dl = el("dl", "alb-dl");
   if (d) {
     [["bg", "背景", "Background"], ["hl", "聴きどころ", "What to listen for"], ["pos", "歴史的な位置", "Place in history"]].forEach(([k, j, e]) => { if (d[k]) dl.append(el("dt", null, T(j, e)), el("dd", null, T(...d[k]))); });
@@ -4893,8 +4916,9 @@ function renderHomeV2(box) {
   const wrapX = $("#hubExtra"); if (wrapX) wrapX.remove();
   { const hd = el("div", "v2-title"); const gN = new Set(ALBUMS.map(a => a[4])).size;
     hd.append(el("h1", null, T("ヘヴィメタルの名盤ガイド", "A guide to heavy metal's essential albums")),
+      el("p", "v2-tag", T("知るほど、聴きたくなる。", "The more you know, the more you want to hear.")),
       el("p", "v2-stats", T(`名盤${ALBUMS.length.toLocaleString()}枚 ・ ${Math.min(...ALBUMS.map(a => a[2]))}年から今まで ・ 系統樹でつながる`, `${ALBUMS.length.toLocaleString()} albums · ${Math.min(...ALBUMS.map(a => a[2]))} to now · linked by a family tree`)),
-      el("p", "v2-lead", T("1枚ずつに、どこから来て、どこへつながるかの解説つき。メタルが初めての人も、昔聴いていた人も。", "Every album explains where it came from and where it led. For first-timers and returning listeners alike.")));
+      el("p", "v2-lead", T("1枚ずつに、出典つきの解説と「どこから来て、どこへつながるか」。読んだその場で、あなたの配信サービスで聴けます。メタルが初めての人も、昔聴いていた人も。", "Every album comes with sourced notes and where it came from and where it led, and plays right there on your own streaming service. For first-timers and returning listeners alike.")));
     box.append(hd); }
   box.append(searchBox(false));
   // where to start: three ways in, then situations
@@ -5494,6 +5518,7 @@ function newsList() {
     try { localStorage.setItem("hmm-svc", svc); } catch (e) {}
     document.querySelectorAll("a[data-q]").forEach(a => { a.href = yt(a.dataset.q); });
     document.querySelectorAll("a[data-listen]").forEach(a => { a.textContent = listenLabel(); });
+    document.querySelectorAll("a[data-kt]").forEach(a => { a.textContent = ktLabel(a.dataset.kt); });
     document.querySelectorAll(".hd-svc select").forEach(x => { x.value = svc; });
   });
 })();
