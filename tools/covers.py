@@ -120,6 +120,8 @@ for art, ttl, yr in albums:
         print("ok  ", k)
     else:
         miss[k] = miss.get(k, 0) + 1; print("miss", k)
+        if cat: dbg.setdefault(k, []).extend(["cat: " + x.get("collectionName", "") for x in cat if norm(ttl)[:5] in norm(x.get("collectionName", ""))][:8] or ["cat: (%d albums, none similar)" % len(cat)])
+        else: dbg.setdefault(k, []).append("cat: artist not found in the US store")
     n += 1
     if n % 20 == 0:
         json.dump(covers, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
