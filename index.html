@@ -3680,7 +3680,7 @@ function renderAlbums() {
   $("#albumLede").textContent = T(`1969年から2020年代まで、まず聴いてほしい${ALBUMS.length}枚（追加中）。カードを押すと解説が開きます。解説はこのサイト独自のもので、評価の記録には出典を付けています。`, `From 1969 to the 2020s, ${ALBUMS.length} albums to hear first (still growing). Tap a card for the notes. The notes are this site's own; recorded accolades come with sources.`);
   const st = { q: "", era: "all", g: "all", jp: false, rs: false, unheard: false, abroad: false, hidden: false };
   const tools = el("div", "alb-tools");
-  const q = el("input"); q.type = "search"; q.placeholder = T("バンド名・アルバム名で探す", "Search band or album"); q.className = "alb-q";
+  const q = el("input"); q.type = "search"; q.placeholder = T("バンド名・アルバム名で探す（カタカナでもOK）", "Search band or album"); q.className = "alb-q";
   q.addEventListener("input", () => { st.q = q.value.trim().toLowerCase(); draw(); });
   const eras = el("div", "chips");
   [["all", T("すべて", "All")], ["70", "〜1979"], ["80", "1980s"], ["90", "1990s"], ["00", "2000s"], ["10", "2010s〜"]].forEach(([k, lab]) => {
@@ -3752,7 +3752,7 @@ function renderAlbums() {
       if (st.unheard && HEARD[albKey(a)]) return false;
       if (st.abroad && !isAbroad(a)) return false;
       if (st.hidden && !isHidden(a)) return false;
-      if (st.q && !(art + " " + ttl).toLowerCase().includes(st.q)) return false;
+      if (st.q && fuzzyScore(kanaFold(st.q), ttl, art, ALIAS[art]) === Infinity) return false;
       return true; });
     grid.replaceChildren(); shown = 0; addMore();
     const keys = new Set(rows.map(a => yKey(a[2])));
@@ -3854,17 +3854,43 @@ function shelfV2(title, items, more) {
   if (more) { const b = el("button", "shelf-all", more[0]); b.type = "button"; b.addEventListener("click", more[1]); hd.append(b); }
   const row = el("div", "shelf-row"); items.forEach(x => row.append(x)); sh.append(hd, row); return sh;
 }
+// forgiving search: kana or latin, hiragana = katakana, accents and spaces ignored, small typos allowed
+let ALIAS = {};
+try { if (location.protocol.startsWith("http")) fetch("aliases.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => { ALIAS = j || {}; }).catch(() => {}); } catch (e) {}
+const kanaFold = s => String(s || "").normalize("NFKC").toLowerCase()
+  .replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60))
+  .replace(/ヴァ/g, "バ").replace(/ヴィ/g, "ビ").replace(/ヴェ/g, "ベ").replace(/ヴォ/g, "ボ").replace(/ヴ/g, "ブ")
+  .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/^the\s+/, "")
+  .replace(/[\s・\-‐－—–ー'’".,!?:;()（）「」『』/&＆]+/g, "");
+function editDist(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, k) => k);
+  for (let i = 1; i <= a.length; i++) { const cur = [i]; let best = i;
+    for (let k = 1; k <= b.length; k++) { cur[k] = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1)); best = Math.min(best, cur[k]); }
+    if (best > max) return max + 1; prev = cur; }
+  return prev[b.length];
+}
+// score: 0 = exact/contains, 1-2 = close spelling; Infinity = no match
+function fuzzyScore(q, ...names) {
+  let best = Infinity;
+  names.forEach(n => { const f = kanaFold(n); if (!f || !q) return;
+    if (f.includes(q)) { best = Math.min(best, f.startsWith(q) ? 0 : 0.5); return; }
+    if (q.length >= 4) { const max = q.length >= 7 ? 2 : 1;
+      const d = Math.min(editDist(q, f, max), editDist(q, f.slice(0, q.length), max)); if (d <= max) best = Math.min(best, d); } });
+  return best;
+}
 function globalSearch(q) {
-  q = q.trim().toLowerCase(); if (!q) return [];
-  const hit = s => String(s || "").toLowerCase().includes(q), out = [];
-  ALBUMS.filter(a => hit(a[0]) || hit(a[1])).slice(0, 6).forEach(a => out.push(["名盤", "Album", `${a[2]}『${a[1]}』 ${a[0]}`, () => openAlbum(albSlug(a))]));
-  BAND_DB.filter(b => hit(b.n)).slice(0, 5).forEach(b => out.push(["バンド", "Band", `${flagEmoji(b.cc)} ${b.n}`, "#b-" + bslug(b.n)]));
-  PEOPLE.filter(x => hit(x.nj) || hit(x.ne)).slice(0, 4).forEach(x => out.push(["人物", "Person", T(x.nj, x.ne), "#p-" + x.id]));
-  G.filter(g => hit(g.n) || hit(g.en)).slice(0, 4).forEach(g => out.push(["ジャンル", "Genre", gName(g), () => selectGenre(g.id, true)]));
+  q = kanaFold(q); if (!q) return [];
+  const pick = (arr, keys, n) => arr.map(x => [x, fuzzyScore(q, ...keys(x))]).filter(p => p[1] < Infinity).sort((a, b) => a[1] - b[1]).slice(0, n).map(p => p[0]);
+  const out = [];
+  pick(BAND_DB, b => [b.n, ALIAS[b.n]], 5).forEach(b => out.push(["バンド", "Band", `${flagEmoji(b.cc)} ${b.n}${ALIAS[b.n] ? `（${ALIAS[b.n]}）` : ""}`, "#b-" + bslug(b.n)]));
+  pick(ALBUMS, a => [a[1], a[0], ALIAS[a[0]]], 8).forEach(a => out.push(["名盤", "Album", `${a[2]}『${a[1]}』 ${a[0]}`, () => openAlbum(albSlug(a))]));
+  pick(PEOPLE, x => [x.nj, x.ne], 4).forEach(x => out.push(["人物", "Person", T(x.nj, x.ne), "#p-" + x.id]));
+  pick(G, g => [g.n, g.en], 4).forEach(g => out.push(["ジャンル", "Genre", gName(g), () => selectGenre(g.id, true)]));
   return out;
 }
 function searchBox(autofocus) {
-  const sb = el("div", "v2-search"), inp = el("input"); inp.type = "search"; inp.placeholder = T("名盤・バンド・人物・ジャンルを探す", "Search albums, bands, people, genres"); inp.setAttribute("aria-label", inp.placeholder);
+  const sb = el("div", "v2-search"), inp = el("input"); inp.type = "search"; inp.placeholder = T("名盤・バンド・人物・ジャンル（カタカナでもOK）", "Search albums, bands, people, genres"); inp.setAttribute("aria-label", inp.placeholder);
   const res = el("div", "v2-res");
   inp.addEventListener("input", () => { res.replaceChildren(); globalSearch(inp.value).forEach(([kj, ke, label, go]) => {
     const r = typeof go === "string" ? el("a", "v2-hit") : el("button", "v2-hit"); if (typeof go === "string") r.href = go; else { r.type = "button"; r.addEventListener("click", go); }
@@ -3962,7 +3988,7 @@ function renderBands() {
   const sortB = el("button", "chip alb-mbtn", T("ABC順", "A–Z")); sortB.type = "button";
   sortB.addEventListener("click", () => { st.sort = st.sort === "az" ? "year" : "az"; sortB.textContent = st.sort === "az" ? T("ABC順", "A–Z") : T("結成年順", "By year"); draw(); });
   bar.append(regs, sortB);
-  const q = el("input"); q.type = "search"; q.className = "alb-q"; q.placeholder = T("バンド名で探す", "Search bands");
+  const q = el("input"); q.type = "search"; q.className = "alb-q"; q.placeholder = T("バンド名で探す（カタカナでもOK）", "Search bands");
   q.addEventListener("input", () => { st.q = q.value.trim().toLowerCase(); draw(); });
   const count = el("p", "alb-count"), list = el("div", "alb-list band-list");
   // A–Z rail (by-year sort shows decades). Phones: right edge; wide screens: left of the column.
@@ -3983,7 +4009,7 @@ function renderBands() {
     const arr = BAND_DB.slice().sort((a, b) => st.sort === "az" ? a.n.localeCompare(b.n, "en") : a.y - b.y || a.n.localeCompare(b.n));
     arr.forEach(b => {
       if (st.r !== "all" && REGION(b.cc) !== st.r) return;
-      if (st.q && !b.n.toLowerCase().includes(st.q)) return;
+      if (st.q && fuzzyScore(kanaFold(st.q), b.n, ALIAS[b.n]) === Infinity) return;
       n++;
       const card = el("article", "alb band"); card.id = "b-" + bslug(b.n); const kk = keyOf(b); if (!seen.has(kk)) { seen.add(kk); card.dataset.key = kk; } card.dataset.era = b.y < 1980 ? "70" : b.y < 1990 ? "80" : b.y < 2000 ? "90" : b.y < 2010 ? "00" : "10";
       const top = el("div", "alb-top"); top.append(el("span", "alb-y", String(b.y)));
