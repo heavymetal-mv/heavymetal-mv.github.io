@@ -849,7 +849,8 @@ html.big .atile{aspect-ratio:auto;min-height:150px}
 .asheet .alb-full .alb-name b{font-size:1.25rem}
 .asheet .alb-dl{display:grid;gap:4px;margin:6px 0}
 .asheet .alb-dl dt{font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--forge);margin-top:10px}
-.asheet .alb-dl dd{margin:0;font-size:.92rem;line-height:1.8;color:#ddd8d0}
+.asheet .alb-dl dd{margin:0;font-size:1rem;line-height:1.85;color:#ddd8d0}
+.asheet .alb-d{font-size:1.02rem;line-height:1.85}
 .asheet .alb-dl ul{margin:0;padding-left:1.2em;display:grid;gap:2px}
 .asheet-back[hidden]{display:none}
 .asheet .tsheet-t > b{font-size:1rem}
@@ -1018,6 +1019,8 @@ html.v2 #bands .play-on{display:none}
 .kt-k{margin:0 0 8px;font-size:.78rem;font-weight:800;color:#ffb37a;letter-spacing:.04em}
 .kt-btn{display:flex;justify-content:center;width:100%;min-height:46px;font-size:.95rem;text-align:center;overflow-wrap:anywhere}
 .kt-note{margin:6px 0 0;font-size:.7rem;color:#8d887e}
+.keytrack.nostream{border-color:#555;background:#1a1a1a}.keytrack.nostream .kt-note{font-size:.8rem;color:#bdb7ad;line-height:1.6;margin-bottom:8px}
+.q-kt{margin-top:4px}
 .lineage{margin:14px 0;padding:12px;border:1px solid #3a2a1c;border-radius:12px;background:#17130f}
 .lineage h3{margin:0 0 10px;font-size:.95rem;color:#f0c08a}
 .ln-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:6px}
@@ -1034,6 +1037,22 @@ html.v2 #bands .play-on{display:none}
 .share-btn{white-space:nowrap}
 /* off-screen cards skip layout and paint until they come near the screen */
 .alb.band,.person{content-visibility:auto;contain-intrinsic-size:auto 360px}
+.aa-tip{position:fixed;left:12px;right:12px;bottom:84px;z-index:80;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border:1px solid #ff6a13;border-radius:12px;background:#1d1510;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:1.05rem}
+.aa-tip p{flex:1 1 100%;margin:0;line-height:1.6}
+.v2-story{display:grid;gap:4px;justify-items:start;text-align:left;width:100%;font:inherit;color:#ece6dc;margin:6px 0 10px;padding:14px;border:1px solid #ff6a13;border-radius:14px;background:linear-gradient(150deg,#2b1609,#141210);cursor:pointer}
+.v2-story b{font-size:1.12rem;line-height:1.3}
+.v2-story-lead{font-size:.8rem;color:#c9c2b6;line-height:1.5}
+.v2-story-cvs{display:flex;gap:6px;margin:6px 0 2px}
+.v2-story-cv .cv-ph{display:block;width:44px;height:44px;border-radius:5px;background:#2a2a2a;overflow:hidden}
+.v2-story-cv .cv-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.v2-newline{display:flex;gap:8px;align-items:center;width:100%;font:inherit;font-size:.88rem;color:#e9e4da;background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:10px 12px;margin:0 0 12px;cursor:pointer}
+.v2-newline .v2-go{margin-left:auto}
+.new-badge{display:inline-block;font-size:.62rem;font-weight:900;letter-spacing:.06em;color:#111;background:#ffd166;border-radius:4px;padding:2px 5px}
+.atile{position:relative}.at-new{position:absolute;top:6px;left:6px;z-index:2}
+.story-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px;counter-reset:none}
+.story-item{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:12px;border-bottom:1px dashed #333}
+.story-tx{display:grid;gap:2px}.story-n{font-size:.7rem;font-weight:800;color:#ff8a3d}.story-a{font-size:.78rem;color:#a9a397}.story-tx p{margin:4px 0 0;font-size:.85rem;line-height:1.6;color:#d6d0c6}
+.story-others{margin-top:6px}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -2747,6 +2766,12 @@ function renderResult(box) {
   const bigName = el("p", "big", gName(top[0].g)); bigName.style.setProperty("--n", String([...gName(top[0].g)].length));
   L.append(el("p", "eyebrow", "Your Metal"), bigName, el("p", "match", T(`適合度 ${top[0].pct}% ・ ${top[0].g.en}`, `${top[0].pct}% match`)), el("p", "gdesc", gDesc(top[0].g)));
   if (typeof glossify === "function") glossify(L.querySelector(".gdesc"));
+  { const gid = top[0].g.id, ga = ALBUMS.filter(x => x[4] === gid).sort((p, q) => (isEssential(q) - isEssential(p)) || p[2] - q[2]);
+    if (ga.length) { const a = ga[0], box2 = el("div", "keytrack q-kt");
+      box2.append(el("p", "kt-k", T(`${gName(top[0].g)}を、まずはこの1枚から`, `Start ${gName(top[0].g)} with this album`)));
+      const b = play(el("a", "btn forge kt-btn"), `${a[0]} ${a[1]}`); b.dataset.kta = a[1] + "|" + a[0]; b.textContent = ktaLabel(a[1], a[0]); b.addEventListener("click", () => track("play/quiz"));
+      const op = el("button", "btn small steel", T(`『${a[1]}』（${a[0]}・${a[2]}）の解説を読む`, `Read about ${a[1]} (${a[0]}, ${a[2]})`)); op.type = "button"; op.addEventListener("click", () => openAlbum(albSlug(a)));
+      box2.append(b, op); L.append(box2); } }
   { // the answers that pushed this genre to the top
     const gid = top[0].g.id, hits = [];
     answers.forEach((ai, i) => { if (ai == null || !Q[i] || !Q[i].o[ai]) return; const o = Q[i].o[ai], pts = (o.g && o.g[gid]) || 0; if (pts > 0) hits.push([pts, T(Q[i].q, Q[i].qe), T(o.t, o.te)]); });
@@ -4468,6 +4493,9 @@ function svcNote(a) {
   const pk = playOnPicker(); pk.querySelector("select").addEventListener("change", () => setTimeout(() => { const cur = albStack[albStack.length - 1]; if (cur) { albStack.pop(); openAlbum(cur); } }, 0));
   box.append(pk); return box;
 }
+// albums with no subscription streaming (checked against the store): say so instead of a dead button
+const NO_STREAM = new Set([]);
+const noStream = a => NO_STREAM.has(a[0] + "|" + a[1]);
 // "listen here first": the first song the notes name, one tap from reading to hearing
 function keyTrack(a, d) {
   const hl = d && d.hl ? (Array.isArray(d.hl) ? d.hl[0] : d.hl) : ""; if (!hl) return null;
@@ -4476,7 +4504,10 @@ function keyTrack(a, d) {
   const m = hl.match(/「([^」]{1,60})」/); return m ? m[1] : null;
 }
 const ktLabel = song => T(`▶ 「${song}」を${SVC[svc].name}で聴く`, `▶ Play "${song}" on ${SVC[svc].name}`);
+const ktaLabel = (t, ar) => T(`▶ 『${t}』（${ar}）を${SVC[svc].name}で聴く`, `▶ Play ${t} (${ar}) on ${SVC[svc].name}`);
 function keyTrackBox(a, d) {
+  if (noStream(a)) { const n = el("section", "keytrack nostream"); n.append(el("p", "kt-k", T("サブスク配信はありません", "Not on streaming services")), el("p", "kt-note", T("この作品は主な配信サービスでは聴けません（2026年12月時点の確認）。CDや中古盤、レコードで探してみてください。YouTubeで曲を探すこともできます。", "This album isn't on the main streaming services (checked December 2026). Look for it on CD, second-hand or vinyl, or try YouTube.")));
+    const yb = ext(el("a", "btn small steel", T("YouTubeで探す", "Search YouTube")), "https://www.youtube.com/results?search_query=" + encodeURIComponent(a[0] + " " + a[1])); n.append(yb); return n; }
   const song = keyTrack(a, d); if (!song) return document.createTextNode("");
   const box = el("section", "keytrack");
   box.append(el("p", "kt-k", T("まずはこの1曲から", "Start with this song")));
@@ -4505,10 +4536,10 @@ function lineageBox(a) {
   const node = (x, k, sub) => { const n = el(x === a ? "div" : "button", "ln-node" + (x === a ? " ln-me" : "")); if (x !== a) { n.type = "button"; n.addEventListener("click", () => openAlbum(albSlug(x))); }
     n.dataset.cv = x[0] + "|" + x[1]; const ph = el("span", "cv-ph"); n.append(el("span", "ln-k", k), ph, el("b", null, x[1]), el("span", "ln-a", `${x[0]} · ${x[2]}`), el("span", "ln-g", sub)); miniCover(n); return n; };
   const row = el("div", "ln-row");
-  if (before) row.append(node(before, before[4] === a[4] ? T("同じ流れの先輩", "Earlier, same line") : T("源流", "Roots"), gName(bg)), el("span", "ln-arr", "→"));
+  if (before) row.append(node(before, before[4] === a[4] ? T("同じジャンルの先輩", "Earlier, same genre") : T("系統の先輩", "Elder in the line"), gName(bg)), el("span", "ln-arr", "→"));
   row.append(node(a, T("この1枚", "This album"), gName(g)));
-  if (after) row.append(el("span", "ln-arr", "→"), node(after, after[4] === a[4] ? T("同じ流れの後輩", "Later, same line") : T("その先", "What came next"), gName(ag)));
-  box.append(row, el("p", "ln-note", T("ジャンルの系譜（系統樹）にそって選んだ1枚です。直接の影響関係を示すものではありません。", "Picked along the genre family tree; not a claim of direct influence.")));
+  if (after) row.append(el("span", "ln-arr", "→"), node(after, after[4] === a[4] ? T("同じジャンルの後輩", "Later, same genre") : T("系統の後輩", "Younger in the line"), gName(ag)));
+  box.append(row, el("p", "ln-note", T("系統樹で隣り合うジャンルから選んだ「同じ系統の先輩・後輩」です。直接影響を受けた作品という意味ではありません。", "Elders and younger albums from neighbouring genres on the family tree, not a claim of direct influence.")));
   return box;
 }
 function albDetail(a) {
@@ -4623,6 +4654,7 @@ function albTile(a) {
   t.classList.toggle("is-heard", !!HEARD[albKey(a)]);
   { let h = 0; for (const c of a[0] + a[1]) h = (h * 31 + c.codePointAt(0)) % 360; t.style.setProperty("--h", h); }
   if (isEssential(a)) t.classList.add("ess");
+  if (isNew(a)) t.append(el("span", "new-badge at-new", "NEW"));
   t.append(el("span", "at-y", String(a[2]) + (isEssential(a) ? " ★" : "")), el("b", "at-t", a[1]), el("span", "at-a", flagEmoji(a[3]) + " " + a[0]), el("span", "at-g", gName(byId[a[4]])));
   t.setAttribute("aria-label", `${a[2]} ${a[1]} / ${a[0]}`);
   t.addEventListener("click", () => openAlbum(s));
@@ -4690,6 +4722,7 @@ function renderAlbums() {
     const a = id && albBySlug(id); resume.hidden = !a || scrollY > 600; if (resume.hidden) return;
     resume.textContent = T("前回見た盤：", "Last opened: ") + a[2] + " " + a[1]; resume.onclick = () => openAlbum(id); };
   albumReset = () => { st.q = ""; q.value = ""; st.era = "all"; st.g = "all"; gs.value = "all"; st.fam = "all"; ["jp", "rs", "unheard", "abroad", "hidden"].forEach(k => st[k] = false); tools.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.k === "all" || c.dataset.f === "all")); draw(); };
+  window.albNew = () => { albumReset(); st.tier = "all"; paintTier(); st.sort = "new"; so.value = "new"; draw(); scrollToEl(grid); };
   // from a genre elsewhere (tree): show every album of that genre
   window.albGenre = gid => { albumReset(); st.g = gid; gs.value = gid; st.tier = "all"; paintTier(); more.hidden = false; mb.classList.add("on"); draw(); scrollToEl(grid); };
   const setOnly = key => { albumReset(); st[key] = true; TG[key].classList.add("on"); more.hidden = false; mb.classList.add("on"); draw(); scrollToEl(grid); };
@@ -4889,6 +4922,18 @@ function openSearch() {
 function closeSearch() { if (searchEl && !searchEl.hidden) { searchEl.hidden = true; if (!(albSheet && !albSheet.hidden) && !(sheetEl && !sheetEl.hidden)) document.documentElement.classList.remove("sheet-open"); } }
 // entry points by situation: hand-picked lists for the moments people come looking
 const SCENES = [
+  { id: "st-thrash", j: "スラッシュが生まれるまで", e: "Before thrash", ej: "70年代の重いリフから、80年代英国の新しい波を経て、スラッシュ初期の1枚へ。年代順にたどる5枚。", ee: "From the heavy riffs of the 70s, through the new British wave, to an early thrash album.", story: true, a: ["Black Sabbath|Paranoid", "Judas Priest|British Steel", "Motörhead|Ace of Spades", "Iron Maiden|Iron Maiden", "Metallica|Kill 'Em All"] },
+  { id: "st-death", j: "デスメタルの夜明け", e: "The dawn of death metal", ej: "スラッシュがさらに速く、重く、暗くなっていった80年代後半から90年代へ。", ee: "How thrash grew faster, heavier and darker, from the late 80s into the 90s.", story: true, a: ["Slayer|Reign in Blood", "Possessed|Seven Churches", "Death|Scream Bloody Gore", "Morbid Angel|Altars of Madness", "Death|Symbolic"] },
+  { id: "st-black", j: "北欧ブラックの10年", e: "Ten years of Nordic black metal", ej: "スウェーデンのBathoryから、ノルウェーの90年代へ。冷たい音の流れを年代順に。", ee: "From Sweden's Bathory to Norway in the 90s, in order.", story: true, a: ["Bathory|Under the Sign of the Black Mark", "Darkthrone|A Blaze in the Northern Sky", "Mayhem|De Mysteriis Dom Sathanas", "Emperor|In the Nightside Eclipse", "Emperor|Anthems to the Welkin at Dusk"] },
+  { id: "st-gothenburg", j: "ゴセンバーグの音", e: "The Gothenburg sound", ej: "スウェーデンのヨーテボリ周辺から広がったメロディック・デスメタル。90年代の5枚。", ee: "Melodic death metal from around Gothenburg, Sweden: five albums from the 90s on.", story: true, a: ["At the Gates|Slaughter of the Soul", "Dark Tranquillity|The Gallery", "In Flames|The Jester Race", "Children of Bodom|Hatebreeder", "Arch Enemy|Wages of Sin"] },
+  { id: "st-doom", j: "ドゥームの系譜", e: "The doom line", ej: "Black Sabbathの遅く重い音が、どう受け継がれていったか。半世紀を5枚で。", ee: "How Black Sabbath's slow, heavy sound was carried on, in five albums across fifty years.", story: true, a: ["Black Sabbath|Black Sabbath", "Pentagram|Relentless", "Candlemass|Epicus Doomicus Metallicus", "Electric Wizard|Dopethrone", "Sleep|Dopesmoker"] },
+  { id: "st-nu", j: "ニューメタルの時代", e: "The nu metal years", ej: "90年代半ばから2000年代初め、ヒップホップやオルタナと混ざったメタルが大ヒットした時代。", ee: "Mid-90s to early 2000s, when metal mixed with hip hop and alternative became huge.", story: true, a: ["Korn|Korn", "Deftones|Around the Fur", "Slipknot|Slipknot", "Linkin Park|Hybrid Theory", "System of a Down|Toxicity"] },
+  { id: "st-japan", j: "日本のメタルの40年", e: "Forty years of Japanese metal", ej: "LOUDNESSのデビューから、BABYMETALまで。日本のメタルを年代順に5枚で。", ee: "From LOUDNESS's debut to BABYMETAL, in five albums.", story: true, a: ["LOUDNESS|THE BIRTHDAY EVE", "Seikima-II|悪魔が来たりてヘヴィメタる", "X JAPAN|BLUE BLOOD", "DIR EN GREY|UROBOROS", "BABYMETAL|BABYMETAL"] },
+  { id: "st-prog", j: "プログレメタルへの道", e: "The road to prog metal", ej: "長い曲と複雑な展開を、メタルの重さで鳴らす流れ。70年代から2000年代まで。", ee: "Long songs and complex structures played with metal's weight, from the 70s to the 2000s.", story: true, a: ["Rush|2112", "Queensrÿche|Operation: Mindcrime", "Dream Theater|Images and Words", "Opeth|Blackwater Park", "Tool|Lateralus"] },
+  { id: "st-djent", j: "ジェントが生まれるまで", e: "Before djent", ej: "スウェーデンのMeshuggahの刻むリズムから、2010年代の新しい世代へ。", ee: "From Meshuggah's rhythms to a new generation in the 2010s.", story: true, a: ["Meshuggah|Destroy Erase Improve", "Meshuggah|Nothing", "Periphery|Periphery", "TesseracT|One", "Animals as Leaders|The Joy of Motion"] },
+  { id: "st-core", j: "メタルコアの20年", e: "Twenty years of metalcore", ej: "ハードコアとメタルが混ざり合った流れを、2000年代から2020年代まで。", ee: "Hardcore and metal mixing together, from the 2000s to the 2020s.", story: true, a: ["Converge|Jane Doe", "Killswitch Engage|The End of Heartache", "Bring Me the Horizon|Sempiternal", "Architects|Holy Hell", "Spiritbox|Eternal Blue"] },
+  { id: "st-power", j: "パワーメタルの誕生", e: "The birth of power metal", ej: "ドイツのHelloweenから、北欧と英国へ。速く、歌えるメタルの流れ。", ee: "From Germany's Helloween to the Nordic countries and Britain: fast, singable metal.", story: true, a: ["Helloween|Keeper of the Seven Keys Part I", "Blind Guardian|Imaginations from the Other Side", "Stratovarius|Episode", "Sonata Arctica|Ecliptica", "DragonForce|Inhuman Rampage"] },
+  { id: "st-post", j: "重く、遠くへ：ポストメタル", e: "Heavy and far: post-metal", ej: "スラッジの重さが、長く広がる音へ変わっていった流れ。90年代から2010年代まで。", ee: "How sludge's weight turned into long, expansive music, from the 90s to the 2010s.", story: true, a: ["Melvins|Houdini", "Neurosis|Through Silver in Blood", "Isis|Oceanic", "Cult of Luna|Somewhere Along the Highway", "Deafheaven|Sunbather"] },
   { id: "start", j: "はじめての10枚", e: "Your first ten", ej: "まずはここから。時代もジャンルも違う10枚で、自分に合う方向を探す。", ee: "Start here: ten albums from different eras and styles, to find your direction.",
     a: ["Black Sabbath|Paranoid", "Judas Priest|British Steel", "Iron Maiden|The Number of the Beast", "Metallica|Master of Puppets", "Slayer|Reign in Blood", "Pantera|Vulgar Display of Power", "Nightwish|Oceanborn", "Slipknot|Slipknot", "Gojira|Magma", "BABYMETAL|BABYMETAL"] },
   { id: "back", j: "昔聴いてた人へ", e: "For returning listeners", ej: "あの頃のバンドは今も作品を出している。左が当時の名作、右がその後の1枚。", ee: "The bands you knew are still making records: a classic, then a later album.",
@@ -4901,13 +4946,28 @@ const SCENES = [
   { id: "babymetal", j: "BABYMETALから次の1枚", e: "After BABYMETAL", ej: "日本の近い音と、海外のパワーメタル・メタルコアへ。", ee: "Nearby Japanese sounds, then power metal and metalcore from abroad.",
     a: ["BABYMETAL|METAL GALAXY", "Hanabie.|Reborn Superstar!", "Band-Maid|World Domination", "Crossfaith|Apocalyze", "Coldrain|Fateless", "Crystal Lake|Helix", "DragonForce|Inhuman Rampage", "Galneryus|Resurrection", "Spiritbox|Eternal Blue", "Bring Me the Horizon|Sempiternal"] }
 ];
+// one story a week, in order; the week starts on Monday (Japan time)
+const STORY_LIST = () => SCENES.filter(x => x.story);
+function storyOfWeek(offset = 0) { const L = STORY_LIST(); const wk = Math.floor((Date.now() + 9 * 3600e3 - Date.UTC(2026, 11, 21)) / (7 * 864e5)) + offset; return L[((wk % L.length) + L.length) % L.length]; }
+// albums added most recently get a NEW mark for two weeks
+const NEW_ADD = { from: 874, until: Date.UTC(2027, 0, 7) };
+const isNew = a => Date.now() < NEW_ADD.until && ALBUMS.indexOf(a) >= NEW_ADD.from;
 function openScene(id) {
   const sc = SCENES.find(x => x.id === id); if (!sc) return; track("scene/" + id);
-  openModal(T(sc.j, sc.e), T("場面から探す", "By situation")); const body = $("#mBody"); body.replaceChildren(); body.classList.add("scene-body");
+  openModal(T(sc.j, sc.e), sc.story ? T("今週の物語", "Story of the week") : T("場面から探す", "By situation")); const body = $("#mBody"); body.replaceChildren(); body.classList.add("scene-body");
   body.append(el("p", "scene-lead", T(sc.ej, sc.ee)));
   const find = k => { const [ar, ti] = k.split("|"); return ALBUMS.find(a => a[0] === ar && a[1] === ti); };
   const grid = list => { const g = el("div", "scene-grid"); list.map(find).filter(Boolean).forEach(a => { const t = albTile(a); t.addEventListener("click", () => closeModal(), true); g.append(t); }); return g; };
-  if (sc.pairs) { sc.pairs.forEach(([o, n]) => { const r = grid([o, n]); r.classList.add("scene-pair"); body.append(r); });
+  if (sc.story) {
+    const ol = el("ol", "story-list");
+    sc.a.map(find).filter(Boolean).forEach((a, n) => { const li = el("li", "story-item"); const t = albTile(a); t.addEventListener("click", () => closeModal(), true);
+      const tx = el("div", "story-tx"); tx.append(el("span", "story-n", T(`${n + 1}枚目 ・ ${a[2]}年`, `No. ${n + 1} · ${a[2]}`)), el("b", null, `${a[1]}`), el("span", "story-a", a[0]), el("p", null, T(a[6], a[7])));
+      li.append(t, tx); ol.append(li); });
+    body.append(ol);
+    const others = el("div", "v2-scenes story-others"); others.append(el("span", "v2-k", T("ほかの物語", "More stories")));
+    STORY_LIST().filter(x => x.id !== sc.id).forEach(x => { const c = el("button", "chip", T(x.j, x.e)); c.type = "button"; c.addEventListener("click", () => openScene(x.id)); others.append(c); });
+    body.append(others);
+  } else if (sc.pairs) { sc.pairs.forEach(([o, n]) => { const r = grid([o, n]); r.classList.add("scene-pair"); body.append(r); });
     body.append(el("h3", "scene-h", T(sc.thenJ, sc.thenE)), grid(sc.then)); }
   else body.append(grid(sc.a));
   const more = el("button", "btn steel small", T("名盤ページで探す →", "Browse all albums →")); more.type = "button"; more.addEventListener("click", () => { closeModal(); openSec("albums"); });
@@ -4920,6 +4980,15 @@ function renderHomeV2(box) {
     hd.append(el("h1", null, T("ヘヴィメタルの名盤ガイド", "A guide to heavy metal's essential albums")),
       el("p", "v2-tag", T("知るほど、聴きたくなる。", "The more you know, the more you want to hear.")));
     box.append(hd); }
+  { const sc = storyOfWeek(), card = el("button", "v2-story"); card.type = "button";
+    const cvs = el("span", "v2-story-cvs");
+    sc.a.slice(0, 5).forEach(k => { const [ar, ti] = k.split("|"); const a = ALBUMS.find(x => x[0] === ar && x[1] === ti); if (!a) return; const c = el("span", "v2-story-cv"); c.dataset.cv = k; c.append(el("span", "cv-ph")); miniCover(c); cvs.append(c); });
+    card.append(el("span", "v2-k", T("今週の物語", "Story of the week")), el("b", null, T(sc.j, sc.e)), el("span", "v2-story-lead", T(sc.ej, sc.ee)), cvs, el("span", "v2-go", T("5枚をたどる →", "Follow the five →")));
+    card.addEventListener("click", () => { track("home/story/" + sc.id); openScene(sc.id); });
+    box.append(card);
+    const nn = ALBUMS.filter(isNew).length;
+    if (nn) { const nb = el("button", "v2-newline"); nb.type = "button"; nb.append(el("span", "new-badge", "NEW"), el("span", null, T(`新しく入った名盤 ${nn}枚`, `${nn} newly added albums`)), el("span", "v2-go", "→"));
+      nb.addEventListener("click", () => { track("home/new"); ensureRendered("albums"); openSec("albums"); setTimeout(() => window.albNew && window.albNew(), 0); }); box.append(nb); } }
   box.append(searchBox(false));
   // where to start: three ways in, then situations
   const st = el("section", "v2-start"); st.append(el("h2", null, T("メタル、何から聴けばいい？", "Metal: where do I start?")));
@@ -5321,6 +5390,7 @@ function nextAlbum(from) {
 }
 // newest first. d = date added (YYYY-MM-DD)
 const NEWS = [
+  { d: "2026-12-25", j: "「今週の物語」を始めました。毎週1本、名盤5枚を年代順にたどる物語をホームに出します（全12本）。新しく入った名盤にはNEWの印。7問診断の結果からそのまま聴けるボタン、アルバム画面の文字を少し大きく", e: "New: Story of the week, five albums in order each week (12 stories). NEW marks on recent additions; play from your test result; larger album text" },
   { d: "2026-12-24", j: "名盤が1,000枚を超えました（1,018枚）。1968年から2025年まで、70〜80年代ハードロックから2020年代、日本と世界のメタルまで。どの1枚にも「どこから来て、どこへつながるか」の系譜と、共有できるリンクがあります", e: "Over 1,000 albums (1,018), from 1970 to 2025, each with where it came from, where it led, and a link to share" },
   { d: "2026-12-24", j: "名盤を605枚追加して874枚に（グラインド・クロスオーバー、USパワーメタル、70年代ハードロック、80年代グラム、ジェント、インダストリアル、ニューメタル、メタルコア、デスコア、パワー、フォーク、日本・アジア、南米・南欧・東欧、2020年代まで）。名盤ページに「★入門の100枚／すべて」の切り替え、ジャンル系統タブ、並び順（年代順・新しく入った順・まだ聴いていない順）を追加。系統樹のジャンルからその名盤一覧へ、バンド辞典に全名盤のジャケを表示", e: "605 more albums (874 in total). The album page now has a Starter 100 / All switch, genre-family tabs and sort orders; the tree and the band list link to every album", h: "#albums" },
   { d: "2026-12-24", j: "名盤を99枚追加して219枚に（80年代正統派・スラッシュ・デス・ブラック、日本とアジアを拡充）。名盤ページはカード式になり、押すと解説が下から開きます。「まだ聴いていない」「隠れた名盤」「英米以外から」の棚も追加", e: "99 more albums (219 in total). The album page is now a card grid; tap a card and the notes slide up. New shelves: not heard yet, hidden classics, beyond the US/UK", h: "#albums" },
@@ -5519,6 +5589,7 @@ function newsList() {
     document.querySelectorAll("a[data-q]").forEach(a => { a.href = yt(a.dataset.q); });
     document.querySelectorAll("a[data-listen]").forEach(a => { a.textContent = listenLabel(); });
     document.querySelectorAll("a[data-kt]").forEach(a => { a.textContent = ktLabel(a.dataset.kt); });
+    document.querySelectorAll("a[data-kta]").forEach(a => { const [t, ar] = a.dataset.kta.split("|"); a.textContent = ktaLabel(t, ar); });
     document.querySelectorAll(".hd-svc select").forEach(x => { x.value = svc; });
   });
 })();
@@ -5605,6 +5676,15 @@ setFindTab(0);
   if (typeof UIV2 !== "undefined" && UIV2) {
     const sb = $("#setBtn"), aa = el("button", "hd-btn hd-aa", "Aa"); aa.type = "button";
     const paintAa = () => { aa.classList.toggle("on", v === "l"); aa.setAttribute("aria-pressed", String(v === "l")); aa.setAttribute("aria-label", v === "l" ? T("文字を標準に戻す", "Standard text") : T("文字を大きくする", "Larger text")); aa.title = aa.getAttribute("aria-label"); };
+    // someone pinching to zoom on a phone probably wants bigger text: point once at Aa
+    try { if (window.visualViewport && UIV2) { let shown = false; try { shown = !!localStorage.getItem("hmm-aa-hint"); } catch (e) {}
+      visualViewport.addEventListener("resize", () => { if (shown || v === "l" || visualViewport.scale < 1.15) return; shown = true; try { localStorage.setItem("hmm-aa-hint", "1"); } catch (e) {}
+        track("aa/hint");
+        const tip = el("div", "aa-tip"); tip.setAttribute("role", "status");
+        const go = el("button", "btn small forge", T("文字を大きくする", "Make text larger")); go.type = "button"; go.addEventListener("click", () => { aa.click(); tip.remove(); track("aa/hint-yes"); });
+        const no = el("button", "btn small", T("今はいい", "Not now")); no.type = "button"; no.addEventListener("click", () => tip.remove());
+        tip.append(el("p", null, T("文字が小さいときは、右上の「Aa」でいつでも大きくできます。", "If the text feels small, tap “Aa” at the top right any time.")), go, no);
+        document.body.append(tip); setTimeout(() => tip.remove(), 15000); }); } } catch (e) {}
     aa.addEventListener("click", () => { v = v === "l" ? "n" : "l"; sel.value = v; try { localStorage.setItem("hmm-fs", v); } catch (e) {} apply(); paintQ(); paintAa(); });
     const mn = el("a", "hd-btn hd-mine"); mn.href = "#mine"; mn.append(icon("spiral", "hd-ico")); mn.setAttribute("aria-label", T("私の沼", "My Abyss")); mn.title = T("私の沼", "My Abyss");
     // where "Listen" opens: always visible in the header, changeable in one tap
