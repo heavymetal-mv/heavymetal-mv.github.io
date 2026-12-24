@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /classic.html
+Sitemap: https://heavymetal-mv.github.io/sitemap.xml
