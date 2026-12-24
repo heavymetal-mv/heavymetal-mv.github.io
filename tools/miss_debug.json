@@ -1,42 +1,93 @@
 {
- "マキシマム ザ ホルモン|ぶっ生き返す": [
-  "jp: ノートンビート | Bu Iki Kaesu (Cover) - Single",
-  "jp: Ado | Odo - Single",
-  "jp: King Gnu | 逆夢 - Single",
-  "jp: King Gnu | 一途 - Single",
-  "jp: Tani Yuuki | W / X / Y - Single",
-  "jp: 新しい学校のリーダーズ | オトナブルー - Single"
+ "Yngwie J. Malmsteen|Rising Force": [
+  "us: Yngwie Malmsteen | Yngwie J. Malmsteen's Rising Force",
+  "us: Yngwie Malmsteen | Trilogy",
+  "us: Yngwie Malmsteen | 20th Century Masters - The Millennium Collection: The Best of Yngwie Malmsteen",
+  "us: Yngwie Malmsteen | Perpetual Flame",
+  "us: Yngwie Malmsteen | Odyssey",
+  "us: Yngwie Malmsteen | The Yngwie Malmsteen Collection",
+  "jp: イングヴェイ・マルムスティーン | Yngwie J. Malmsteen's Rising Force",
+  "jp: イングヴェイ・マルムスティーンズ・ライジング・フォース | Alchemy",
+  "jp: イングヴェイ・マルムスティーン | Trilogy",
+  "jp: イングヴェイ・マルムスティーンズ・ライジング・フォース | War to End All Wars (Bonus Track Version)",
+  "jp: イングヴェイ・マルムスティーン | Odyssey",
+  "jp: イングヴェイ・マルムスティーン | The Yngwie Malmsteen Collection",
+  "cat: artist not found in the US store"
  ],
- "Aria|Hero of Asphalt": [],
+ "Amorphis|Tales from the Thousand Lakes": [
+  "us: Amorphis | Tales from the Thousand Lakes (Live at Tavastia)",
+  "us: Amorphis | Tales from the Thousand Lakes / Black Winter Day",
+  "us: Amorphis | Forging the Land of Thousand Lakes (Live)",
+  "us: Arkhanoid | Tales from the Thousand Lakes: A Tribute to Amorphis",
+  "jp: Amorphis | Tales from the Thousand Lakes / Black Winter Day",
+  "jp: Amorphis | Tales from the Thousand Lakes (Live at Tavastia)",
+  "jp: Amorphis | Forging the Land of Thousand Lakes (Live)",
+  "jp: Arkhanoid | Tales from the Thousand Lakes: A Tribute to Amorphis",
+  "cat: Tales from the Thousand Lakes / Black Winter Day",
+  "cat: Tales from the Thousand Lakes (Live at Tavastia)",
+  "cat: Magic and Mayhem - Tales from the Early Years"
+ ],
  "Architects|Lost Forever // Lost Together": [
-  "jp: Architects | when we were young - Single"
+  "jp: Architects | when we were young - Single",
+  "cat: Lost Forever / Lost Together"
+ ],
+ "Sólstafir|Svartir Sandar": [
+  "us: Solstafir | Svartir Sandar",
+  "jp: ソルスターフィア | Svartir Sandar",
+  "cat: Svartir Sandar"
  ],
  "Hanabie.|Reborn Superstar!": [],
- "Krisiun|Conquerors of Armageddon": [],
- "Sodom|Obsessed by Cruelty": [],
- "Sabbat (UK)|History of a Time to Come": [],
- "Mayhem|Deathcrush": [],
- "Weakling|Dead as Dreams": [],
- "Devin Townsend|Ocean Machine: Biomech": [],
- "Tengger Cavalry|Ancient Call": [],
- "マキシマム ザ ホルモン|予襲復讐": [
-  "us: MAXIMUM THE HORMONE | Yoshu Fukushu"
+ "Krisiun|Conquerors of Armageddon": [
+  "cat: Conquerors of Armagedon"
  ],
- "Extreme|Pornograffitti": [
-  "us: EXTREME | Extreme II: Pornograffitti",
-  "us: EXTREME | Extreme II: Pornograffitti (Deluxe)",
-  "us: EXTREME | Pornograffitti Live 25 / Metal Meltdown",
-  "jp: EXTREME | Extreme II: Pornograffitti",
-  "jp: EXTREME | Extreme II: Pornograffitti (Deluxe)",
-  "jp: ポルノグラフィティ | THE REVO - Single",
-  "jp: ポルノグラフィティ | 暁",
-  "jp: ポルノグラフィティ | PORNOGRAFFITTI 15th Anniversary “ALL TIME SINGLES”",
-  "jp: ポルノグラフィティ | サウダージ - From THE FIRST TAKE - Single"
+ "Sodom|Obsessed by Cruelty": [
+  "cat: (30 albums, none similar)"
  ],
- "Taake|Hordalands doedskvad": [],
+ "Mayhem|Deathcrush": [
+  "cat: Deathcrush - EP",
+  "cat: Liturgy of Death"
+ ],
+ "Negură Bunget|Om": [
+  "us: Negura Bunget | Om",
+  "jp: Negura Bunget | Om",
+  "cat: artist not found in the US store"
+ ],
+ "Weakling|Dead as Dreams": [
+  "cat: (3 albums, none similar)"
+ ],
+ "My Dying Bride|The Angel and the Dark River": [
+  "us: My Dying Bride | The Angel & The Dark River",
+  "jp: My Dying Bride | The Angel & The Dark River",
+  "jp: レッド・ホット・チリ・ペッパーズ | The Getaway",
+  "jp: レッド・ホット・チリ・ペッパーズ | Stadium Arcadium",
+  "jp: レッド・ホット・チリ・ペッパーズ | Dani California - EP",
+  "cat: The Angel & The Dark River"
+ ],
+ "Tengger Cavalry|Ancient Call": [
+  "cat: (13 albums, none similar)"
+ ],
+ "Sepultura|Morbid Visions": [
+  "us: Sepultura | Morbid Visions / Bestial Devastation",
+  "jp: セパルトゥラ | Morbid Visions / Bestial Devastation",
+  "cat: Morbid Visions / Bestial Devastation"
+ ],
+ "Hermética|Ácido argentino": [
+  "us: Hermetica | Acido Argentino",
+  "jp: Hermetica | Acido Argentino",
+  "cat: (1 albums, none similar)"
+ ],
+ "Batushka|Hospodi": [
+  "us: Batushka | Господи",
+  "jp: Batushka | Господи",
+  "cat: (3 albums, none similar)"
+ ],
+ "Taake|Hordalands doedskvad": [
+  "cat: (24 albums, none similar)"
+ ],
  "Reverend Bizarre|In the Rectory of the Bizarre Reverend": [
   "us: Reverend Bizarre | In the Rectory of (German Version)",
-  "jp: Reverend Bizarre | In the Rectory of (German Version)"
+  "jp: Reverend Bizarre | In the Rectory of (German Version)",
+  "cat: In the Rectory of (German Version)"
  ],
  "X JAPAN|ART OF LIFE": [
   "us: X JAPAN & YOSHIKI | Art Of Life - EP",
@@ -50,16 +101,15 @@
   "jp: X JAPAN | Born To Be Free - Single",
   "jp: X JAPAN | BLUE BLOOD REMASTERED EDITION",
   "jp: X JAPAN (X) | VANISHING VISION",
-  "jp: X JAPAN | Jealousy REMASTERED EDITION"
+  "jp: X JAPAN | Jealousy REMASTERED EDITION",
+  "cat: Art Of Life - EP",
+  "cat: Art Of Life (Live)"
  ],
- "Jag Panzer|Ample Destruction": [],
- "Bloodbath|Resurrection Through Carnage": [],
- "Rotting Christ|Thy Mighty Contract": [
-  "us: Rotting Christ | The Mighty Contract (Bonus Tracks)"
+ "Jag Panzer|Ample Destruction": [
+  "cat: (13 albums, none similar)"
  ],
- "Seikima-II|悪魔が来たりてヘヴィメタる": [
-  "us: SEIKIMA-II | 聖飢魔II〜悪魔が来たりてヘヴィメタる",
-  "jp: 聖飢魔Ⅱ | 聖飢魔II〜悪魔が来たりてヘヴィメタる"
+ "Bloodbath|Resurrection Through Carnage": [
+  "cat: (13 albums, none similar)"
  ],
  "Grave|Into the Grave": [
   "us: Grave | Into the Grave / Tremendous Pain - EP",
@@ -73,9 +123,12 @@
   "jp: ザ・ウィークエンド & アリアナ・グランデ | Save Your Tears (Remix) - Single",
   "jp: テイラー・スウィフト | Red (Deluxe Version)",
   "jp: ザ・ウィークエンド & アリアナ・グランデ | Die For You (Remix) - Single",
-  "jp: SennaRin & 澤野弘之 | LOSTandFOUND"
+  "jp: SennaRin & 澤野弘之 | LOSTandFOUND",
+  "cat: Into the Grave / Tremendous Pain - EP"
  ],
- "Gorefest|False": [],
+ "Gorefest|False": [
+  "cat: False / Erase"
+ ],
  "Burzum|Burzum": [
   "us: Burzum | Filosofem",
   "us: Burzum | Aske",
@@ -88,7 +141,8 @@
   "jp: Burzum | Hvis Lyset Tar Oss",
   "jp: Burzum | Det Som Engang Var",
   "jp: Burzum | Hlidskjalf",
-  "jp: Burzum | Belus"
+  "jp: Burzum | Belus",
+  "cat: (21 albums, none similar)"
  ],
  "Periphery|Periphery II: This Time It's Personal": [
   "jp: Super Simple Songs | Twinkle Twinkle Little Star & More Kids Songs",
@@ -96,27 +150,23 @@
   "jp: Halocene | Rockin' Around the Christmas Tree (Rockified)",
   "jp: ドリー・パートン | A Holly Dolly Christmas (Ultimate Deluxe Edition)",
   "jp: Matt Dusk | All I Want For Christmas Is You (60's Version) - Single",
-  "jp: Twinkle Twinkle Little Rock Star | Lullaby Versions of KPop Demon Hunters"
+  "jp: Twinkle Twinkle Little Rock Star | Lullaby Versions of KPop Demon Hunters",
+  "cat: Periphery IV: HAIL STAN",
+  "cat: Periphery V: Djent Is Not a Genre",
+  "cat: Periphery II",
+  "cat: Periphery III: Select Difficulty",
+  "cat: Periphery",
+  "cat: Periphery IV: Hail Stan"
  ],
  "Sigh|Scenes from Hell": [
   "us: James Nevius | Porter of Hell-Gate and Other Scenes from Macbeth - Single",
   "us: cole lams | Last Piano",
   "jp: ハリー・スタイルズ | Harry Styles",
   "jp: ザ・ローリング・ストーンズ | Hot Rocks 1964-1971",
-  "jp: ヤングボーイ・ネヴァー・ブローク・アゲイン | AI YoungBoy 2"
+  "jp: ヤングボーイ・ネヴァー・ブローク・アゲイン | AI YoungBoy 2",
+  "cat: (30 albums, none similar)"
  ],
- "Judas Priest|Killing Machine": [
-  "us: Judas Priest | Hell Bent for Leather (Bonus Track Version)",
-  "jp: ジューダス・プリースト | Killing Machine",
-  "jp: Austrian Death Machine | Double Brutal"
- ],
- "Gorgoroth|Ad Majorem Sathanas Gloriam": [],
- "My Dying Bride|As the Flower Withers": [
-  "us: My Dying Bride | As the Flowers Withers",
-  "jp: My Dying Bride | As the Flowers Withers"
- ],
- "Down|Down II: A Bustle in Your Hedgerow": [
-  "us: Led Zeppelin | Led Zeppelin IV (Remastered)",
-  "jp: Led Zeppelin | Led Zeppelin IV (Remastered)"
+ "Gorgoroth|Ad Majorem Sathanas Gloriam": [
+  "cat: (10 albums, none similar)"
  ]
 }
