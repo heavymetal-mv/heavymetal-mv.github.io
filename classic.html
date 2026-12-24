@@ -986,6 +986,22 @@ html.v2 #bands .play-on{display:none}
 .alb-sort{font-size:15px;min-height:38px;width:auto;min-width:5.5em;flex:1 1 0;max-width:12em}
 @media (max-width:380px){.seg button{padding:8px 10px;font-size:.8rem}}
 .atile.ess .at-y{color:#ffd166}
+.v2-lead{margin:2px 0 12px;color:#d9d3c8;font-size:.95rem;line-height:1.6}
+.v2-start{margin:14px 0 18px;padding:14px;border:1px solid #3a2a1c;border-radius:14px;background:linear-gradient(160deg,#1d1610,#141414)}
+.v2-start h2{margin:0 0 10px;font-size:1.15rem}
+.v2-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.v2-way{display:grid;gap:3px;justify-items:start;text-align:left;font:inherit;color:#e9e4da;background:#1b1b1b;border:1px solid #333;border-radius:12px;padding:10px;cursor:pointer;min-height:96px}
+.v2-way:hover,.v2-way:focus-visible{border-color:#ff6a13}
+.v2-way-i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ff6a13;color:#111;font-weight:900}
+.v2-way b{font-size:.92rem;line-height:1.3}
+.v2-way span:last-child{font-size:.74rem;color:#a9a397;line-height:1.4}
+.v2-scenes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.v2-scenes .v2-k{width:100%;font-size:.75rem;color:#a9a397}
+@media (max-width:420px){.v2-ways{grid-template-columns:minmax(0,1fr)}.v2-way{grid-template-columns:auto 1fr;column-gap:10px;min-height:0;align-items:center}.v2-way-i{grid-row:span 2}}
+.scene-lead{color:#cfcac2;margin:0 0 12px}
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.scene-pair{grid-template-columns:repeat(2,minmax(0,1fr));position:relative;padding-bottom:12px;border-bottom:1px dashed #333}
+.scene-h{margin:16px 0 8px;font-size:1rem}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -1002,7 +1018,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
     <p class="eyebrow">Birmingham 1970 → Now</p>
     <h1 class="logo" aria-label="Heavy Metal Multiverse"><em>Heavy Metal</em><em>Multiverse</em></h1>
     <p class="sub">ヘヴィメタル・マルチバース探求ガイド</p>
-    <p class="lede">1970年2月13日、Black Sabbathのデビュー作が英国で発売された。そこから半世紀、メタルは無数の宇宙へ分岐した。歴史と系譜をたどり、7つの問いで自分の居場所を見つけよう。</p>
+    <p class="lede">メタルが気になるけど、何から聴けばいいか分からない。昔聴いていたけど、今どうなっているか知りたい。そんな人のための名盤ガイド。1枚ごとに「どこから来て、どこへつながるか」が分かる。</p>
     <p class="abyss-line" id="abyssLine"></p>
     <div class="hub" id="hub" aria-label="入口"></div>
   </header>
@@ -1531,7 +1547,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
 <div class="overlay" id="overlay" hidden>
   <div class="modal plate" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="modal-top">
-      <div><p class="eyebrow">AI Deep Dive</p><h2 id="mTitle" class="chromed"></h2></div>
+      <div><p class="eyebrow" id="mEye">AI Deep Dive</p><h2 id="mTitle" class="chromed"></h2></div>
       <button class="x" type="button" id="mClose" aria-label="閉じる">&times;</button>
     </div>
     <div id="mBody"></div>
@@ -2499,7 +2515,7 @@ function renderPanel(g) {
 
 /* ---------- deep dive modal ---------- */
 const overlay = $("#overlay"); let lastFocus = null, ddCtl = null;
-function openModal(title) { lastFocus = document.activeElement; $("#mTitle").textContent = title; overlay.hidden = false; $("#mClose").focus(); }
+function openModal(title, eye) { lastFocus = document.activeElement; $("#mTitle").textContent = title; { const me = $("#mEye"); if (me) me.textContent = eye || "AI Deep Dive"; } $("#mBody").classList.remove("scene-body"); overlay.hidden = false; $("#mClose").focus(); }
 function closeModal() { overlay.hidden = true; if (ddCtl) { ddCtl.abort(); ddCtl = null; } if (lastFocus) lastFocus.focus(); }
 $("#mClose").addEventListener("click", closeModal);
 overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
@@ -4278,15 +4294,52 @@ function openSearch() {
   searchEl.querySelector(".tsheet-body").replaceChildren(searchBox(true)); searchEl.hidden = false; document.documentElement.classList.add("sheet-open");
 }
 function closeSearch() { if (searchEl && !searchEl.hidden) { searchEl.hidden = true; if (!(albSheet && !albSheet.hidden) && !(sheetEl && !sheetEl.hidden)) document.documentElement.classList.remove("sheet-open"); } }
+// entry points by situation: hand-picked lists for the moments people come looking
+const SCENES = [
+  { id: "start", j: "はじめての10枚", e: "Your first ten", ej: "まずはここから。時代もジャンルも違う10枚で、自分に合う方向を探す。", ee: "Start here: ten albums from different eras and styles, to find your direction.",
+    a: ["Black Sabbath|Paranoid", "Judas Priest|British Steel", "Iron Maiden|The Number of the Beast", "Metallica|Master of Puppets", "Slayer|Reign in Blood", "Pantera|Vulgar Display of Power", "Nightwish|Oceanborn", "Slipknot|Slipknot", "Gojira|Magma", "BABYMETAL|BABYMETAL"] },
+  { id: "back", j: "昔聴いてた人へ", e: "For returning listeners", ej: "あの頃のバンドは今も作品を出している。左が当時の名作、右がその後の1枚。", ee: "The bands you knew are still making records: a classic, then a later album.",
+    pairs: [["Metallica|Master of Puppets", "Metallica|Hardwired... to Self-Destruct"], ["Black Sabbath|Paranoid", "Black Sabbath|13"], ["Megadeth|Rust in Peace", "Megadeth|Endgame"], ["Kreator|Pleasure to Kill", "Kreator|Phantom Antichrist"], ["Exodus|Bonded by Blood", "Exodus|Tempo of the Damned"]],
+    then: ["Gojira|Magma", "Mastodon|Crack the Skye", "Ghost|Meliora", "Power Trip|Nightmare Logic", "Spiritbox|Eternal Blue", "Sleep Token|Take Me Back to Eden"], thenJ: "あなたが離れていた間に出てきた顔ぶれ", thenE: "Who arrived while you were away" },
+  { id: "now", j: "フェス前の予習：今の主役", e: "Before the festival: today's names", ej: "2010年代以降に作品を出して、今のフェスでよく名前を見るバンドたち。", ee: "Bands with records from the 2010s on, whose names you see on today's festival bills.",
+    a: ["Gojira|Fortitude", "Spiritbox|Tsunami Sea", "Sleep Token|Even in Arcadia", "Bring Me the Horizon|Sempiternal", "Architects|Holy Hell", "Parkway Drive|Horizons", "Bad Omens|The Death of Peace of Mind", "Knocked Loose|You Won't Go Before You're Supposed To", "Lorna Shore|Pain Remains", "Ghost|Meliora", "Trivium|In Waves", "Crossfaith|Xeno"] },
+  { id: "melodic", j: "アニソン・ゲーム音楽が好きなら", e: "If you like anime and game music", ej: "速くて、メロディがはっきりしていて、歌える。入りやすい方向から。", ee: "Fast, clearly melodic and singable: the easy way in.",
+    a: ["DragonForce|Inhuman Rampage", "Galneryus|Resurrection", "Unlucky Morpheus|Change of Generation", "LOVEBITES|Clockwork Immortality", "Sonata Arctica|Ecliptica", "Helloween|Keeper of the Seven Keys Part I", "Angra|Angels Cry", "Rhapsody|Symphony of Enchanted Lands", "Children of Bodom|Hatebreeder", "X JAPAN|BLUE BLOOD", "Fear, and Loathing in Las Vegas|PHASE 2", "BABYMETAL|METAL GALAXY"] },
+  { id: "babymetal", j: "BABYMETALから次の1枚", e: "After BABYMETAL", ej: "日本の近い音と、海外のパワーメタル・メタルコアへ。", ee: "Nearby Japanese sounds, then power metal and metalcore from abroad.",
+    a: ["BABYMETAL|METAL GALAXY", "Hanabie.|Reborn Superstar!", "Band-Maid|World Domination", "Crossfaith|Apocalyze", "Coldrain|Fateless", "Crystal Lake|Helix", "DragonForce|Inhuman Rampage", "Galneryus|Resurrection", "Spiritbox|Eternal Blue", "Bring Me the Horizon|Sempiternal"] }
+];
+function openScene(id) {
+  const sc = SCENES.find(x => x.id === id); if (!sc) return;
+  openModal(T(sc.j, sc.e), T("場面から探す", "By situation")); const body = $("#mBody"); body.replaceChildren(); body.classList.add("scene-body");
+  body.append(el("p", "scene-lead", T(sc.ej, sc.ee)));
+  const find = k => { const [ar, ti] = k.split("|"); return ALBUMS.find(a => a[0] === ar && a[1] === ti); };
+  const grid = list => { const g = el("div", "scene-grid"); list.map(find).filter(Boolean).forEach(a => { const t = albTile(a); t.addEventListener("click", () => closeModal(), true); g.append(t); }); return g; };
+  if (sc.pairs) { sc.pairs.forEach(([o, n]) => { const r = grid([o, n]); r.classList.add("scene-pair"); body.append(r); });
+    body.append(el("h3", "scene-h", T(sc.thenJ, sc.thenE)), grid(sc.then)); }
+  else body.append(grid(sc.a));
+  const more = el("button", "btn steel small", T("名盤ページで探す →", "Browse all albums →")); more.type = "button"; more.addEventListener("click", () => { closeModal(); openSec("albums"); }); body.append(more);
+}
 function renderHomeV2(box) {
   const wrapX = $("#hubExtra"); if (wrapX) wrapX.remove();
+  box.append(el("p", "v2-lead", T(`何から聴けばいい？に答える名盤ガイド。${ALBUMS.length}枚の1枚ずつに「どこから来て、どこへつながるか」がある。`, `A guide that answers "where do I start?" Each of ${ALBUMS.length} albums shows where it came from and where it led.`)));
   box.append(searchBox(false));
+  // where to start: three ways in, then situations
+  const st = el("section", "v2-start"); st.append(el("h2", null, T("何から聴けばいい？", "Where do I start?")));
+  const ways = el("div", "v2-ways");
+  const way = (ic, k, b, fn) => { const w = el("button", "v2-way"); w.type = "button"; w.append(el("span", "v2-way-i", ic), el("b", null, k), el("span", null, b)); w.addEventListener("click", fn); ways.append(w); };
+  way("★", T("はじめての10枚", "Your first ten"), T("時代もジャンルも違う10枚から", "Ten albums, ten directions"), () => openScene("start"));
+  way("?", T("7問で好みを診断", "7-question test"), T("26ジャンルから近いものを", "Your nearest of 26 genres"), () => { location.hash = "quiz"; openSec("quiz"); });
+  way("↺", T("昔聴いてた人へ", "Coming back?"), T("あの頃のバンドの今と、新しい顔ぶれ", "Old favourites now, and the new names"), () => openScene("back"));
+  st.append(ways);
+  const chips = el("div", "v2-scenes"); chips.append(el("span", "v2-k", T("場面から探す", "By situation")));
+  SCENES.filter(x => !["start", "back"].includes(x.id)).forEach(sc => { const c = el("button", "chip", T(sc.j, sc.e)); c.type = "button"; c.addEventListener("click", () => openScene(sc.id)); chips.append(c); });
+  const c100 = el("button", "chip", T("★ 入門の100枚", "★ Starter 100")); c100.type = "button"; c100.addEventListener("click", () => openSec("albums")); chips.append(c100);
+  st.append(chips); box.append(st);
   // find-your-metal banner, or the result once the test is done
   const fb = el("a", "v2-find"); fb.href = "#quiz";
   let done = false; try { done = qi >= Q.length; } catch (e) {}
   if (done) { const t = compute().top[0]; fb.append(el("span", "v2-k", T("あなたのメタル", "Your metal")), el("b", null, gName(t.g)), el("span", "v2-go", T("結果を見る →", "See result →"))); }
-  else fb.append(el("span", "v2-k", T("はじめての人へ", "New here?")), el("b", null, T("7問であなたのメタルを見つける", "Find your metal in 7 questions")), el("span", "v2-go", T("始める →", "Start →")));
-  box.append(fb);
+  if (done) box.append(fb);
   // this week's album, big
   const wk = todayAlbum(), hero = el("button", "v2-hero"); hero.type = "button"; hero.addEventListener("click", () => openAlbum(albSlug(wk)));
   const cv = coverOf(wk), art = el("span", "v2-hero-art"); if (cv) { const im = new Image(); im.src = cv.img; im.alt = ""; im.referrerPolicy = "no-referrer"; art.append(im); }
@@ -4863,7 +4916,7 @@ function newsList() {
 /* ---------- language switch (JP / EN) ---------- */
 const I18N = [
   [".hero .sub", "A Guide to the Heavy Metal Multiverse"],
-  [".hero .lede", "On 13 February 1970, Black Sabbath's debut came out in Britain. In the half-century since, metal has split into countless universes. Trace its history and family tree, then find your place with seven questions."],
+  [".hero .lede", "Curious about metal but not sure where to start? Used to listen and want to know what happened since? This guide shows, album by album, where each record came from and where it led."],
   ["#backBtn", "← Top"],
   ['nav.top a[href^="#history"] span', "History"], ['nav.top a[href="#tree"] span', "Tree"], ['nav.top a[href="#quiz"] span', "Find"], ['nav.top a[href="#dict"] span', "Dictionary"], ['nav.top a[href="#mine"] span', "Mine"],  ['nav.top a[href="#albums"] span', "Albums"],  ["#mine .sec-head h2", "My Abyss"], ["#mine .sec-head .lede", "Your listening log, today's track, cleared genres and moving to another device."],
   ['label[for="svcSel"] .svc-l', "Play on"], ['label[for="fsSel"] .svc-l', "Text"], ["#setClose", "✕ Close"], ['#fsSel option[value="n"]', "Standard"], ['#fsSel option[value="l"]', "Large"], ['#aiSel option[value="auto"]', "Claude (auto)"],
