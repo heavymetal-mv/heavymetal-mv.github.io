@@ -1011,6 +1011,18 @@ html.v2 #bands .play-on{display:none}
 .scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
 .scene-pair{grid-template-columns:repeat(2,minmax(0,1fr));position:relative;padding-bottom:12px;border-bottom:1px dashed #333}
 .scene-h{margin:16px 0 8px;font-size:1rem}
+.lineage{margin:14px 0;padding:12px;border:1px solid #3a2a1c;border-radius:12px;background:#17130f}
+.lineage h3{margin:0 0 10px;font-size:.95rem;color:#f0c08a}
+.ln-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:6px}
+.ln-node{display:grid;justify-items:start;align-content:start;gap:2px;text-align:left;font:inherit;color:#e9e4da;background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:8px;min-width:0;cursor:pointer}
+.ln-node.ln-me{border-color:#ff6a13;background:#24180f;cursor:default}
+.ln-node .cv-ph{display:block;width:100%;aspect-ratio:1;background:#2a2a2a;border-radius:6px;overflow:hidden}
+.ln-node .cv-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ln-k{font-size:.68rem;font-weight:800;color:#ff8a3d;letter-spacing:.04em}
+.ln-node b{font-size:.8rem;line-height:1.25;overflow-wrap:anywhere}
+.ln-a,.ln-g{font-size:.68rem;color:#a9a397;line-height:1.3;overflow-wrap:anywhere}
+.ln-arr{align-self:center;color:#ff6a13;font-weight:900}
+.ln-note{margin:8px 0 0;font-size:.7rem;color:#8d887e}
 .scene-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .share-btn{white-space:nowrap}
 /* off-screen cards skip layout and paint until they come near the screen */
@@ -4077,6 +4089,31 @@ function svcNote(a) {
   const pk = playOnPicker(); pk.querySelector("select").addEventListener("change", () => setTimeout(() => { const cur = albStack[albStack.length - 1]; if (cur) { albStack.pop(); openAlbum(cur); } }, 0));
   box.append(pk); return box;
 }
+// where this album came from and where it led, along the genre family tree
+function lineagePick(a) {
+  const [art, , yr, , gid] = a, g = byId[gid]; if (!g) return {};
+  // the earliest starter album of the neighbouring genre: where the line starts, not just a year nearby
+  const best = l => l.sort((p, q) => (isEssential(q) - isEssential(p)) || p[2] - q[2])[0] || null;
+  const notMe = x => x !== a && x[0] !== art;
+  let before = best(ALBUMS.filter(x => notMe(x) && g.par.includes(x[4]) && x[2] <= yr)), bg = before && byId[before[4]];
+  if (!before) { before = best(ALBUMS.filter(x => notMe(x) && x[4] === gid && x[2] < yr)); bg = before && g; }
+  let after = best(ALBUMS.filter(x => notMe(x) && g.kids.includes(x[4]) && x[2] >= yr)), ag = after && byId[after[4]];
+  if (!after) { after = best(ALBUMS.filter(x => notMe(x) && x[4] === gid && x[2] > yr)); ag = after && g; }
+  return { before, after, bg, ag };
+}
+function lineageBox(a) {
+  const { before, after, bg, ag } = lineagePick(a); if (!before && !after) return document.createTextNode("");
+  const box = el("section", "lineage"), g = byId[a[4]];
+  box.append(el("h3", null, T("どこから来て、どこへつながるか", "Where it came from, where it led")));
+  const node = (x, k, sub) => { const n = el(x === a ? "div" : "button", "ln-node" + (x === a ? " ln-me" : "")); if (x !== a) { n.type = "button"; n.addEventListener("click", () => openAlbum(albSlug(x))); }
+    n.dataset.cv = x[0] + "|" + x[1]; const ph = el("span", "cv-ph"); n.append(el("span", "ln-k", k), ph, el("b", null, x[1]), el("span", "ln-a", `${x[0]} · ${x[2]}`), el("span", "ln-g", sub)); miniCover(n); return n; };
+  const row = el("div", "ln-row");
+  if (before) row.append(node(before, before[4] === a[4] ? T("同じ流れの先輩", "Earlier, same line") : T("源流", "Roots"), gName(bg)), el("span", "ln-arr", "→"));
+  row.append(node(a, T("この1枚", "This album"), gName(g)));
+  if (after) row.append(el("span", "ln-arr", "→"), node(after, after[4] === a[4] ? T("同じ流れの後輩", "Later, same line") : T("その先", "What came next"), gName(ag)));
+  box.append(row, el("p", "ln-note", T("ジャンルの系譜（系統樹）にそって選んだ1枚です。直接の影響関係を示すものではありません。", "Picked along the genre family tree; not a claim of direct influence.")));
+  return box;
+}
 function albDetail(a) {
   const [art, ttl, yr, cc, gid, rs, dj, de, fact] = a, key = albKey(a), d = ALB_D && ALB_D[art + "|" + ttl];
   const wrap = el("article", "alb alb-full"); wrap.dataset.era = albEra(yr);
@@ -4105,6 +4142,7 @@ function albDetail(a) {
     const side = el("div", "alb-cover-side"); side.append(top, acts); row.append(fig, side);
     wrap.append(row); if (svcSel && svcSel.value !== "apple") wrap.append(svcNote(a)); wrap.append(desc, meta);
   } else { wrap.append(top, desc, acts, svcNote(a), meta); }
+  wrap.append(lineageBox(a));
   const dl = el("dl", "alb-dl");
   if (d) {
     [["bg", "背景", "Background"], ["hl", "聴きどころ", "What to listen for"], ["pos", "歴史的な位置", "Place in history"]].forEach(([k, j, e]) => { if (d[k]) dl.append(el("dt", null, T(j, e)), el("dd", null, T(...d[k]))); });
