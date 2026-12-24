@@ -1528,6 +1528,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
 
 <div class="wrap"><hr class="weld"><footer>
   <p>グラフの数値は傾向を示すための編集部評価です。AIの回答は誤りを含むことがあります。</p>
+  <p class="gc-note" id="gcNote">アクセス数と、どの入口が使われたかを数えるため、Cookieを使わない計測（GoatCounter）を入れています。個人を特定する情報は集めません。</p>
   <details class="sources-fold"><summary id="srcSum">出典・参考資料を見る</summary>
   <div class="sources">
     <p class="label">Sources<i>主な参考資料（公式記録・専門誌・日本語報道・学術を中心に検証）</i></p>
@@ -1584,6 +1585,19 @@ const svcQuery = q => { const [y, st] = q.split("|"); return svc === "yt" ? y : 
 const yt = q => SVC[svc].url(svcQuery(q));
 const listenLabel = () => (typeof LANG !== "undefined" && LANG === "en") ? `Listen on ${SVC[svc].name}` : `${SVC[svc].name}で聴く`;
 // a plain "Listen" button names the service it opens, so it's clear where it plays (and that it can be changed)
+/* ---------- visit counting (GoatCounter: no cookies, no personal data) ----------
+   Counts page views, where visitors came from, and which entry points get used.
+   Nothing is sent from a local preview or when the browser asks not to be tracked. */
+const GC_CODE = "heavymetal-mv";
+const GC_ON = /\.github\.io$/.test(location.hostname) && navigator.doNotTrack !== "1";
+if (GC_ON) { const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js"; sc.dataset.goatcounter = `https://${GC_CODE}.goatcounter.com/count`; document.head.append(sc); }
+const GC_SENT = new Set();
+function track(name, once) { if (!GC_ON || (once && GC_SENT.has(name))) return; GC_SENT.add(name);
+  const go = () => { try { window.goatcounter.count({ path: "ev/" + name, title: name, event: true }); } catch (e) {} };
+  if (window.goatcounter && window.goatcounter.count) go(); else setTimeout(() => { if (window.goatcounter && window.goatcounter.count) go(); }, 2500); }
+// one listener for every outbound "listen" link, so the counts say which service people use
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[data-q], a.am-btn, a[href*='music.apple.com']"); if (!a) return;
+  let sv = "youtube"; try { sv = localStorage.getItem("hmm-svc") || "youtube"; } catch (e2) {} track("listen/" + (/music\.apple\.com/.test(a.href) ? "apple" : sv)); }, true);
 const play = (a, q) => { a.dataset.q = q; a.href = yt(q); a.target = "_blank"; a.rel = "noopener";
   if (/^(聴く|Listen)$/.test(a.textContent.trim())) { a.dataset.listen = "1"; a.textContent = listenLabel(); } return a; };
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -2692,6 +2706,7 @@ function renderQuiz() {
 }
 
 function renderResult(box) {
+  track("quiz/result", true);
   const answered = answers.filter(a => a != null && a >= 0).length, skipped = Q.length - answered;
   if (!answered) {
     const again0 = el("button", "btn small", T("もう一度診断する", "Take the test again")); again0.type = "button";
@@ -4102,7 +4117,7 @@ function albDetail(a) {
 }
 let ALB_D_LOADING = null;
 function openAlbum(slug) {
-  const a = albBySlug(slug); if (!a) return false;
+  const a = albBySlug(slug); if (!a) return false; track("album/open"); track("album/" + slug, true);
   // the notes live in albums.json on the site and load the first time an album opens
   if (ALB_D === null) {
     if (!ALB_D_LOADING) ALB_D_LOADING = fetch("albums.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { ALB_D = j || {}; });
@@ -4161,15 +4176,15 @@ function renderAlbums() {
   // genre families as tabs
   const fams = el("div", "chips alb-fams");
   [["all", T("すべてのジャンル", "All genres"), "All genres"], ...FAMILIES].forEach(([k, j, e]) => { const b = el("button", "chip" + (k === "all" ? " on" : ""), k === "all" ? j : T(j, e)); b.type = "button"; b.dataset.f = k;
-    b.addEventListener("click", () => { st.fam = k; st.g = "all"; gs.value = "all"; fams.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); b.scrollIntoView({ inline: "nearest", block: "nearest" }); }); fams.append(b); });
+    b.addEventListener("click", () => { track("albums/family/" + k); st.fam = k; st.g = "all"; gs.value = "all"; fams.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); b.scrollIntoView({ inline: "nearest", block: "nearest" }); }); fams.append(b); });
   // starter 100 or everything
   const tier = el("div", "seg alb-tier"), tEss = el("button", "on"), tAll = el("button"); tEss.type = tAll.type = "button";
   const paintTier = () => { tEss.classList.toggle("on", st.tier === "ess"); tAll.classList.toggle("on", st.tier === "all"); tEss.textContent = T("★ 入門の100枚", "★ Starter 100"); tAll.textContent = T(`すべて ${ALBUMS.length}`, `All ${ALBUMS.length}`); };
-  tEss.addEventListener("click", () => { st.tier = "ess"; paintTier(); draw(); }); tAll.addEventListener("click", () => { st.tier = "all"; paintTier(); draw(); }); tier.append(tEss, tAll); paintTier();
+  tEss.addEventListener("click", () => { track("albums/tier/ess"); st.tier = "ess"; paintTier(); draw(); }); tAll.addEventListener("click", () => { track("albums/tier/all"); st.tier = "all"; paintTier(); draw(); }); tier.append(tEss, tAll); paintTier();
   // sort order
   const so = el("select", "alb-sort"); so.setAttribute("aria-label", T("並び順", "Sort"));
   [["year", T("年代順", "By year")], ["new", T("新しく入った順", "Newly added")], ["unheard", T("まだ聴いていない順", "Not heard first")]].forEach(([v, l]) => so.append(new Option(l, v)));
-  so.addEventListener("change", () => { st.sort = so.value; draw(); });
+  so.addEventListener("change", () => { track("albums/sort/" + so.value); st.sort = so.value; draw(); });
   const q = el("input"); q.type = "search"; q.placeholder = T("バンド名・アルバム名で探す（カタカナでもOK）", "Search band or album"); q.className = "alb-q";
   q.addEventListener("input", () => { st.q = q.value.trim().toLowerCase(); draw(); });
   const eras = el("div", "chips");
@@ -4380,6 +4395,7 @@ function fuzzyScore(q, ...names) {
   return best;
 }
 function globalSearch(q) {
+  if (q && String(q).trim()) track("search/use", true);
   q = kanaFold(q); if (!q) return [];
   const pick = (arr, keys, n) => arr.map(x => [x, fuzzyScore(q, ...keys(x))]).filter(p => p[1] < Infinity).sort((a, b) => a[1] - b[1]).slice(0, n).map(p => p[0]);
   const out = [];
@@ -4424,7 +4440,7 @@ const SCENES = [
     a: ["BABYMETAL|METAL GALAXY", "Hanabie.|Reborn Superstar!", "Band-Maid|World Domination", "Crossfaith|Apocalyze", "Coldrain|Fateless", "Crystal Lake|Helix", "DragonForce|Inhuman Rampage", "Galneryus|Resurrection", "Spiritbox|Eternal Blue", "Bring Me the Horizon|Sempiternal"] }
 ];
 function openScene(id) {
-  const sc = SCENES.find(x => x.id === id); if (!sc) return;
+  const sc = SCENES.find(x => x.id === id); if (!sc) return; track("scene/" + id);
   openModal(T(sc.j, sc.e), T("場面から探す", "By situation")); const body = $("#mBody"); body.replaceChildren(); body.classList.add("scene-body");
   body.append(el("p", "scene-lead", T(sc.ej, sc.ee)));
   const find = k => { const [ar, ti] = k.split("|"); return ALBUMS.find(a => a[0] === ar && a[1] === ti); };
@@ -4445,7 +4461,7 @@ function renderHomeV2(box) {
   // where to start: three ways in, then situations
   const st = el("section", "v2-start"); st.append(el("h2", null, T("メタル、何から聴けばいい？", "Metal: where do I start?")));
   const ways = el("div", "v2-ways");
-  const way = (ic, k, b, fn) => { const w = el("button", "v2-way"); w.type = "button"; w.append(el("span", "v2-way-i", ic), el("b", null, k), el("span", null, b)); w.addEventListener("click", fn); ways.append(w); };
+  const way = (ic, k, b, fn) => { const w = el("button", "v2-way"); w.type = "button"; w.append(el("span", "v2-way-i", ic), el("b", null, k), el("span", null, b)); w.addEventListener("click", () => { track("home/way/" + k); fn(); }); ways.append(w); };
   way("★", T("はじめての10枚", "Your first ten"), T("時代もジャンルも違う10枚から", "Ten albums, ten directions"), () => openScene("start"));
   way("?", T("7問で好みを診断", "7-question test"), T("26ジャンルから近いものを", "Your nearest of 26 genres"), () => { location.hash = "quiz"; openSec("quiz"); });
   way("↺", T("昔聴いてた人へ", "Coming back?"), T("あの頃のバンドの今と、新しい顔ぶれ", "Old favourites now, and the new names"), () => openScene("back"));
@@ -4713,6 +4729,7 @@ const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: rend
 function ensureRendered(id) { const f = LAZY_FN()[id]; if (!f || LAZY_DONE[id]) return; LAZY_DONE[id] = true; try { f(); } catch (e) { console.warn("render failed", id, e); } }
 function lazyRenderAll() { Object.keys(LAZY_FN()).forEach(id => { if (LAZY_DONE[id]) { try { LAZY_FN()[id](); } catch (e) {} } else if (typeof VIEW !== "undefined" && VIEW === id) ensureRendered(id); }); }
 function showView(id, fromPop) {
+  track("view/" + id);
   ensureRendered(id === "history-en" ? "history" : id);
   if (id === "history" || id === "history-en") id = LANG === "en" ? "history-en" : "history";
   const target = id === "hub" ? null : document.getElementById(id);
@@ -5044,6 +5061,7 @@ function newsList() {
 /* ---------- language switch (JP / EN) ---------- */
 const I18N = [
   [".hero .sub", "A Guide to the Heavy Metal Multiverse"],
+  ["#gcNote", "We count visits and which entry points get used with GoatCounter, which uses no cookies and collects nothing that identifies you."],
   [".hero .lede", "Curious about metal but not sure where to start? Used to listen and want to know what happened since? This guide shows, album by album, where each record came from and where it led."],
   ["#backBtn", "← Top"],
   ['nav.top a[href^="#history"] span', "History"], ['nav.top a[href="#tree"] span', "Tree"], ['nav.top a[href="#quiz"] span', "Find"], ['nav.top a[href="#dict"] span', "Dictionary"], ['nav.top a[href="#mine"] span', "Mine"],  ['nav.top a[href="#albums"] span', "Albums"],  ["#mine .sec-head h2", "My Abyss"], ["#mine .sec-head .lede", "Your listening log, today's track, cleared genres and moving to another device."],
