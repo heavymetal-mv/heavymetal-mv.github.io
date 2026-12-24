@@ -68,6 +68,22 @@ def pick(res, art, ttl, yr):
         if not best or score > best[0]: best = (score, x)
     return best and best[1]
 
+# store names that differ from the guide's (US title, romanised name, original script)
+ALT = {
+    "Judas Priest|Killing Machine": [("Judas Priest", "Hell Bent for Leather")],
+    "Extreme|Pornograffitti": [("Extreme", "Extreme II: Pornograffitti")],
+    "Yngwie J. Malmsteen|Rising Force": [("Yngwie Malmsteen", "Rising Force"), ("Yngwie Malmsteen's Rising Force", "Rising Force")],
+    "Sabbat (UK)|History of a Time to Come": [("Sabbat", "History of a Time to Come")],
+    "X JAPAN|ART OF LIFE": [("X Japan", "Art of Life")],
+    "Down|Down II: A Bustle in Your Hedgerow": [("Down", "Down II")],
+    "マキシマム ザ ホルモン|ぶっ生き返す": [("Maximum the Hormone", "Buiikikaesu"), ("Maximum the Hormone", "Bu-ikikaesu")],
+    "マキシマム ザ ホルモン|予襲復讐": [("Maximum the Hormone", "Yoshu Fukushu"), ("Maximum the Hormone", "Yoshū Fukushū")],
+    "Aria|Hero of Asphalt": [("Ария", "Герой асфальта")],
+    "Seikima-II|悪魔が来たりてヘヴィメタる": [("聖飢魔II", "悪魔が来たりてヘヴィメタる"), ("Seikima-II", "The End of the Century")],
+    "Devin Townsend|Ocean Machine: Biomech": [("Devin Townsend", "Ocean Machine"), ("Ocean Machine", "Biomech")],
+    "Mayhem|Deathcrush": [("Mayhem", "Deathcrush")],
+    "Architects|Lost Forever // Lost Together": [("Architects", "Lost Forever Lost Together")],
+}
 dbg = {}
 n = 0
 for art, ttl, yr in albums:
@@ -77,11 +93,19 @@ for art, ttl, yr in albums:
     hit = None; failed = False
     cat = catalogue(art)
     if cat: hit = pick(cat, art, ttl, yr)
+    for a2, t2 in ([] if hit else ALT.get(k, [])):
+        c2 = catalogue(a2)
+        hit = pick(c2, a2, t2, yr) if c2 else None
+        if not hit:
+            try: hit = pick(search(f"{a2} {t2}", "us"), a2, t2, yr) or pick(search(f"{a2} {t2}", "jp"), a2, t2, yr)
+            except Exception: pass
+            time.sleep(6)
+        if hit: break
     for country in (() if hit else ("us", "jp")):
         try:
             res = search(f"{art} {ttl}", country)
             dbg.setdefault(k, []).extend([f'{country}: {x.get("artistName")} | {x.get("collectionName")}' for x in res[:6]])
-            if not res: failed = True  # an empty answer usually means throttling
+            if not res and not cat: failed = True  # an empty answer with no catalogue usually means throttling
             hit = pick(res, art, ttl, yr)
         except Exception: failed = True
         time.sleep(6)
