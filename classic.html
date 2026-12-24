@@ -970,6 +970,10 @@ html.v2 #bands .play-on{display:none}
   .v2-intro{left:110px;bottom:20px;right:auto;max-width:520px}
   html.v2 .back-fab{bottom:20px}
 }
+.hd-svc{overflow:hidden;max-width:122px;min-width:0;justify-content:start;place-items:center start}
+.hd-svc select{min-width:0 !important;width:auto;max-width:5.4em !important;min-height:0 !important;height:30px;background:none !important;box-shadow:none !important;border:0 !important;padding:0 2px !important;color:#ffb27a !important;text-overflow:ellipsis;overflow:hidden;-webkit-appearance:none;appearance:none;font-size:.78rem !important}
+.hd-svc::after{content:"▾";font-size:.7rem;color:#ffb27a;margin-right:6px}
+@media (max-width:380px){.hd-svc{max-width:100px;padding-left:10px}.hd-svc .hd-play,.hd-svc::after{display:none}.hd-svc select{max-width:5.4em !important}}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -3892,7 +3896,7 @@ function globalSearch(q) {
   return out;
 }
 function searchBox(autofocus) {
-  const sb = el("div", "v2-search"), inp = el("input"); inp.type = "search"; inp.placeholder = T("名盤・バンド・人物・ジャンル（カタカナでもOK）", "Search albums, bands, people, genres"); inp.setAttribute("aria-label", inp.placeholder);
+  const sb = el("div", "v2-search"), inp = el("input"); inp.type = "search"; inp.placeholder = T("名盤・バンド・人物を探す", "Search albums, bands, people"); inp.setAttribute("aria-label", inp.placeholder);
   const res = el("div", "v2-res");
   inp.addEventListener("input", () => { res.replaceChildren(); globalSearch(inp.value).forEach(([kj, ke, label, go]) => {
     const r = typeof go === "string" ? el("a", "v2-hit") : el("button", "v2-hit"); if (typeof go === "string") r.href = go; else { r.type = "button"; r.addEventListener("click", go); }
