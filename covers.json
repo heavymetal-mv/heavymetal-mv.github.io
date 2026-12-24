@@ -1,27 +1,67 @@
 {
+"1349|Hellfire": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/cc/14/b0/cc14b0d7-026e-8c3d-6f44-3836525824fc/dj.xjtxirxg.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/hellfire/87071955"
+},
 "AC/DC|Back in Black": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/14/58/1e145814-281a-58e0-3ab1-145f5d1af421/886443673441.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/back-in-black/574050396"
+},
+"AC/DC|Highway to Hell": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b9/c8/ef/b9c8ef42-bbc9-64df-11f8-717571f6730f/886443673458.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/highway-to-hell/574043989"
+},
+"AC/DC|Let There Be Rock": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/d3/26/63/d32663dc-f5a0-090b-d249-fd24cd47a8ab/dj.eynsaemm.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/let-there-be-rock/574124483"
 },
 "Accept|Balls to the Wall": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c7/3f/e0/c73fe06b-4ce2-892a-2c98-d749bc3f7bdb/696998575622.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/balls-to-the-wall/192963837"
 },
+"Accept|Metal Heart": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c3/f2/2f/c3f22f04-5933-d739-9885-cdca646dc802/mzi.tvadytau.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/metal-heart/192666101"
+},
 "Accept|Restless and Wild": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/53/91/cf/5391cff2-7d09-6e58-dcdf-c33322537383/mzi.zshnfiau.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/restless-and-wild/192486525"
+},
+"Aerosmith|Rocks": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/41/cc/1e/41cc1e86-3f4e-f8f4-c525-67d4817167e6/22UM1IM35690.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/rocks/1658654048"
+},
+"Agalloch|Ashes Against the Grain": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/de/1b/60/de1b604d-3381-a5a6-fb44-557579a8228e/0654436071907.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/ashes-against-the-grain-2016-remaster/1675491456"
 },
 "Agalloch|The Mantle": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a6/ba/4e/a6ba4e47-4364-3985-a2a0-d12d7e528cc4/0654436051909.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/the-mantle-2016-remaster/1675484589"
 },
+"Agent Steel|Skeptics Apocalypse": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/21/f3/5d/21f35da7-05d8-dead-28b1-e797cc68a3fc/886445129168.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/skeptics-apocalypse/980775369"
+},
+"Agnostic Front|Cause for Alarm": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/bc/4f/50/bc4f5082-4fdb-04d9-65dd-ccc1ed082bee/886445141122.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/cause-for-alarm/980766071"
+},
 "Alcest|Souvenirs d'un autre monde": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/26/f4/6f/26f46f95-c42d-3edb-75a4-3e00c52a87e7/830.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/souvenirs-dun-autre-monde/1556156328"
 },
+"Alcest|Écailles de lune": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/99/6d/a2/996da2e3-0308-dac6-8f3c-5991cd060a04/449.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/%C3%A9cailles-de-lune/1556058786"
+},
 "Alice in Chains|Dirt": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/54/26/62/5426627b-4707-7867-acc0-ce616d250381/074645247526.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/dirt-remastered/157316517"
+},
+"Alien Weaponry|Tū": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/f0/d2/69f0d2b2-9154-f034-2646-077c2fffcfbf/840588116683.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/t%C5%AB/1352992262"
 },
 "Altar of Plagues|Mammal": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/8d/e4/05/mzi.eorwtxzv.jpg/600x600bb.jpg",
@@ -51,6 +91,14 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/97/1a/1c/971a1c29-67d1-baae-4cb6-715610ee848c/VICP-5633.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/holy-land/716842404"
 },
+"Angra|Rebirth": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/1c/4b/5f/1c4b5f33-c775-3816-d925-43d2815ff28c/191061558583_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/rebirth/1689475163"
+},
+"Angra|Temple of Shadows": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ef/00/b6/ef00b672-da2a-d52c-c02b-104451bf5c87/1963621580193_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/temple-of-shadows/1704073200"
+},
 "Animals as Leaders|Animals as Leaders": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/8f/28/e4/8f28e4ca-d97d-3fef-2a0e-5d5c042baeee/656191004336.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/animals-as-leaders/965454467"
@@ -58,6 +106,10 @@
 "Annihilator|Alice in Hell": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/96/30/8a/mzi.ibkxfslg.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/alice-in-hell/215211921"
+},
+"Annihilator|Never, Neverland": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/9d/ad/71/mzi.nbacrojo.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/never-neverland/214479691"
 },
 "Anthem|Bound to Break": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/bb/98/05/mzi.bciuvgkd.jpg/600x600bb.jpg",
@@ -75,17 +127,37 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/ec/1b/75/ec1b75cb-008a-67c2-2b85-23aa101b22f5/00602547817457.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/persistence-of-time/1440849412"
 },
+"Anthrax|Sound of White Noise": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/c7/10/f4/c710f4c6-f0f9-684a-22a3-6012882dafda/888880418821.tif/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sound-of-white-noise-deluxe-edition/932602233"
+},
 "Anthrax|Spreading the Disease": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/80/70/48/8070485f-3818-df5a-5cfb-73626854ca7b/00602547817471.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/spreading-the-disease/1440847288"
+},
+"Anthrax|Worship Music": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c1/69/7e/c1697e12-3f02-c672-8645-f27a24a13a3a/197189933066.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/worship-music/1707434224"
 },
 "Arch Enemy|Burning Bridges": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/38/c1/62/38c16283-7585-6b76-038e-24ff16ddef0e/886443682740.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/burning-bridges-reissue/1045095262"
 },
+"Arch Enemy|Doomsday Machine": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/72/56/e0/7256e040-94e9-e069-4eda-109829ee0d11/886443600058.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/doomsday-machine/1045076820"
+},
 "Arch Enemy|Wages of Sin": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/ea/bb/e7/eabbe7ac-3b61-1576-02fe-fffe27d7704f/ANTCD-39677.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/wages-of-sin/1586791010"
+},
+"Architects|Daybreaker": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/4c/c5/9f/4cc59f7d-e39a-4f3a-0a83-770c8be6c42c/886443984912.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/daybreaker-deluxe-edition/1045282092"
+},
+"Architects|For Those That Wish to Exist": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/73/9a/c7/739ac7a3-85c0-b80e-f907-a66ca5679859/0045778772865.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/for-those-that-wish-to-exist/1533388849"
 },
 "Architects|Holy Hell": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/61/a9/1961a93e-d334-a5ef-a561-2d3c789834b3/0045778766208.png/600x600bb.jpg",
@@ -98,6 +170,22 @@
 "Arkona|Slovo": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/30/ce/76/30ce76df-08cb-fc65-421c-d3c1465d1397/191018547738.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/slovo/1184127702"
+},
+"Arkona|Yav": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/96/ff/e7/96ffe764-b959-e98d-2f10-96c3ef613151/191018548780.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/yav/1184700136"
+},
+"Armored Saint|Symbol of Salvation": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Features/59/9d/2a/dj.fvzssdpd.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/symbol-of-salvation/54267761"
+},
+"Artillery|By Inheritance": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/4d/aa/a6/4daaa675-53f0-a762-e3f1-f6c6a7b3347b/5059460088368.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/by-inheritance/1574285606"
+},
+"As I Lay Dying|An Ocean Between Us": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/a7/fb/bb/a7fbbb26-78d3-498d-34b8-a32c86819b33/mzi.gnrzimtc.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/an-ocean-between-us/259908993"
 },
 "As I Lay Dying|Shadows Are Security": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m05/d25/h14/s07.rodwsgiq.jpg/600x600bb.jpg",
@@ -131,9 +219,17 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/e8/69/77/e869778a-f0a4-e126-3683-c7d246c812e0/801056735324.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/mental-funeral/673995374"
 },
+"Avantasia|The Metal Opera": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b0/02/5b/b0025bb2-2cfe-94e3-3f90-6942380890a2/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-metal-opera-pt-i/942938259"
+},
 "Avenged Sevenfold|City of Evil": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1d/e8/41/1de84191-303f-b4ae-daa3-3d24b41b5cb1/mzi.bgjsukia.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/city-of-evil/156740116"
+},
+"Avenged Sevenfold|Nightmare": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/40/5a/c1/405ac1ec-ca61-153a-8ae1-2836deff29b9/mzi.fezpsple.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/nightmare-deluxe-edition/379320560"
 },
 "BABYMETAL|BABYMETAL": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e8/f6/a5/e8f6a58c-40ed-34df-d4ee-242e533955f9/BABYMETAL.jpg/600x600bb.jpg",
@@ -143,9 +239,25 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/f0/cd/d8f0cd7e-bab4-a05f-ceab-159e1da2bb40/116509.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/metal-galaxy/1830275477"
 },
+"BABYMETAL|METAL RESISTANCE": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f3/68/66/f36866f3-dad3-9c75-b26b-61e1c04fa443/116514.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/metal-resistance/1830273195"
+},
+"BABYMETAL|THE OTHER ONE": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/cf/de/4ccfdeaf-3c8b-0bb7-ac51-2c1a000cce6e/116517.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-other-one/1830276178"
+},
 "Bad Omens|The Death of Peace of Mind": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f0/ce/0d/f0ce0d9c-934d-770d-e62f-74564fc410e1/00810016765424_Cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-death-of-peace-of-mind/1817382334"
+},
+"Band-Maid|Just Bring It": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/be/f6/94/bef6940d-488e-31ab-4ade-f9609b2a3a79/8718857305507.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/just-bring-it/1197603638"
+},
+"Band-Maid|Unseen World": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d1/7d/19/d17d1982-ef23-41b3-013e-f23a6621cf31/PCCA_04992.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/unseen-world/1542316961"
 },
 "Band-Maid|World Domination": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bf/a6/8c/bfa68c6e-9a25-4e61-3379-9a56e04dd481/CRCP-40547.jpg/600x600bb.jpg",
@@ -154,6 +266,14 @@
 "Baroness|Blue Record": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/f6/0d/7b/mzi.hdanfpkm.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/blue-record/331785890"
+},
+"Baroness|Purple": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music62/v4/1d/6d/8c/1d6d8c53-88c8-feed-c217-3ed6f842b639/mzm.zasknfbz.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/purple/1031376313"
+},
+"Baroness|Yellow & Green": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bd/dd/94/bddd94e9-a818-e962-327c-b4fda4c5928d/yellowgreen_1400.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/yellow-green/538195776"
 },
 "Barón Rojo|Volumen brutal": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/9f/67/1c/9f671cad-c455-ecbd-4609-3487ab05dac4/886444070300.jpg/600x600bb.jpg",
@@ -183,6 +303,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/db/37/bb/db37bbe7-253a-bf23-708f-5b3f53cf4dbc/mzi.gdalqepf.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/evangelion-bonus-track-version/322166158"
 },
+"Behemoth|The Apostasy": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/fb/d3/5c/fbd35c9b-40cf-3194-f450-538cb171b5a1/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-apostasy/1553892551"
+},
 "Behemoth|The Satanist": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/78/09/a3/7809a3da-4b9f-2804-3e0e-1b96036fc2f5/039841900422.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-satanist/765742794"
@@ -199,6 +323,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6f/4f/3a/6f4f3a7d-8bad-c8a9-c65f-c525170aa1ed/0602537422630.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/black-sabbath-remastered/1438648677"
 },
+"Black Sabbath|Born Again": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2004/m12/d29/h08/s06.heyrxqwg.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/born-again/40458848"
+},
 "Black Sabbath|Heaven and Hell": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b3/cd/ae/b3cdaea3-26c1-f253-1d29-9f3052755ec0/4050538867442.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/heaven-and-hell-remastered-and-expanded-edition/1647344976"
@@ -206,6 +334,10 @@
 "Black Sabbath|Master of Reality": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/ea/0a/4a/ea0a4a35-2efd-3360-11f6-09efd7428a74/5414939679278.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/master-of-reality-remastered/1433906594"
+},
+"Black Sabbath|Mob Rules": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6f/e5/96/6fe59689-111f-41e5-0065-09d580b94162/mzi.qfzysmms.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/mob-rules/298098579"
 },
 "Black Sabbath|Paranoid": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/b4/ed/dd/b4eddd6f-49da-66e0-bb9e-e51a1c523af0/0602537422654.jpg/600x600bb.jpg",
@@ -219,6 +351,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/75/76/72/757672b5-2a6f-7dd9-1f4c-774a99502303/0602537422777.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/vol-4/1440228361"
 },
+"Blind Guardian|Imaginations from the Other Side": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/df/f4/5f/dff45f26-98a2-a342-170a-a597ac1d5ad9/Blind_Guardian_-_Imaginations_from_the_Other_Side_Remastered_2007.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/imaginations-from-the-other-side-remastered-2007/6837016681"
+},
 "Blind Guardian|Nightfall in Middle-Earth": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/b6/c1/1ab6c10d-e9fc-62e1-8b70-acbc9f328f29/Blind_Guardian_-_Nightfall_in_Middle_Earth_Remastered_2007.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/nightfall-in-middle-earth-remastered-2007/6838178762"
@@ -227,6 +363,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9e/6e/5f/9e6e5f35-0e4a-355f-b22d-d6682c8b551d/Blind_Guardian_-_Somewhere_Far_Beyond_Remastered_2007.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/somewhere-far-beyond-remastered-2007/6837489688"
 },
+"Blood Incantation|Absolute Elsewhere": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bb/4e/2d/bb4e2d8d-4c15-ba91-ecf1-84a0162815ea/196871925433.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/absolute-elsewhere/1756051276"
+},
 "Blood Incantation|Hidden History of the Human Race": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/c2/d1/2a/c2d12ad9-c12f-61a8-6296-6126e2aa6da9/767870659089.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/hidden-history-of-the-human-race/1480891003"
@@ -234,6 +374,10 @@
 "Bloodywood|Rakshak": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/08/3f/59/083f5964-e161-ef49-0f45-755e52e595de/artwork.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/rakshak/1636709413"
+},
+"Blue Cheer|Vincebus Eruptum": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/72/6d/17/726d1733-369b-bd56-d936-f7786b339019/00731451468520.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/vincebus-eruptum/1443920355"
 },
 "Blue Öyster Cult|Agents of Fortune": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/53/68/f3/5368f34c-7e41-3e4c-d2c5-0f0447c23f07/dj.diysopyd.jpg/600x600bb.jpg",
@@ -247,9 +391,17 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m01/d27/h11/s05.ncgaqnsn.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/for-victory/42086430"
 },
+"Bolt Thrower|The IVth Crusade": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m05/d12/h13/s05.glxiezlz.tif/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-ivth-crusade/63609704"
+},
 "Boris|Akuma no Uta": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ec/e7/37/ece73735-c5a3-c6c2-f722-fd969788fc0a/60603.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/akuma-no-uta/1854900347"
+},
+"Boris|Amplifier Worship": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2b/15/27/2b152765-8fde-3755-130f-f526c262b1db/60591.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/amplifier-worship/1854898682"
 },
 "Boris|Pink": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7c/94/60/7c946034-a3f8-e1d8-6745-656ee44a5ceb/artwork.jpg/600x600bb.jpg",
@@ -259,9 +411,21 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4b/b3/85/4bb3852c-3c4e-d6b8-97c2-084b1e0cfd68/113943.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/we-are-the-romans/1808551518"
 },
+"Bring Me the Horizon|Post Human: Survival Horror": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2a/00/ed/2a00ed34-47da-12fc-1444-15b895b3dd9e/886448602200.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/post-human-survival-horror/1535067172"
+},
 "Bring Me the Horizon|Sempiternal": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1e/d5/e0/1ed5e015-03cd-9ef2-3797-5c112288c099/886443690707.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/sempiternal-deluxe/609257426"
+},
+"Bring Me the Horizon|That's the Spirit": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/bb/dc/1d/bbdc1dda-00d3-f989-0599-543da601acaf/886445386097.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/thats-the-spirit/1021582747"
+},
+"Bring Me the Horizon|There Is a Hell Believe Me I've Seen It. There Is a Heaven Let's Keep It a Secret.": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e2/3f/73/e23f7366-967a-b2b3-5455-1e74c7e3a355/0045778706563.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/there-is-a-hell-believe-me-ive-seen-it-there-is/1485024050"
 },
 "Budgie|In for the Kill!": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e9/be/43/e9be437b-1d05-f194-1bca-5243787f55f7/25UM1IM70955.rgb.jpg/600x600bb.jpg",
@@ -279,6 +443,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/e4/db/5c/mzi.czaipaez.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/hvis-lyset-tar-oss/286929768"
 },
+"Candlemass|Ancient Dreams": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Features4/v4/6a/bf/fd/6abffdd1-ff45-065e-589b-3cd27cd6bdd0/dj.isaztrwd.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/ancient-dreams/269021426"
+},
 "Candlemass|Epicus Doomicus Metallicus": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9a/ea/ea/9aeaea2e-e0df-059f-eff0-698b58db511f/191018694074.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/epicus-doomicus-metallicus/1189441000"
@@ -290,6 +458,14 @@
 "Cannibal Corpse|Eaten Back to Life": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m04/d05/h23/s05.iccibovg.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/eaten-back-to-life-bonus-track-version/56584339"
+},
+"Cannibal Corpse|Kill": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/df/30/f5/df30f577-79d3-eca6-14ab-bfdc1b987e64/mzi.rdbzfcbm.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/kill/129322268"
+},
+"Cannibal Corpse|The Bleeding": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/2d/ec/e0/mzi.fsbdcvir.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-bleeding-bonus-track-version/193562544"
 },
 "Cannibal Corpse|Tomb of the Mutilated": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m04/d05/h23/s05.lzfqyogv.jpg/600x600bb.jpg",
@@ -319,6 +495,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m05/d20/h13/s05.xttwlabm.tif/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/forest-of-equilibrium/65013942"
 },
+"Cathedral|The Ethereal Mirror": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m02/d10/h21/s05.hybomaek.tif/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-ethereal-mirror/44656672"
+},
 "Celldweller|Celldweller": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2004/m03/d18/h22/s05.knjyzteu.tif/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/celldweller/5945130"
@@ -326,6 +506,14 @@
 "Celtic Frost|Morbid Tales": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/17/17/901717fb-f52c-9d9a-8aee-5d16d2929953/4050538214222.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/morbid-tales-expanded-version/1438257484"
+},
+"Chat Pile|God's Country": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/99/c1/cc/99c1ccf0-5ac1-201e-e448-f026b24bb173/733102722630.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/gods-country/1619530189"
+},
+"Chevelle|Wonder What's Next": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5e/a4/00/5ea400c9-fba3-f453-c6b0-8572752263f8/mzi.jubchflz.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/wonder-whats-next-expanded-edition/270139029"
 },
 "Children of Bodom|Follow the Reaper": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/20/d2/22/20d22293-bc44-2725-b410-18692b5b4ef3/5400863135225_cover.jpg/600x600bb.jpg",
@@ -339,6 +527,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/30/b1/fc/30b1fc0e-6b5c-97ed-e4d2-fe59e79d2eaf/00044003768505_Cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/mirror-of-retribution-us-edition/735299878"
 },
+"Chthonic|Seediq Bale": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/d6/93/6c/d6936c00-0ace-6357-1014-b93a6dd69dc7/020286209621.tif/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/seediq-bale/941284414"
+},
 "Chthonic|Takasago Army": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/a3/74/0e/a3740e50-1435-5ba7-5a9c-bd41db5ab8db/00602527727790_Cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/takasago-army/705464491"
@@ -346,6 +538,10 @@
 "Church of Misery|Master of Brutality": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/5a/67/2c5a67d5-80df-6dc7-1ab6-ce8d3e1617aa/193483618166.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/master-of-brutality/1456706270"
+},
+"Cinderella|Night Songs": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d6/4f/06/d64f0679-5830-4558-1f1a-028af4446fad/06UMGIM07343.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/night-songs/1440494441"
 },
 "Cirith Ungol|King of the Dead": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m04/d05/h22/s05.owmgfpep.jpg/600x600bb.jpg",
@@ -367,9 +563,21 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/b9/01/e8/b901e893-2c3d-7826-89dc-15fe156a38fb/190295753337.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/fateless/1264669010"
 },
+"Coldrain|Nonnegative": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/e7/0b/85/e70b8513-8746-e3f8-28df-fbe7f83b0da7/5054197145988.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/nonnegative/1618020160"
+},
 "Coldrain|The Side Effects": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2e/0c/25/2e0c255a-5dd9-ca62-b366-58d8cb4322bd/190295370220.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-side-effects/1475094100"
+},
+"Coldrain|Vena": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/51/6e/3a/516e3ac7-8457-d5bb-eaed-aa5389099e78/VPCC-81851_990000.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/vena/1048030376"
+},
+"Converge|All We Love We Leave Behind": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3c/a2/0f/3ca20fe6-e6b8-081c-3744-3cd7b792cd43/0045778724765.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/all-we-love-we-leave-behind-deluxe-edition/1485056582"
 },
 "Converge|Jane Doe": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8d/73/a9/8d73a92a-8383-b03c-acaa-f232cf09cf18/888880843210.jpg/600x600bb.jpg",
@@ -387,13 +595,29 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/bd/e8/13/bde81321-f787-747e-fcac-d8d156d5a365/5414939505676.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/mental-vortex/1442072890"
 },
+"Coroner|No More Color": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/9f/b0/03/9fb00351-23fd-4863-04b9-2da06823a253/886446902876.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/no-more-color/1372055980"
+},
 "Cradle of Filth|Dusk... and Her Embrace": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1c/ab/2f/1cab2f31-e0f8-6990-f046-62b162cf00c8/828768290521.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/dusk-and-her-embrace/269769126"
 },
+"Crimson Glory|Transcendence": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/25/2b/eb/mzi.gjaaeslf.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/jp/album/transcendence/273566480"
+},
+"Cro-Mags|The Age of Quarrel": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/12/6e/9e/126e9e2f-1947-77d4-c79d-8684360d1cc8/artwork.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-age-of-quarrel/1474115345"
+},
 "Crossfaith|Apocalyze": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6f/b3/8f/6fb38fd2-94a6-5483-2788-c783e62a9529/4542696005298.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/apocalyze/1537824760"
+},
+"Crossfaith|Ex_Machina": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d0/27/66/d0276643-11c1-980c-fcb5-b3f4dca631e2/jacket_SRXX02736B00Z_550.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/ex-machina/1538282332"
 },
 "Crossfaith|Xeno": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e7/f4/2c/e7f42cfb-2b29-09af-a8fc-6801d93d7b74/00793018365062.rgb.jpg/600x600bb.jpg",
@@ -415,6 +639,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e6/cf/df/e6cfdfc7-37cf-b115-62c2-43787c8ef6cb/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/helix/1445223849"
 },
+"Crystal Lake|The Sign": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/34/85/98/3485986d-0e90-f845-be75-7da3de4b6ce0/PA00090438_0_140583_jacket.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/jp/album/the-sign/1583525206"
+},
 "Cult of Luna|Salvation": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/5a/58/02/5a5802c1-cb40-62e3-44e6-849625c272e5/dj.rexgnfck.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/salvation/61220812"
@@ -427,9 +655,21 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9d/c3/ef/9dc3ef63-eab0-4e75-11d3-8417d1b08044/mzi.vjqpzqas.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/focus/216662958"
 },
+"Cynic|Traced in Air": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b3/2f/c8/b32fc804-fe33-ef38-20df-2d0f58981d12/886443726468.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/traced-in-air/573712113"
+},
 "D.R.I.|Crossover": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/fa/80/b3/mzi.qigafuyh.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/crossover-millennium-edition/348437536"
+},
+"DIR EN GREY|ARCHE": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/f4/22/01/f4220199-aef5-a5f2-81d1-2c3fca83ec86/SFCD-0144_ARCHE_JK_FIX.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/arche/949456290"
+},
+"DIR EN GREY|DUM SPIRO SPERO": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/26/a7/23/mzi.cyeyofcf.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/dum-spiro-spero/451701400"
 },
 "DIR EN GREY|THE MARROW OF A BONE": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/63/3c/15/633c1537-6639-5b75-0381-f91cc472264e/SFCD-0050_THE_MARROW_OF_A_BONE_JK.jpg/600x600bb.jpg",
@@ -442,6 +682,18 @@
 "Dark Angel|Darkness Descends": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/92/cb/5f/92cb5fd0-ca76-92d8-c21f-a16e33e1c5ac/886445156768.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/darkness-descends/1005312128"
+},
+"Dark Angel|Leave Scars": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music7/v4/02/b1/e4/02b1e4c6-4f78-2356-bf32-2ee8628271c0/886445157055.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/leave-scars/1005187416"
+},
+"Dark Funeral|The Secrets of the Black Arts": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/b0/af/7a/b0af7a6c-e8ca-a891-fa90-a0f62acd3723/886444243407.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-secrets-of-the-black-arts/1045203028"
+},
+"Dark Tranquillity|Character": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/ab/53/4a/ab534a98-8965-adb4-ab24-950020b1feb3/886443600270.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/character/1045095949"
 },
 "Dark Tranquillity|Damage Done": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3f/dc/69/3fdc6931-95d5-c6aa-7661-ed3abd3afdd2/886443600386.jpg/600x600bb.jpg",
@@ -459,9 +711,17 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/fc/f6/af/fcf6af9b-65ba-5fe2-f90f-19dbebc121fe/801056854926.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/transilvanian-hunger-20th-anniversary-edition/948942596"
 },
+"Deafheaven|New Bermuda": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/ba/16/3e/ba163e2d-80d1-13f8-506a-2d9dde0c1c2b/0045778742509.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/new-bermuda/1485062651"
+},
 "Deafheaven|Sunbather": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/67/52/b2/6752b2b0-43c7-7bfb-16ac-d6c7f605c898/888002414861.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/sunbather/652038965"
+},
+"Death Angel|Act III": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/1f/f4/09/1ff4096b-86be-c896-4c2a-1f6b19292eb1/00602537385416.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/act-iii/1443775422"
 },
 "Death Angel|The Ultra-Violence": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/00/59/6c/00596cc5-cf21-b930-f22b-7d29359f61a1/603497935727.jpg/600x600bb.jpg",
@@ -487,6 +747,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/07/69/3b/07693b3e-6c0a-8f94-5df5-71682304cdba/781676732425.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/scream-bloody-gore/1096212141"
 },
+"Death|Spiritual Healing": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/55/53/b7/5553b736-de76-f50a-fcad-569973648efb/sh_1400.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/spiritual-healing-reissue/569024006"
+},
 "Death|Symbolic": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/35/da/ac/35daac19-0b65-315f-c0ed-510031059999/mzi.sxreuckg.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/symbolic-remastered/276483461"
@@ -499,6 +763,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/a9/8c/d7/mzi.ihuwlbls.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/organic-hallucinosis/118923989"
 },
+"Deep Purple|Burn": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/09/71/60/09716042-e912-1fb8-de4f-1d2de8bf5c57/603497877751.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/burn/1097236891"
+},
 "Deep Purple|Deep Purple in Rock": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/d0/a7/34/d0a73465-1217-217e-376f-0afc99996dc2/190295974220.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/deep-purple-in-rock/1106649013"
@@ -506,6 +774,10 @@
 "Deep Purple|Machine Head": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f4/69/61/f469613d-a7ef-e89f-007a-a7590458462b/603497826254.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/machine-head-super-deluxe/1728547546"
+},
+"Def Leppard|High 'n' Dry": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/98/9d/2e/989d2e39-6077-b384-95b3-8f9f2ffc8744/19UMGIM77632.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/high-n-dry-remastered-2018/1501776925"
 },
 "Def Leppard|Hysteria": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0f/76/fa/0f76fa8d-8341-c0af-84d8-543b9193c728/17UM1IM41552.rgb.jpg/600x600bb.jpg",
@@ -527,17 +799,37 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/86/5c/e1/865ce166-4e91-e797-4391-c17efcc8348d/mzi.rzhanlww.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/deicide/214469887"
 },
+"Deicide|Legion": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/48/ba/8b/mzi.bjqfufzn.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/legion/214483523"
+},
 "Despised Icon|The Ills of Modern Man": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c7/dd/79/c7dd799e-5286-992b-5e93-4d5df07655a1/886443596917.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-ills-of-modern-man/1045115964"
+},
+"Destruction|Eternal Devastation": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/7d/ec/b0/7decb02a-869d-32f2-a7ea-99f81ab2b816/cover_4050215264342.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/eternal-devastation/1238152406"
 },
 "Destruction|Infernal Overkill": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/25/74/c6/2574c689-5af7-f8b0-909f-0c8af096ddde/cover_4050215262515.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/infernal-overkill/1234092172"
 },
+"Destruction|Release from Agony": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/d4/6d/d5/d46dd582-be01-1860-de29-0fce2a5e2d70/cover_4050215351813.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/release-from-agony/1344460496"
+},
+"Devin Townsend|Terria": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/a9/76/3d/a9763dce-8e1b-82e0-a771-c50f9d4da91e/886443684027.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/terria/1045112739"
+},
 "Diamond Head|Lightning to the Nations": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/37/75/ce/3775ce8a-2b0c-b420-90eb-d91f09cd919f/190296144103.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/lightning-to-the-nations-the-white-album-remastered-2021/1635259055"
+},
+"Dimmu Borgir|Death Cult Armageddon": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/35/44/f0/3544f0c5-1ce4-b2f1-eca0-ce0248519e8a/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/death-cult-armageddon/1460472024"
 },
 "Dimmu Borgir|Enthrone Darkness Triumphant": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/a6/a1/e3/a6a1e389-edb3-e329-34b5-c3b3a6b69bbb/cover.jpg/600x600bb.jpg",
@@ -547,9 +839,17 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/df/53/93/df539334-51c5-bba2-7909-222853d5864d/00600753378359.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/holy-diver-deluxe-edition/1442912522"
 },
+"Dio|Sacred Heart": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music20/v4/d8/b4/c5/d8b4c5a5-1a85-5632-82c8-1cdc28b259a7/603497872695.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sacred-heart-remastered/1134781314"
+},
 "Dio|The Last in Line": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/55/da/ff/55daff82-4810-ba78-47c2-2245ee34ca93/00602527760988.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/the-last-in-line-deluxe-edition/1443388007"
+},
+"Discharge|Hear Nothing See Nothing Say Nothing": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/61/a6/ed/61a6ed2e-74cd-47e6-50af-675340c9b211/4050538301328.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/hear-nothing-see-nothing-say-nothing/1438453024"
 },
 "Dismember|Like an Ever Flowing Stream": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/9d/d1/34/9dd1346e-c4ca-dd40-3128-c26c7d71544f/cover.jpg/600x600bb.jpg",
@@ -567,9 +867,17 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/4d/34/84/4d3484de-1ffc-a811-2fb3-d71c033d3e4e/5063113557880_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-somberlain/1631144321"
 },
+"Disturbed|Ten Thousand Fists": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4a/71/92/4a7192ec-cb5e-6dc4-919c-4fea69641e9c/093624924661.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/ten-thousand-fists/1030227631"
+},
 "Disturbed|The Sickness": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/64/41/b4/6441b43f-6aad-4ac6-e262-1522459f9a4e/mzm.hmsfpetk.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-sickness/1030601019"
+},
+"Dokken|Tooth and Nail": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a4/98/8e/a4988e34-08d6-47fb-ef02-696362d0198f/0603497879885.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/tooth-and-nail/1727790306"
 },
 "Dokken|Under Lock and Key": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8b/a2/e4/8ba2e4e5-143e-1ad9-bec2-1e9087875288/0075596045865.jpg/600x600bb.jpg",
@@ -587,6 +895,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/73/85/fa/7385faf6-8acd-a5db-83b7-ebc91d37cf37/5400863135300_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/inhuman-rampage/1679612960"
 },
+"Dream Theater|Awake": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/75/ea/79/mzi.ipyignjr.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/awake/282819302"
+},
 "Dream Theater|Images and Words": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/62/02/e1/6202e1a9-e297-848e-c3c2-e4571fc8d2e0/mzi.opgeoigt.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/images-and-words/282703578"
@@ -595,9 +907,21 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/90/56/57/mzi.vhigyocz.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/metropolis-pt-2-scenes-from-a-memory/282694467"
 },
+"Drowning Pool|Sinner": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/65/ed/24/65ed24a6-b0bb-85e9-88b1-fbe64708713d/14CMGIM00807.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sinner/1440777715"
+},
 "Drudkh|Autumn Aurora": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/49/74/e4/4974e439-3cc7-2ce2-999c-4d9487bfd705/886443774346.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/autumn-aurora/583588120"
+},
+"Dying Fetus|Destroy the Opposition": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m07/d07/h19/s05.idrgctoh.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/destroy-the-opposition/74420723"
+},
+"Edge of Sanity|Crimson": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a7/3d/c0/a73dc0f5-b0a6-1af8-dd28-d0c34dbac33d/196872817423.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/crimson/1794821783"
 },
 "Edguy|Theater of Salvation": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ec/98/bc/ec98bcec-48f5-0a3a-fdfc-d28653bcd61e/cover.jpg/600x600bb.jpg",
@@ -611,6 +935,14 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fe/4b/76/fe4b76d0-7545-d93b-8ffc-5c2dc0702298/889176384448.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/dopethrone/965381927"
 },
+"Electric Wizard|Witchcult Today": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/34/97/db/3497db60-dcf5-8f79-6bfc-1b825effb6e4/889176384769.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/witchcult-today/965381711"
+},
+"Eluveitie|Origins": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/de/8e/00/de8e00f9-07c3-e0be-d830-b205b9b3de11/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/origins/1472538688"
+},
 "Eluveitie|Slania": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/67/07/a9/6707a998-8f3a-d6ff-d864-0bf3e31c7fc1/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/slania/1460469157"
@@ -619,9 +951,21 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/2a/fd/08/2afd08d1-6123-0179-f145-c982abfdc0cd/5400863126414_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/anthems-to-the-welkin-at-dusk/1669841360"
 },
+"Emperor|IX Equilibrium": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/1c/6f/0b/1c6f0bd0-068c-10a3-7cf9-012e37688a4a/5400863127473_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/ix-equilibrium/1669875378"
+},
 "Emperor|In the Nightside Eclipse": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/04/77/6a/04776a25-df4c-dcf9-3271-6aa47947bfec/5400863126612_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/in-the-nightside-eclipse-20th-anniversary-edition/1669133721"
+},
+"Emperor|Prometheus: The Discipline of Fire & Demise": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/af/7a/a7/af7aa7f8-822e-c185-7099-827c3d0557e4/191773677381.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/prometheus-the-discipline-of-fire-demise/1281113501"
+},
+"Ensiferum|From Afar": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/01/40/56/014056d0-56ac-a39b-874b-3401f568d16a/5400863134822_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/from-afar/1679660431"
 },
 "Ensiferum|Victory Songs": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/65/9e/77/659e774b-d60a-5548-0c5b-89a1dc35ec58/5400863135553_cover.jpg/600x600bb.jpg",
@@ -631,6 +975,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/83/91/6f/mzi.mtrauwhv.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/below-the-lights/263402833"
 },
+"Enslaved|Vertebrae": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b2/3a/7d/b23a7ddd-ea70-4d1c-29ba-45c481f13cf5/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/vertebrae/1456938119"
+},
 "Entombed|Left Hand Path": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/13/7a/a9/mzi.jtvzipod.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/left-hand-path/362543320"
@@ -639,13 +987,25 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m01/d27/h11/s05.vtobuwfn.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/wolverine-blues/42086304"
 },
+"Epica|The Divine Conspiracy": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/8d/5b/b0/8d5bb0d5-5c5a-3448-5085-e3800db83983/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-divine-conspiracy/1456967446"
+},
 "Epica|The Quantum Enigma": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/a2/56/2a/a2562af3-4174-593b-5155-9da77730247f/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-quantum-enigma/1460463826"
 },
+"Europe|The Final Countdown": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/4d/a9/004da9d2-9b4f-99f4-d396-72ec786fb88c/696998575721.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-final-countdown-expanded-edition/196480323"
+},
 "Every Time I Die|Low Teens": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f3/47/7c/f3477ccc-56eb-fd1d-2a0e-9138c0d1142a/0045778750504.png/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/low-teens-deluxe-edition/1485075466"
+},
+"Exciter|Heavy Metal Maniac": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ee/41/61/ee41612a-404a-d43d-7e00-1c8c3081db79/884977146295.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/heavy-metal-maniac/932622754"
 },
 "Exodus|Bonded by Blood": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music7/v4/e7/32/7a/e7327add-a412-2602-9550-57855cba1fb7/886445159905.jpg/600x600bb.jpg",
@@ -654,6 +1014,10 @@
 "Exodus|Fabulous Disaster": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/50/7a/62/507a62ed-7095-03ce-d150-b1e9db90435c/886445162233.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/fabulous-disaster/1004702047"
+},
+"Exodus|Pleasures of the Flesh": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3f/13/fe/3f13fee0-3470-3424-bcdd-004feb0981c9/886445160437.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/pleasures-of-the-flesh/1004702754"
 },
 "Exodus|Tempo of the Damned": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/1c/d4/c4/1cd4c458-1420-5c93-5bc5-c1b885f7061a/cover.jpg/600x600bb.jpg",
@@ -667,9 +1031,17 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1c/66/6c/1c666c64-4140-05c4-296b-54e8a69cb983/mzi.pqhqsipo.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-real-thing/83386606"
 },
+"Fallujah|The Flesh Prevails": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cd/ef/ad/cdefada6-e3bd-f0de-7f3d-b7dfe8f2c2be/191773824426.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-flesh-prevails/1298832726"
+},
 "Fates Warning|Awaken the Guardian": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/98/41/bd/9841bd6c-3c13-c00c-2f87-f0679a3290a9/s05.rphqvglq.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/awaken-the-guardian-reissue/56820248"
+},
+"Fates Warning|Parallels": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m04/d06/h22/s05.firistou.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/parallels/56830213"
 },
 "Fear Factory|Demanufacture": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/0a/c8/79/0ac879a6-f854-5ec6-69b0-474e1b399cde/dj.pqgfyftr.jpg/600x600bb.jpg",
@@ -695,6 +1067,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/15/57/cd/1557cde5-3557-47e7-7e2f-63f20cf227dc/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/agony/1456954597"
 },
+"Flotsam and Jetsam|Doomsday for the Deceiver": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m04/d06/h21/s05.jgzmrrkc.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/doomsday-for-the-deceiver/56821765"
+},
 "Forbidden|Forbidden Evil": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b7/f7/03/b7f703c3-d98e-26b9-fb54-5144b3be303f/886445162318.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/forbidden-evil/1005311439"
@@ -707,17 +1083,41 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5e/94/31/5e94318e-b0f8-4356-9361-1f67b88addad/dj.fewdxkcr.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/resurrection/470497498"
 },
+"Galneryus|Under the Force of Courage": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/98/7c/e8/987ce8f4-1434-7fc8-a2ff-cae140bdcc1d/dj.xjyxohxv.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/under-the-force-of-courage/1063967133"
+},
 "Gamma Ray|Land of the Free": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e5/4b/19/e54b19de-7fa6-b9c2-0556-b59f0c96d083/886446688794.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/land-of-the-free-anniversary-edition/1271463741"
+},
+"Gamma Ray|Somewhere Out in Space": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/47/c3/6e/47c36e9b-4af1-fb53-1e27-f19ec1a714f4/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/somewhere-out-in-space/1642732385"
 },
 "Gary Moore|Corridors of Power": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/33/64/1d/33641d63-2c60-0334-b321-a9d14a60050f/00077778643258.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/corridors-of-power/723619348"
 },
+"Ghost|Impera": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fa/9b/5b/fa9b5b9a-7760-2ac3-7c70-6635fb77ccdc/21CRGIM29983.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/impera/1603122391"
+},
 "Ghost|Meliora": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5c/80/2e/5c802e24-83cd-65ff-94d4-166218449434/14CMGIM01911.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/meliora/1440946674"
+},
+"Ghost|Opus Eponymous": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5b/81/8a/5b818acf-496a-561c-8832-0cba551f181e/889176384318.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/opus-eponymous/965388191"
+},
+"Ghost|Prequelle": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f6/bf/f3/f6bff353-da49-26a4-9d3f-90b4d5a8898c/18CRGIM05536.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/prequelle/1368196699"
+},
+"Girlschool|Hit and Run": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/b9/17/5d/b9175d2b-1c79-9e6c-2bfd-5ac66a2d6251/5414939504570.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/hit-and-run-bonus-track-edition/1436282905"
 },
 "Godflesh|Pure": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/57/36/ff/mzi.kmjlauxf.jpg/600x600bb.jpg",
@@ -727,13 +1127,29 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/db/e1/18/mzi.yflbxzyg.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/streetcleaner-remastered/372900225"
 },
+"Godsmack|Godsmack": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/49/ee/2f/49ee2fcb-6a2e-bd3e-7972-5339f2d7b1f8/06UMGIM05646.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/godsmack/1440715530"
+},
+"Gojira|Fortitude": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/82/21/a3/8221a32c-1fa6-9bce-e25d-557ed2674120/075679796769.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/fortitude/1553446829"
+},
 "Gojira|From Mars to Sirius": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/09/5d/88/095d8807-90bf-1668-f164-aad880c9fb0d/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/from-mars-to-sirius/213374112"
 },
+"Gojira|L'Enfant Sauvage": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/31/c3/3c/31c33c69-bd8d-abac-b0ba-9ac837931448/contsched.gnznhgbq.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/lenfant-sauvage-special-edition/525085531"
+},
 "Gojira|Magma": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/24/cd/f7/24cdf7d0-279d-316e-a39c-51c35e2cce32/016861747947.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/magma/1104432592"
+},
+"Gojira|The Link": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/29/8d/7b/298d7b23-179a-2f5e-9f9d-cdd215dcc193/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-link/211664936"
 },
 "Gojira|The Way of All Flesh": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/15/59/13/15591303-aa8d-e2aa-d8ac-cf561b959c63/cover.jpg/600x600bb.jpg",
@@ -743,9 +1159,21 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d7/9e/ef/d79eefed-aa71-55dd-a511-b6df05e3eeb6/mzi.yigekclt.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/under-the-sign-of-hell/448659377"
 },
+"Gorguts|Colored Sands": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c6/7f/3b/c67f3b00-dbdc-ee29-845a-d1ea18745f86/886444163576.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/colored-sands/680558618"
+},
 "Gorguts|Obscura": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/95/ce/6c/95ce6c10-1d92-4ba3-ac16-93e99af62e09/mzm.gloqslug.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/obscura/1056456326"
+},
+"Grave Digger|Tunes of War": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/97/32/97/97329752-8e0b-66dc-6fbe-ef11aa11adaa/mzi.ynjfhzie.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/jp/album/tunes-of-war/204429700"
+},
+"Grim Reaper|See You in Hell": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f4/be/b7/f4beb746-891c-93f6-ee0b-1711d7f6ac36/8447536354245.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/see-you-in-hell/1835427124"
 },
 "Guns N' Roses|Appetite for Destruction": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/4d/c4/a04dc484-03cc-02aa-fa82-5334fcb4bc16/18UMGIM24878.rgb.jpg/600x600bb.jpg",
@@ -754,6 +1182,10 @@
 "Gyze|Fascinating Violence": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music2/v4/bb/4d/d2/bb4dd286-0d16-bbb1-8325-f6f849124bd0/8033986740327.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/fascinating-violence/648846790"
+},
+"Haken|Affinity": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/dd/1d/78/dd1d783c-bc19-beb4-17e9-ceaf4403aa6a/886445726510.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/affinity/1088398278"
 },
 "Haken|The Mountain": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2e/fb/86/2efb86c2-17a6-aed5-61d0-5e3c7598a0aa/886444157698.jpg/600x600bb.jpg",
@@ -767,6 +1199,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m03/d02/h00/s05.dztoisju.tif/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/king-of-all-kings/48609025"
 },
+"Health|Rat Wars": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/1a/99/00/1a990078-2d56-59d1-7945-02fd7f4e5098/23CRGIM38547.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/rat-wars/1707457955"
+},
 "Heathen|Breaking the Silence": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/60/a7/58/60a758f6-de88-f172-a512-a3eef1c8a5ca/886445162783.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/breaking-the-silence/1005312493"
@@ -779,6 +1215,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6a/6e/24/6a6e244c-1093-d15b-8b6b-914fa9413be2/4099964053845.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/keeper-of-the-seven-keys-pt-1-2024-remaster/1747310393"
 },
+"Helloween|Keeper of the Seven Keys Part II": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bf/12/c4/bf12c448-dddb-e8b7-8223-d7c1cc7347d4/4099964053869.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/keeper-of-the-seven-keys-pt-2-2024-remaster/1747310697"
+},
 "Helloween|Walls of Jericho": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5e/ee/9e/5eee9ed4-a22a-a34d-afbc-6465a4e55d73/5414939506079.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/walls-of-jericho/1436253710"
@@ -787,13 +1227,29 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2c/da/5c/2cda5ce2-89c0-56d4-cec4-37661ec20ceb/00606949216221.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/meantime/1440915669"
 },
+"Helstar|Nosferatu": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f2/ce/e2/f2cee2bf-7e43-ef57-edf8-caf67bbfc4de/s05.bvqeyacr.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/nosferatu/56827051"
+},
 "High on Fire|Blessed Black Wings": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m06/d01/h15/s05.ylehaema.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/blessed-black-wings/67965407"
 },
+"Hypocrisy|The Final Chapter": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/9d/18/af/9d18af30-f047-cea2-b966-e4bfb5748866/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-final-chapter/1460473504"
+},
+"Iced Earth|Night of the Stormrider": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music60/v4/eb/10/84/eb108456-4448-0945-1a1f-d6a7722a8500/886445936346.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/night-of-the-stormrider/1119632172"
+},
 "Iced Earth|Something Wicked This Way Comes": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/88/f2/cf/88f2cf01-a3f1-ef05-0b62-25f02687bd5d/886443599253.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/something-wicked-this-way-comes/1045626556"
+},
+"Ihsahn|After": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/3f/63/633f639f-74e9-c46c-c4e9-8e6c76b72709/5400863117665_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/after/6817956843"
 },
 "Immolation|Close to a World Below": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/f6/52/8f/mzi.ylcqszwy.jpg/600x600bb.jpg",
@@ -806,6 +1262,18 @@
 "Immortal|Pure Holocaust": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f8/69/55/f86955c0-bcd0-1ee6-0e6b-57c25c2c9228/mzi.kwtbdwbi.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/pure-holocaust/264915388"
+},
+"Immortal|Sons of Northern Darkness": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3a/73/86/3a73867d-9bee-0d54-c151-d3d724cbb2b9/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sons-of-northern-darkness/1460472484"
+},
+"Imperial Triumphant|Spirit of Ecstasy": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/45/d0/7a/45d07a91-e851-ec97-5a20-42b95e66728b/886449872251.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/spirit-of-ecstasy/1621605489"
+},
+"In Flames|Clayman": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/bc/f2/49/bcf249ee-5e9d-d59b-2d05-bc439e4f8927/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/clayman/1497661695"
 },
 "In Flames|Colony": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/ce/af/b1/ceafb18a-2bf7-b192-c1f0-1bd15dea929a/cover.jpg/600x600bb.jpg",
@@ -823,17 +1291,41 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/6f/2d/2c/6f2d2cc8-353f-a08c-287d-0e9f93ca67c0/5400863117160_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/above-the-weeping-world/1660162295"
 },
+"Insomnium|Across the Dark": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/a4/07/85/a4078595-9078-b978-485f-6f87bdb15339/5400863117153_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/across-the-dark/1660171797"
+},
 "Intervals|The Shape of Colour": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/67/7d/82677db2-76d4-fdaf-1461-e4f5989e760f/5026854922423.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-shape-of-colour/6784421963"
+},
+"Iron Maiden|Brave New World": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b4/0c/7a/b40c7ad0-bec4-e00a-6794-1a94728e9907/4050538293180.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/brave-new-world-2015-remaster/1713865011"
+},
+"Iron Maiden|Fear of the Dark": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/05/ae/cd/05aecd3e-2e71-ad31-723c-2e007d8246ff/0881034134516.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/fear-of-the-dark-2015-remaster/1713839098"
 },
 "Iron Maiden|Iron Maiden": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/31/61/46/31614655-a6a9-d05f-afe4-06664e9326df/0881034134424.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/iron-maiden-2015-remaster/1713874713"
 },
+"Iron Maiden|Killers": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7a/d1/0c/7ad10c97-6c8b-f63b-b324-1950718bc9a8/0881034134431.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/killers-2015-remaster/1713874443"
+},
+"Iron Maiden|Piece of Mind": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f8/cd/38/f8cd3816-a840-209a-e9f6-cf3f3e47da21/0881034134455.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/piece-of-mind-2015-remaster/1713861903"
+},
 "Iron Maiden|Powerslave": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/2f/8a/c3/2f8ac34f-9e53-e4d3-c0be-195dee1a44ff/0881034134462.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/powerslave-2015-remaster/1713861278"
+},
+"Iron Maiden|Senjutsu": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/4c/47/eb4c474a-581c-8525-a07b-51e84e159170/4050538710779.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/senjutsu/1891968856"
 },
 "Iron Maiden|Seventh Son of a Seventh Son": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/89/e3/ce/89e3cef5-2cdb-fb65-bedd-b77460a98acd/0881034134493.jpg/600x600bb.jpg",
@@ -859,6 +1351,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/01/f5/fa/01f5fa6a-ff24-3f27-4341-a1dea68db6c6/840588124534.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/macro/1475962198"
 },
+"Jinjer|Wallflowers": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/30/8b/0d/308b0db1-be56-9f15-5e48-d928405de617/840588151493.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/wallflowers/1569867454"
+},
 "Job for a Cowboy|Genesis": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bc/7c/e2/bc7ce241-7bfb-1b34-23f8-024098608630/mzi.jtfbmtpo.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/genesis/251137766"
@@ -870,6 +1366,10 @@
 "Judas Priest|Defenders of the Faith": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/8a/ac/c8/8aacc8bc-9482-8a90-6376-74c700a7433f/dj.zyfwcflg.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/defenders-of-the-faith-bonus-track-version/207178131"
+},
+"Judas Priest|Firepower": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/40/99/10/409910d4-ba6a-ab60-44ce-a9056981eb5a/886446812250.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/firepower/1325585022"
 },
 "Judas Priest|Painkiller": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d0/f4/d9/d0f4d907-d333-1c26-703d-7245a348a519/dj.xjjnnhmb.jpg/600x600bb.jpg",
@@ -883,6 +1383,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b3/27/d8/b327d8a9-f241-9446-3cca-91cf70650347/886443601284.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/screaming-for-vengeance-expanded-edition/581748550"
 },
+"Judas Priest|Sin After Sin": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Features/83/09/de/dj.oxzcyaxj.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sin-after-sin-bonus-track-version/217052098"
+},
 "Judas Priest|Stained Class": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/c3/67/7b/c3677b3a-5588-97a6-cbce-001588713824/dj.xwtprxem.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/stained-class-bonus-track-version/207346308"
@@ -894,6 +1398,10 @@
 "Kalmah|Swampsong": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/1d/ff/bc/1dffbcd6-0dd0-56af-3c2a-98c0d875b487/5400863124427_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/swampsong/1669975933"
+},
+"Kamelot|Karma": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e2/93/c6/e293c613-fea7-d767-71c2-217908dc19a1/0602527026596.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/karma/1436229428"
 },
 "Kamelot|The Black Halo": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f9/a4/05/f9a405ae-f612-51dd-d2b9-4616cbe8d237/628586134621_cover.jpg/600x600bb.jpg",
@@ -911,17 +1419,41 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/16/67/c4/mzi.uofueuos.tif/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-great-cold-distance/117332670"
 },
+"Khemmis|Hunted": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/74/a4/e6/74a4e684-6e0f-79f2-1d3a-d5534c3850b1/721616807622.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/hunted/1144266164"
+},
 "Killswitch Engage|Alive or Just Breathing": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/66/f2/ca/mzi.njwendie.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/alive-or-just-breathing/214476864"
+},
+"Killswitch Engage|As Daylight Dies": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4e/b5/b2/4eb5b227-f274-e661-33ff-dc3b0856bb07/mzi.qaklsiyz.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/as-daylight-dies-special-edition/262090253"
 },
 "Killswitch Engage|The End of Heartache": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4a/bb/17/4abb1737-c0bb-04c7-bd10-b630c0445c05/mzi.ulqbnqhw.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-end-of-heartache/214628864"
 },
+"King Diamond|Abigail": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a0/11/9b/a0119b97-43fb-d7c7-71d0-bd1820236b74/King_Diamond_-_Abigail.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/abigail/1296470250"
+},
+"Kiss|Creatures of the Night": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/48/64/3d/48643dea-646c-dd2c-f9d1-e4465d58ad54/14UMGIM23156.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/creatures-of-the-night/1440852419"
+},
+"Kiss|Destroyer": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/2c/41/ae/2c41ae90-a3ad-f279-fa55-84aa30cd6360/14UMGIM16027.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/destroyer-2012-remaster/1440854205"
+},
 "Knocked Loose|A Different Shade of Blue": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4f/91/46/4f914606-e895-9920-0afa-a10cdcc28771/193483790190.png/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/a-different-shade-of-blue/1798815709"
+},
+"Knocked Loose|You Won't Go Before You're Supposed To": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/53/d0/d0/53d0d0f1-c7d9-10d4-2b1a-f303ee950501/198391013393.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/you-wont-go-before-youre-supposed-to/1732119298"
 },
 "Korn|Follow the Leader": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0c/43/c8/0c43c8b7-d3b5-b0a5-9c6d-799181983f21/886446148533.jpg/600x600bb.jpg",
@@ -939,6 +1471,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6f/19/63/6f19632b-3c37-b51d-e486-0d9621bd8f61/5414939506277.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/coma-of-souls/1435837640"
 },
+"Kreator|Enemy of God": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/74/be/a6/74bea62f-d2fa-b25c-cd22-4bf803aea3ad/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/enemy-of-god/1498792906"
+},
 "Kreator|Extreme Aggression": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/f6/93/bc/f693bc41-1ff9-cacf-9eb8-24dfb1bcefc1/4050538275506.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/extreme-aggression/1438886922"
@@ -951,13 +1487,29 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/b0/01/50/b00150f3-6849-9ac8-93a3-9be387b8441e/4050538275483.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/pleasure-to-kill/1438625683"
 },
+"Kreator|Terrible Certainty": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b8/45/14/b845146d-b1a8-b09b-8855-463036b74cb6/5414939505072.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/terrible-certainty-bonus-track-edition/1435835323"
+},
+"Krisiun|Black Force Domain": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music41/v4/dc/65/64/dc656472-4226-cadc-5d89-208a10de8223/mzm.skcbfttv.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/black-force-domain-bonus-tracks/1056438577"
+},
 "Kvelertak|Kvelertak": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b3/80/b1/b380b1d1-c1d0-31fa-4b6f-5f6c07eb16f8/196871167895.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/kvelertak/1689773507"
 },
+"Kvelertak|Meir": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/c4/b2/dd/c4b2ddc7-4c5f-a09c-7829-c0e2ee742cf6/886443851597.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/meir/599990341"
+},
 "Kylesa|Static Tensions": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/77/87/30/778730c2-b75f-1326-9457-1ec9dc3a59e2/artwork.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/static-tensions-2022-remaster/1634149169"
+},
+"Kyuss|Blues for the Red Sun": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/db/76/5c/db765cd1-4e03-cf87-0727-d7b6dba4ede1/mzi.rdoobtgp.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/blues-for-the-red-sun/213508542"
 },
 "Kyuss|Welcome to Sky Valley": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/34/2a/9b/mzi.vixpmzpt.jpg/600x600bb.jpg",
@@ -967,6 +1519,14 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/8c/30/8d8c3080-5afa-a2a3-7fed-974e364d64b8/COCA-12143.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/disillusion-english-version/309954417"
 },
+"LOUDNESS|LIGHTNING STRIKES": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c0/83/25/c0832516-dd49-129f-a1bc-8c6432e8d7ef/mzi.uxlyjxkt.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/lightning-strikes/336668278"
+},
+"LOUDNESS|THE BIRTHDAY EVE": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bd/56/15/bd5615d4-e498-0715-4c3f-904cbb8d1881/COCA-11083.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-birthday-eve/309836322"
+},
 "LOUDNESS|THUNDER IN THE EAST": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/e4/45/7c/mzi.putstied.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/thunder-in-the-east/340105849"
@@ -974,6 +1534,10 @@
 "LOVEBITES|Clockwork Immortality": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c4/56/a6/c456a623-eac5-0036-fd06-43c6d8448cc0/VICL-65080.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/clockwork-immortality/1440010546"
+},
+"LOVEBITES|Electric Pentagram": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/6d/8b/16/6d8b163f-9aef-de09-8918-9495477855a7/194491998998.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/electric-pentagram/1498240324"
 },
 "Lacuna Coil|Comalies": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/7c/66/36/7c66361a-2d04-f14d-0928-f0578e4cf94e/886443717817.jpg/600x600bb.jpg",
@@ -987,6 +1551,14 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/37/d1/3237d172-6951-e973-ada4-b7d064310920/26CRGIM55418.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/as-the-palaces-burn-10th-anniversary-deluxe-edition/6777217142"
 },
+"Lamb of God|Ashes of the Wake": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Features/3c/c3/88/dj.vfoimjgw.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/ashes-of-the-wake/278827401"
+},
+"Lamb of God|Sacrament": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/83/27/a8/8327a8fc-1eec-4bd0-edf2-902d9e9486fc/886449461936.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sacrament-15th-anniversary-edition/1580770070"
+},
 "Led Zeppelin|Led Zeppelin": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4c/7b/80/4c7b80b4-ed35-4e06-ec80-2f7aaaabb5c5/dj.pjjmtwdc.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/led-zeppelin-remastered/580708520"
@@ -994,6 +1566,10 @@
 "Leprous|Bilateral": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/69/c8/06/69c80681-157c-4e67-0203-08ca0dc40a72/886443685161.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/bilateral/1045610274"
+},
+"Leprous|Malina": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d0/41/b4/d041b4c9-448f-9def-c8bc-347ca08f592a/886446514499.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/malina/1247616982"
 },
 "Life of Agony|River Runs Red": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/ea/0a/37/mzi.baqoxdpy.jpg/600x600bb.jpg",
@@ -1007,6 +1583,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f0/31/b2/f031b2b2-bcf0-6102-426f-e0b2c7437415/dj.vrgpwamf.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/hybrid-theory/528436018"
 },
+"Linkin Park|Meteora": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dd/7d/72/dd7d7259-d27f-5b3e-ce64-9e304d2cb40f/dj.rxzrauer.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/meteora/528435845"
+},
 "Liturgy|Aesthethica": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/81/ec/ba/mzi.rwntbhoy.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/aesthethica-bonus-track-version/429040956"
@@ -1014,6 +1594,10 @@
 "Loathe|I Let It in and It Took Everything": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/96/00/0d/96000d08-9403-fcfa-a865-178160a13313/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/i-let-it-in-and-it-took-everything/1487438250"
+},
+"Lorna Shore|I Feel the Everblack Festering Within Me": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/22/4a/e5/224ae512-a396-42bc-f075-925b7c834074/196872991611.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/i-feel-the-everblack-festering-within-me/1809986177"
 },
 "Lorna Shore|Pain Remains": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/16/fa/20/16fa20ce-aa55-0c1d-968e-a9168a7f91b5/196871491181.jpg/600x600bb.jpg",
@@ -1027,6 +1611,14 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ee/fc/db/eefcdbb2-9c36-1e42-a225-48a520c5ba31/mzi.xnqkjsfo.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/burn-my-eyes/214477654"
 },
+"Machine Head|The Blackening": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/55/8b/98/558b98ad-aed5-af35-d1eb-c4ccef1180f8/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-blackening/1530511730"
+},
+"Machine Head|The More Things Change...": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/5e/57/3b/mzi.bwobkvct.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-more-things-change/214392135"
+},
 "Manilla Road|Crystal Logic": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/6c/b1/d8/6cb1d827-c6bd-2dc3-7989-3ccb125a2820/090204642281.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/crystal-logic/745177318"
@@ -1035,17 +1627,41 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/ee/97/83/ee9783a1-6f8b-92f0-431b-fa2cbb7c536e/Hail-To-England_Cover2D_RGB.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/hail-to-england-silver-edition/570730791"
 },
+"Manowar|Kings of Metal": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b2/f1/66/b2f1668a-1721-07e6-f3d3-13c1b3d170bb/075678193026.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/kings-of-metal/357793296"
+},
 "Marduk|Panzer Division Marduk": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/0d/38/c6/mzi.gpjctykj.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/panzer-division-marduk/277526930"
+},
+"Marduk|Those of the Unlight": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/07/fe/90/mzi.xwnxqdul.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/those-of-the-unlight/251512664"
 },
 "Marilyn Manson|Antichrist Superstar": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/27/c3/f4/27c3f4f6-89f8-9368-6a7b-4ffd4abcdea1/00602527220123.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/antichrist-superstar/1440804350"
 },
+"Master's Hammer|Ritual": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ae/8f/93/ae8f9326-52c3-ed7e-f03c-4d6b5b725210/198999570182.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/ritual/1785326543"
+},
+"Mastodon|Blood Mountain": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/3b/96/90/mzi.rrtbxczj.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/blood-mountain-deluxe-version/186829489"
+},
 "Mastodon|Crack the Skye": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d0/73/b0/d073b08b-7262-9a2b-6ac1-7fdff364d133/093624912415.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/crack-the-skye/1218344932"
+},
+"Mastodon|Emperor of Sand": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/de/80/69/de8069e1-4578-4128-2752-abbdde0f0f93/093624914020.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/emperor-of-sand/1195230194"
+},
+"Mastodon|Hushed and Grim": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/89/59/bb/8959bb7b-cdba-b4d1-bf0b-270ca24de0a5/093624880738.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/hushed-and-grim/1584124422"
 },
 "Mastodon|Leviathan": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6c/63/d8/6c63d817-9e0b-07a3-a756-e468186302cb/s06.qdagdxdw.jpg/600x600bb.jpg",
@@ -1059,13 +1675,29 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/29/17/e9/2917e9cf-2052-d447-57f5-b0fd721b063c/7071155278067.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/de-mysteriis-dom-sathanas/1451406150"
 },
+"Mayhem|Grand Declaration of War": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/0b/32/4c/0b324cf8-d688-4bd5-1bc5-65afde7563f5/886443775688.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/grand-declaration-of-war/591231236"
+},
 "Megadeth|Countdown to Extinction": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ff/79/20/ff79206c-4d9e-d991-a020-1e79651edf9a/13UABIM29570.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/countdown-to-extinction-bonus-track-version/725812243"
 },
+"Megadeth|Cryptic Writings": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/24/63/98/246398d8-735b-3c6c-cdba-ca4c8b4fe5cd/00724359862552.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/cryptic-writings-remastered/723975910"
+},
+"Megadeth|Dystopia": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/49/54/bd/4954bdb3-adf0-b045-9eb5-bae5fbca1fc7/00602547617903.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/dystopia-bonus-track-version/1440841141"
+},
 "Megadeth|Endgame": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/86/23/5d8623ae-ba84-954e-067d-d76ce53760b2/0016861788506.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/endgame/1437340561"
+},
+"Megadeth|Killing Is My Business... and Business Is Good!": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/7c/90/3b/7c903b2a-8dea-feac-900e-5f5d8970e1dc/dj.fokztdhz.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/killing-is-my-business-and-business-is-good/268441837"
 },
 "Megadeth|Peace Sells... But Who's Buying?": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/38/eb/22/38eb2239-25be-c219-b8c8-aa9853c91032/00602547895011.rgb.jpg/600x600bb.jpg",
@@ -1087,9 +1719,17 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/0b/88/06/mzi.qplexybj.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/emissaries/259131501"
 },
+"Melechesh|Sphynx": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/e2/84/db/mzi.bkaztyro.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sphynx/263403302"
+},
 "Melvins|Bullhead": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/21/fd/9b/mzi.aekqciub.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/bullhead/276578845"
+},
+"Mercyful Fate|Don't Break the Oath": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/70/3d/20/703d209f-228c-fa3d-b4f1-bdc1c4232f88/Mercyful_Fate_-_Don_t_Break_the_Oath.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/dont-break-the-oath/1296860777"
 },
 "Mercyful Fate|Melissa": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/69/10/fe/6910fe70-44d3-1a24-0ed9-8e633b1ef409/Mercyful_Fate_-_Melissa.jpg/600x600bb.jpg",
@@ -1111,9 +1751,17 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/bf/5f/74/bf5f740d-6b04-f64b-d915-511553098fc4/mzi.ypmdgmeh.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/metal-church/309589774"
 },
+"Metal Church|The Dark": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/25/19/be/mzi.vlafaviw.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-dark/298087735"
+},
 "Metallica|...And Justice for All": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c3/65/83/c3658386-7e98-e77c-ac2f-15ea33898bfa/858978005929.png/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/and-justice-for-all-remastered/1434424163"
+},
+"Metallica|72 Seasons": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f7/50/56/f75056b7-d390-d215-51c5-3695dc6fe468/810083961095.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/72-seasons/1655432387"
 },
 "Metallica|Hardwired... to Self-Destruct": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/01/c1/52/01c15233-6950-93f5-2501-8f61de465c5c/858978005240.png/600x600bb.jpg",
@@ -1143,6 +1791,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8b/db/4a/8bdb4a75-672a-e69f-a517-7a53fb615f37/5057917257497_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/exercises-in-futility/1439910664"
 },
+"Mgła|With Hearts Toward None": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c7/ec/c5/c7ecc528-63a4-ae3c-f0ef-97be6e7a53f0/5057917483186_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/with-hearts-toward-none/1439908964"
+},
 "Michael Schenker Group|MSG": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e6/97/45/e69745a3-9e67-57ee-7e2d-6fbf1e28822a/5054526647114.png/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/msg-deluxe-edition/1629182040"
@@ -1163,6 +1815,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/a0/46/2d/a0462d31-285b-f274-7ffa-802a452cfe13/886443598935.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/irreligious/1045512582"
 },
+"Moonspell|Wolfheart": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/dc/8b/c7/dc8bc7a6-650e-f6b2-ee3f-847c824e5fa2/886443598836.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/wolfheart/1045593277"
+},
 "Morbid Angel|Altars of Madness": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/bd/5e/a8/bd5ea89a-799a-eabe-2264-31d5abcb27f5/dj.pyxanmgj.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/altars-of-madness/63616899"
@@ -1175,17 +1831,45 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/34/d4/47/34d447fe-bfa5-0a74-debb-283e4e647979/603497870745.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/covenant/1166238533"
 },
+"Morbid Angel|Domination": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6e/cd/1b/6ecd1b59-e008-29fd-2fe6-0675793c4689/603497870738.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/domination/1166238866"
+},
 "Motörhead|Ace of Spades": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/4a/f9/88/4af988c8-5a08-72e1-a97f-7b8d2010cc40/5414939548673.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/ace-of-spades-expanded-edition/1439442940"
+},
+"Motörhead|Bomber": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/59/62/ee/5962ee08-e54a-6628-4211-819b6329118a/4050538788938.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/bomber-deluxe-edition/1609651647"
+},
+"Motörhead|Motörhead": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/01/a4/c4/01a4c44f-9aed-b6c0-9c08-2df4584fc7ae/196626712028.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/mot%C3%B6rhead/1621362513"
 },
 "Motörhead|Overkill": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7f/45/1b/7f451b85-55fd-073b-abfa-292eb3de16d0/4050538788914.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/overkill-deluxe-edition/1609651708"
 },
+"Mr. Big|Lean Into It": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/39/5a/11/395a11a7-8779-0dcb-81a5-549ec31059b7/4897012132418_3000.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/lean-into-it-expanded-edition/1270103288"
+},
 "Mudvayne|L.D. 50": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/df/e9/9d/dfe99d90-b328-04ca-3cb7-0dc685e3bc10/074646382127.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/l-d-50/253980317"
+},
+"Mudvayne|The End of All Things to Come": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d2/fc/35/d2fc3545-efd0-4f94-8d08-1b9ddf98921e/696998648722.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-end-of-all-things-to-come/250762823"
+},
+"Municipal Waste|Hazardous Mutation": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m09/d27/h11/mzi.aolhqghm.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/hazardous-mutation/81322935"
+},
+"My Dying Bride|The Dreadful Hours": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/85/de/54/85de54a9-5197-07b0-3f66-0a23b2763c36/669910122167.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-dreadful-hours/119159615"
 },
 "My Dying Bride|Turn Loose the Swans": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/e1/4b/ce/e14bce3c-d4a5-0752-a865-0db0cdb46b52/191018693213.jpg/600x600bb.jpg",
@@ -1199,6 +1883,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/a3/29/06/mzi.qjlxyzsv.tif/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/finisterra/369873815"
 },
+"Mägo de Oz|La leyenda de la Mancha": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/8e/3b/d08e3b88-c720-37e3-87c7-6ab80a235127/885686045596.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/la-leyenda-de-la-mancha/368688241"
+},
 "Mötley Crüe|Dr. Feelgood": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0e/07/bb/0e07bb2d-6536-77d2-c8a1-bcf7a53bb711/4099964124477.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/dr-feelgood/1764395673"
@@ -1207,9 +1895,25 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4f/93/9b/4f939bbc-95d8-5c9b-ebbb-2d2693c541df/4050538952773.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/shout-at-the-devil-40th-anniversary-deluxe-version/1707141975"
 },
+"Mötley Crüe|Too Fast for Love": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0c/f2/2f/0cf22f2f-a150-b85f-6933-e3b00795e631/4050538778779.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/too-fast-for-love-deluxe-edition/1606699234"
+},
 "Napalm Death|From Enslavement to Obliteration": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/3e/cc/ce/3eccce22-49ed-4166-180f-5da66088cc9a/5055006500820.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/from-enslavement-to-obliteration-full-dynamic-range/512023432"
+},
+"Napalm Death|Scum": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/01/33/9c/01339ce2-d938-022c-49ec-1aae0b8791c2/mzi.vcesjttk.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/scum/310612125"
+},
+"Nasum|Helvete": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m07/d07/h20/s05.zccwihlv.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/helvete/74422268"
+},
+"Ne Obliviscaris|Portal of I": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/97/95/71/97957107-1d48-19f9-9f3d-8c12e72cc117/859708075564_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/portal-of-i/523723343"
 },
 "Necrodeath|Into the Macabre": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bb/99/5b/bb995bf3-5bb6-4297-433b-fb15416b2ae7/5059741917813_cover.jpg/600x600bb.jpg",
@@ -1235,6 +1939,14 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m06/d27/h15/s07.mxfekoed.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/times-of-grace/73637822"
 },
+"Nevermore|Dead Heart in a Dead World": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d0/8e/e2/d08ee276-161c-2f7b-4337-49d6418b5bf0/886443713123.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/dead-heart-in-a-dead-world/1045498023"
+},
+"Nevermore|This Godless Endeavor": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/9e/01/2b/9e012bb6-9af9-66fa-a7c8-440d290947ac/886443600898.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/this-godless-endeavor/1045501695"
+},
 "Nightwish|Oceanborn": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/66/bb/d2/66bbd284-61c5-d4e3-b005-98f47d57bd18/5400863125073_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/oceanborn/1669947074"
@@ -1243,9 +1955,21 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/20/bb/ea/20bbea8b-ba81-129f-e158-5bb6f8638128/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/once/1460471435"
 },
+"Nightwish|Wishmaster": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/49/91/e9/4991e930-496b-f330-5de1-5b88cbe8334b/5400863125516_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/wishmaster/1669999447"
+},
 "Nile|Annihilation of the Wicked": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e7/17/a5/e717a5a9-688a-cab5-86bb-2e1b2f908c13/s06.puoseini.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/annihilation-of-the-wicked/65885380"
+},
+"Nile|Black Seeds of Vengeance": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m06/d27/h15/s07.nnxeilne.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/black-seeds-of-vengeance/73638138"
+},
+"Nile|In Their Darkened Shrines": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m06/d27/h15/s07.qbblmfxv.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/in-their-darkened-shrines/73638510"
 },
 "Nine Inch Nails|The Downward Spiral": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/55/e0/85/55e0851e-11df-3b6a-7c54-4eef0efc2bed/15UMGIM67680.rgb.jpg/600x600bb.jpg",
@@ -1254,6 +1978,10 @@
 "Norma Jean|Bless the Martyr and Kiss the Child": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/c5/16/f0/c516f01b-49c9-7692-4bc2-d3b35731dbd5/00724353895655.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/bless-the-martyr-and-kiss-the-child/723520506"
+},
+"Northlane|Node": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/87/2f/84/872f84d6-1be4-1db3-8f55-82b0d7a6eb43/825646084760.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/node/1761393259"
 },
 "Novembers Doom|The Pale Haunt Departure": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cd/e8/0d/cde80ddb-bf90-da3a-83bf-d3e0896951b3/13.jpg/600x600bb.jpg",
@@ -1270,6 +1998,10 @@
 "Obituary|Slowly We Rot": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/86/e2/92/mzi.unbklruw.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/slowly-we-rot/214477843"
+},
+"Obituary|The End Complete": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/29/cd/8c/mzi.hsojtptm.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-end-complete/214395266"
 },
 "Omen|Battle Cry": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m04/d22/h20/s05.yjdbbqnz.jpg/600x600bb.jpg",
@@ -1291,6 +2023,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7c/7e/c4/7c7ec4f6-29d8-d51b-1e74-49cfb9094b98/828768291221.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/blackwater-park/268633375"
 },
+"Opeth|Damnation": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3e/bf/fd/3ebffd50-2061-862e-7160-cbba45f99e74/828768291122.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/damnation/268603296"
+},
 "Opeth|Ghost Reveries": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/43/e7/5c/mzi.blsuoftj.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/ghost-reveries/214473104"
@@ -1303,17 +2039,37 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ff/bb/5a/ffbb5a3e-2d4e-a0ec-1b84-c3a12d22fbad/mzi.iswhptls.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/antithesis/272951704"
 },
+"Orphaned Land|All Is One": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/90/c1/88/90c18818-699b-8992-b5d2-3da1b0f3ecf9/886443989641.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/all-is-one/1045283984"
+},
 "Orphaned Land|Mabool": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/76/dc/fa/76dcfac4-be4a-3874-206c-b30e8624468c/886443600676.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/mabool-the-story-of-the-three-sons-of-seven/1045675360"
+},
+"Orphaned Land|The Never Ending Way of ORWarriOR": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/63/27/59/632759bb-5759-361d-edf0-f16a918cb76b/886443598072.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-never-ending-way-of-orwarrior/1045637900"
 },
 "Outrage|The Final Day": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/be/64/e0/be64e0fd-c345-55f2-2da6-8882ec3d9848/00602567316756.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-final-day/1443126937"
 },
+"Overkill|Feel the Fire": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/2d/f1/90/2df1907d-495d-2db1-cb5b-fa9d3482f979/884977154511.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/feel-the-fire/932619714"
+},
+"Overkill|Horrorscope": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/d5/9a/18/mzi.notqqkhh.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/horrorscope/300973105"
+},
 "Overkill|Taking Over": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6f/db/62/6fdb62a1-3bf4-a34a-cac3-d47d38d93344/mzi.goadrvbx.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/taking-over/300981199"
+},
+"Overkill|The Years of Decay": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/54/10/41/541041d2-ae45-36f8-a583-a439c3afa345/mzi.vsryfgmi.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-years-of-decay/358595407"
 },
 "Ozzy Osbourne|Bark at the Moon": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9c/2b/93/9c2b933c-c0de-689e-0b7c-ccadf7649954/696998542921.jpg/600x600bb.jpg",
@@ -1331,6 +2087,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ee/18/a5/ee18a52f-958e-1a44-d672-91e84b59bd3c/886449457786.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/no-more-tears-30th-anniversary-expanded-edition/1585398360"
 },
+"P.O.D.|Satellite": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/8c/47/17/8c4717ac-02d4-10ed-556a-643f6a5c1149/mzi.cvvcmtpu.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/satellite/300206574"
+},
 "Pain of Salvation|Remedy Lane": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/08/0a/1a/080a1a37-fd14-c9fe-bae7-ac3c88d9b301/886443684089.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/remedy-lane/1045605136"
@@ -1338,6 +2098,10 @@
 "Pallbearer|Foundations of Burden": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/3b/87/2c/3b872c02-b2e3-248e-83fa-af5675d9424f/616892213246.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/foundations-of-burden/892503890"
+},
+"Pallbearer|Sorrow and Extinction": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/04/15/1a/mzi.rkcyjcvb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sorrow-and-extinction/499450844"
 },
 "Panopticon|Kentucky": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a9/5f/fb/a95ffbdc-ef68-924d-5e14-c16e45bc4ee7/7320470222539.png/600x600bb.jpg",
@@ -1371,6 +2135,14 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/21/bd/9b/21bd9b94-a3f0-85c1-5d73-3677759f9323/801056443366.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/gothic-35th-anniversary-edition-remastered/6776238930"
 },
+"Paradise Lost|Icon": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/81/f7/08/mzi.ftgtrqhi.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/icon/319205062"
+},
+"Parkway Drive|Deep Blue": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/e3/86/94e38686-e873-507c-5acb-af6457191960/0045778709564.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/deep-blue/1485045627"
+},
 "Parkway Drive|Horizons": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/04/b6/1904b6a8-6151-e8eb-7d27-fb4264490752/0045778687862.png/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/horizons/1485043733"
@@ -1378,6 +2150,10 @@
 "Pelican|The Fire in Our Throats Will Beckon the Thaw": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1c/fd/8f/1cfd8f83-f2fe-80d7-5293-1c6e4279b231/558_3000_300dpi.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-fire-in-our-throats-will-beckon-the-thaw/1568361080"
+},
+"Pentagram|Pentagram": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/6d/5d/e8/6d5de8d7-8e9c-ee66-ce5d-02b6fb6990ae/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/pentagram/1215756533"
 },
 "Pentagram|Relentless": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/ef/4c/73/mzi.ispesuyh.tif/600x600bb.jpg",
@@ -1391,6 +2167,22 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/f3/8f/e3/mzi.rmvivgmy.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/testimony-of-the-ancients/214361629"
 },
+"Pig Destroyer|Prowler in the Yard": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m07/d29/h10/mzi.cibftsmm.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/prowler-in-the-yard/77645436"
+},
+"Poison|Look What the Cat Dragged In": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/4c/b7/41/4cb741b3-c2a7-b635-ca9e-fe70967ad973/13UABIM53934.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/look-what-the-cat-dragged-in-20th-anniversary-edition/716014118"
+},
+"Polaris|The Mortal Coil": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4f/e8/8e/4fe88ec2-846a-34bf-34ff-033f2389bfe1/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-mortal-coil/1457056516"
+},
+"Porcupine Tree|In Absentia": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/e4/89/60e48998-c882-016f-ac0d-0fe6737cf5ea/802644823317.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/in-absentia-deluxe-remastered/1770581680"
+},
 "Possessed|Seven Churches": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/51/e6/cf/51e6cfb8-50b5-e210-f8a1-4eff7410a74a/886445147995.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/seven-churches/980777677"
@@ -1398,6 +2190,14 @@
 "Power Trip|Nightmare Logic": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/64/14/fc/6414fcf3-f877-3c41-2948-cff9fc9ed089/808720023626.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/nightmare-logic/1172529658"
+},
+"Powerwolf|Blessed & Possessed": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/55/f9/a6/55f9a68f-0b9d-3d29-3419-7b02efe8ee3d/191018549374.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/blessed-possessed/1184766962"
+},
+"Primal Fear|Nuclear Fire": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/78/0e/9a/780e9a45-156c-55f4-f96d-463cd62cdc64/727361655723.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/nuclear-fire/1776761374"
 },
 "Primordial|To the Nameless Dead": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/27/27/60/mzi.ojmxgeib.jpg/600x600bb.jpg",
@@ -1410,6 +2210,10 @@
 "Queens of the Stone Age|Songs for the Deaf": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/50/ca/f8/50caf865-3197-77d3-f416-abfa14e698bd/00602517417205.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/songs-for-the-deaf/1440759826"
+},
+"Queensrÿche|Empire": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/41/e0/01/41e001ac-edd2-ce05-dd11-f53d88efef3d/13UABIM56877.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/empire-remastered-expanded-edition/723524540"
 },
 "Queensrÿche|Operation: Mindcrime": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/99/2d/fa/992dfaed-f5f4-7083-1641-2634904a69c1/00602547742421.rgb.jpg/600x600bb.jpg",
@@ -1459,6 +2263,14 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/c6/fb/33/mzi.qdjbwzgj.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/evil-invaders/299397924"
 },
+"Repulsion|Horrified": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/82/5e/47/825e4701-ebdb-27b0-1734-c7c4619d53b4/mzi.kdpcvpwd.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/horrified/202277856"
+},
+"Revocation|Deathless": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/f1/03/b0/f103b0a0-adf4-acae-3924-77c9e1a8152a/Revocation_-_Deathless.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/deathless/907548255"
+},
 "Rhapsody|Symphony of Enchanted Lands": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/4c/63/19/mzi.nrvsmhao.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/symphony-of-enchanted-lands/320355125"
@@ -1466,6 +2278,14 @@
 "Riot|Fire Down Under": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b4/a7/4c/b4a74c00-f3c0-7c1c-0716-7d87e99fe38e/603497880096.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/fire-down-under/1092804775"
+},
+"Riot|Thundersteel": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/9d/fe/08/mzi.hhefxthb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/thundersteel/158643963"
+},
+"Rivers of Nihil|Where Owls Know My Name": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/45/cc/b0/45ccb099-8e3c-3a42-9c80-af74cdd6ed13/Rivers_of_Nihil_-_Where_Owls_Know_My_Name.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/where-owls-know-my-name/1321143863"
 },
 "Riverside|Second Life Syndrome": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/fa/90/47/fa90474a-992b-8057-41f5-ece579dde2ae/886443685000.jpg/600x600bb.jpg",
@@ -1483,13 +2303,29 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/55/a3/b4/55a3b499-14e0-29e8-37a2-8ca7a99ee92e/886443599048.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/a-dead-poem/1045624930"
 },
+"Rotting Christ|Non Serviam": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/1f/61/e7/mzi.cbunjamz.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/non-serviam/215762824"
+},
 "Rotting Christ|Theogonia": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/a6/ca/b8a6ca24-1468-8ed6-d6ea-f72dc4a77753/886443773455.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/theogonia/583574507"
 },
+"Running Wild|Death or Glory": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/da/8f/81/da8f8111-aeaf-1fd1-9dbc-069203413f8e/4050538274721.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/death-or-glory-expanded-version-2017-remaster/1461778739"
+},
 "Running Wild|Under Jolly Roger": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/65/21/52652102-ac6f-ea1d-93eb-f44b8add58a2/5050441804427.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/under-jolly-roger/1436187957"
+},
+"Rush|2112": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/66/f0/5d66f03d-6557-5ae4-e713-5bec5d7480f4/12UMGIM18954.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/2112-remastered-2012/1445876680"
+},
+"Rush|Moving Pictures": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/19/39/78/19397873-9581-13e0-07f3-3071f38527ac/12UMGIM19114.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/moving-pictures-remastered/1440798539"
 },
 "Russian Circles|Station": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/ad/d6/9f/mzi.ycsbntae.tif/600x600bb.jpg",
@@ -1511,25 +2347,57 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/65/3f/60/mzi.dgyuagzm.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-american-way/312637577"
 },
+"Sacrifice|Forward to Termination": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/7d/1a/697d1a3b-1a93-3657-9f9f-b62837422ee5/859701356578_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/forward-to-termination/303879450"
+},
 "Saint Vitus|Born Too Late": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/6c/78/60/6c786060-8e82-3240-6a64-e3689c13b59e/669910747551.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/born-too-late/117748132"
+},
+"Sanctuary|Refuge Denied": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/9d/70/7d/mzi.vyyttnut.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/refuge-denied/186384246"
+},
+"Satyricon|Dark Medieval Times": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c6/d1/77/c6d17730-1e84-2bcb-72ab-39f7c472ff55/840588144549.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/dark-medieval-times-remastered-2021/1560240008"
 },
 "Satyricon|Nemesis Divina": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c6/bf/77/c6bf770c-26ac-9fd6-22b4-e01ae0c3ffd9/840588102112.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/nemesis-divina/1184728221"
 },
+"Satyricon|Volcano": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/8b/87/f7/8b87f7ba-eadf-e97e-a3b0-7e67a168c791/886444159364.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/volcano/1309031946"
+},
+"Savatage|Gutter Ballet": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3c/2c/53/3c2c5388-d928-b4f0-5d4d-dfe9ab8c636a/mzi.numnnfdi.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/gutter-ballet/301009994"
+},
 "Savatage|Hall of the Mountain King": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/1c/f3/38/mzi.nikligqy.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/hall-of-the-mountain-king/358460112"
+},
+"Saxon|Crusader": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/36/0a/75360a42-d91b-c529-c36e-be6f236b7238/5099969934254.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/crusader-2009-remaster/1437336026"
 },
 "Saxon|Denim and Leather": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ba/32/59/ba3259b6-3326-63ad-8dc6-98f5ad509232/5099969933356.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/denim-and-leather-2009-remaster/1441038195"
 },
+"Saxon|Strong Arm of the Law": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/62/a9/47/62a9474e-5bd0-61e2-a73c-b0f2531ed0bd/5099969444456.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/strong-arm-of-the-law-2009-remaster/1437332232"
+},
 "Saxon|Wheels of Steel": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/80/a8/9a/80a89a18-88bd-4d3a-34cb-5c1748d24f0c/5099969444555.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/wheels-of-steel-2009-remaster/1451595306"
+},
+"Scar Symmetry|Pitch Black Progress": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2e/ae/8c/2eae8ca9-c5e6-4544-e2aa-9c8f077ba729/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/pitch-black-progress/1456932015"
 },
 "Scorpions|Blackout": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8d/a4/f9/8da4f95f-4162-9d31-7131-fe49337a1689/00731453478626.rgb.jpg/600x600bb.jpg",
@@ -1542,6 +2410,10 @@
 "Scorpions|Lovedrive": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/09/ed/63/09ed635b-1fa1-fbce-cea8-7c8ea20315da/00731453478428.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/lovedrive/1440925014"
+},
+"Scorpions|Virgin Killer": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/73/dc/8a/73dc8a8f-9c99-46bb-e424-236734bfefb2/4050538927825.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/virgin-killer-remastered-2023/1683085388"
 },
 "Seikima-II|The End of the Century": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3d/49/4e/3d494ec1-33ea-1ab7-fc60-7de70b7556bb/jacket_MHCL30099B00Z_550.jpg/600x600bb.jpg",
@@ -1571,6 +2443,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/87/d8/2e/87d82e1e-0569-5062-a4b3-eb99094c8c64/603497866267.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/chaos-a-d-remastered/1291413726"
 },
+"Sepultura|Quadra": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/08/70/ab/0870abad-d062-4819-e5dd-9e33c6836966/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/quadra/1485593522"
+},
 "Sepultura|Roorback": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a5/1a/86/a51a8603-1f1b-2418-810e-8f772a90d8b9/4050538691146.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/roorback-2021-remaster/1589752047"
@@ -1578,6 +2454,22 @@
 "Sepultura|Roots": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/30/aa/c9/30aac975-fe35-e53c-0aa7-a9126455e6e0/603497866250.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/roots-remastered/1299151419"
+},
+"Sepultura|Schizophrenia": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/26/35/36/2635363e-7ef7-538a-7ce7-b08aeba338da/mzi.xneertiy.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/schizophrenia/214474048"
+},
+"Sevendust|Sevendust": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5e/50/21/5e5021c1-f9b2-bcda-20f2-79c8bdcc68cf/mzi.eamnvfin.tif/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sevendust/311285053"
+},
+"Shaman|Ritual": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/3b/dc/4c/3bdc4cf2-5b33-29ac-1f70-9ebb0dedbea6/0.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/ritual/1474061854"
+},
+"Shining|V – Halmstad": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/5f/ea/025fea0a-d98e-e756-6cbb-7fea7ff36c24/mzi.oahborgr.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/v-halmstad/259310182"
 },
 "Sigh|Hail Horror Hail": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/91/96/8d919605-339f-c19d-186a-42cb8ff2bdea/801056435019.jpg/600x600bb.jpg",
@@ -1591,6 +2483,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/e4/a3/ae/e4a3aec5-05e2-527a-cd6d-cb7ed84d5c09/801056787262.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/scorn-defeat-special-edition/1521468179"
 },
+"Sir Lord Baltimore|Kingdom Come": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/90/c6/9c/90c69cfc-da69-6e7b-0134-7ce51377013d/00602527584898.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/kingdom-come/1443644825"
+},
 "Skid Row|Slave to the Grind": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/bd/23/dbbd23d1-bc1b-930a-af50-290ee4560d21/0603497968008.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/slave-to-the-grind/1727313193"
@@ -1598,6 +2494,10 @@
 "Skyclad|The Wayward Sons of Mother Earth": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/fe/0f/ed/fe0fed33-553e-2161-894e-26294498b27c/4050538275650.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-wayward-sons-of-mother-earth/1439214981"
+},
+"Slayer|Divine Intervention": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/16/ad/09/16ad09f1-3686-0fc0-d24a-0b3470e52e81/00602547577702.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/divine-intervention/1440828219"
 },
 "Slayer|Hell Awaits": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b4/d6/69/b4d6692e-1d6c-77be-cd11-5609fc4ea553/s05.hvbtonbk.jpg/600x600bb.jpg",
@@ -1611,9 +2511,21 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/8f/27/a0/8f27a08a-6d42-8f55-be3f-ed094c45aec3/00602547577672.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/seasons-in-the-abyss/1440838326"
 },
+"Slayer|Show No Mercy": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/14/a4/47/14a4472c-7b99-ebac-1bc2-c97c8820d5db/s05.jxsmemnf.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/show-no-mercy/57676579"
+},
 "Slayer|South of Heaven": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f5/d3/16/f5d31633-99cc-a335-a31d-47f3c8fd93a4/00602547577665.rgb.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/south-of-heaven/1440850649"
+},
+"Sleep Token|Even in Arcadia": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/76/46/457646e0-7bba-770b-f18c-12f7b479dca6/196872847215.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/even-in-arcadia/1800532611"
+},
+"Sleep Token|Sundowning": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/8c/f0/bf/8cf0bf11-a801-808b-b30a-876add6929f9/5400863106744_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sundowning/1659199534"
 },
 "Sleep Token|Take Me Back to Eden": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e2/c6/0f/e2c60f68-7cec-fa08-6dd3-891aa72c247e/5401148000849_cover.jpg/600x600bb.jpg",
@@ -1655,6 +2567,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/fc/33/f6/fc33f649-31ca-a13e-e405-1d991bbe8fec/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/natural-born-chaos/1718104663"
 },
+"Soilwork|Stabbing the Drama": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b0/20/df/b020df10-3726-6986-d766-a2fab2d84d4f/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/stabbing-the-drama/1456935233"
+},
 "Solitude Aeturnus|Into the Depths of Sorrow": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/0f/0c/1b/0f0c1bf0-9b81-7f44-c40d-d737101710fd/603497855278.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/into-the-depths-of-sorrow/1434758699"
@@ -1675,6 +2591,14 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6a/dc/82/6adc8230-3041-26c5-9d8f-d5b97acc09d0/4050538694772.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/eternal-blue/1584622643"
 },
+"Spiritbox|Tsunami Sea": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5f/db/64/5fdb64da-f962-598e-b151-8c0cacc00943/4099964139297.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/tsunami-sea/1779147456"
+},
+"Static-X|Machine": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/43/18/e4/4318e4fe-623e-721a-e86e-f696dd2b4c8f/mzi.lodyycmo.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/machine/302302996"
+},
 "Static-X|Wisconsin Death Trip": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/36/c5/c8/36c5c8e9-0dd2-0b12-7060-20b4c9f6f14d/mzi.tjwjzwmf.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/wisconsin-death-trip/302200724"
@@ -1683,6 +2607,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/21/84/76/2184764f-b4db-9f43-eed9-ffc080281393/886443598980.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/city/1045623722"
 },
+"Stratovarius|Episode": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e5/8e/3c/e58e3cbc-404d-b3a5-2224-3ba1405f56ce/4262428352505.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/episode/1872455914"
+},
 "Stratovarius|Visions": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/88/8e/39/888e3908-a28e-b949-e6b1-b8b6a2e50345/4262428352703.png/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/visions/1872045063"
@@ -1690,6 +2618,10 @@
 "Suffocation|Effigy of the Forgotten": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/f7/a1/d8/mzi.acarpcht.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/effigy-of-the-forgotten/214401993"
+},
+"Suffocation|Pierced from Within": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/f7/7c/cd/mzi.ltaphgnr.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/pierced-from-within/214357638"
 },
 "Suicidal Tendencies|How Will I Laugh Tomorrow When I Can't Even Smile Today": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/db/4c/f9/mzi.sgrrejxn.jpg/600x600bb.jpg",
@@ -1719,6 +2651,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/48/6e/80/486e8084-c065-b79a-a6f6-c8dd1211abb8/859719411139_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-divine-wings-of-tragedy-special-edition/1197816007"
 },
+"Symphony X|V: The New Mythology Suite": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/b8/f4/a5/b8f4a523-f325-49a2-9e6d-6321e1969aea/859724196823_cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/v-the-new-mythology-suite/1322043946"
+},
 "System of a Down|Mezmerize": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/65/6d/43/656d432b-e59c-361a-c3ad-2e6cccbf4b2d/827969064825.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/mezmerize/187472331"
@@ -1731,9 +2667,17 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/a9/52/21/a95221f8-9e59-75a7-f5c0-c21db5cdb7c6/4050538275896.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/chemical-invasion/1438554042"
 },
+"Tank|Filth Hounds of Hades": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/0c/21/710c2126-082d-ad1f-5282-6957c854a96d/889466197963.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/filth-hounds-of-hades/1516987680"
+},
 "Tengger Cavalry|Blood Sacrifice Shaman": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d3/85/d4/d385d4c0-e3e9-34b7-9125-4d8264015e2c/859718883197_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/blood-sacrifice-shaman/1179480038"
+},
+"Terrorizer|World Downfall": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/58/8a/d1/588ad105-8bc0-b7ff-33dc-269111326e4b/s05.koyqonod.tif/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/world-downfall/45445292"
 },
 "TesseracT|One": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3c/99/87/3c9987f1-b3d9-8ef9-a7c0-839cc0388fab/886443953062.jpg/600x600bb.jpg",
@@ -1742,6 +2686,10 @@
 "Testament|Practice What You Preach": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/98/75/51/9875513f-300a-5ede-1e37-bcc317508a54/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/practice-what-you-preach/1756527067"
+},
+"Testament|The Gathering": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/7b/95/87/7b9587de-a9cf-18de-67bf-1afd234f2240/cover.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-gathering/1460462833"
 },
 "Testament|The Legacy": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/68/a3/b6/68a3b688-41ee-86da-df5d-5136b3accc1e/cover.jpg/600x600bb.jpg",
@@ -1754,6 +2702,10 @@
 "Textures|Silhouettes": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/3a/db/86/3adb86fa-6899-c83d-5404-43d53e512100/dj.tgqpnoce.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/silhouettes/278785192"
+},
+"The Devil Wears Prada|With Roots Above and Branches Below": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bf/d3/15/bfd315a6-4031-8728-8d60-ea101fbb2a20/mzi.fivmbmtu.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/with-roots-above-and-branches-below/313200874"
 },
 "The Dillinger Escape Plan|Calculating Infinity": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m06/d01/h15/s05.msazmayx.jpg/600x600bb.jpg",
@@ -1782,6 +2734,14 @@
 "Therion|Theli": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/fd/a3/76/fda37679-3495-44d6-6d66-8bd4a4602642/194491263959.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/theli/1490028866"
+},
+"Therion|Vovin": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/ee/fd/f1/eefdf1f1-e4e6-a230-8172-0b6509e5e742/194491269289.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/vovin/1492495764"
+},
+"Thin Lizzy|Black Rose: A Rock Legend": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6e/2b/e0/6e2be074-2833-01d5-1fdf-778fc8c4d098/603497088768.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/black-rose-a-rock-legend/78981020"
 },
 "Thin Lizzy|Jailbreak": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/be/62/e3/be62e355-acda-65f7-bf24-94d425de38c7/10UMGIM33737.rgb.jpg/600x600bb.jpg",
@@ -1819,9 +2779,21 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/14/52/34/145234ba-2cca-ca87-4b82-c13ef5b9236f/mzi.bdcewbho.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/ascendancy/214471765"
 },
+"Trivium|In Waves": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f4/ca/ee/f4caee15-b544-9a61-c7b0-6db9bc9ecbb2/mzi.coziwuod.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/in-waves-special-edition/446308612"
+},
+"Trivium|Shogun": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bb/70/30/bb70307e-2915-f7fe-9547-5295bec07497/016861798598.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/shogun-special-edition/291308890"
+},
 "Trouble|Psalm 9": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/6c/8d/ba6c8d2b-0d57-3df2-ac81-f158c7ae4817/5054526505988_cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/psalm-9/1774336268"
+},
+"Turnstile|Glow On": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/bd/ed/05/bded05c9-3355-c885-3840-b9a4b427b118/075679792839.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/glow-on/1576430192"
 },
 "Twisted Sister|Stay Hungry": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/81/5b/59/815b598b-99f7-6c61-9590-3c454110ecef/0603497879861.jpg/600x600bb.jpg",
@@ -1847,6 +2819,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d9/6b/c7/d96bc7d8-2a2d-670d-8360-3731b7a49869/0810098506649.png/600x600bb.jpg",
 "url": "https://music.apple.com/jp/album/lights-out-deluxe-edition/1721197803"
 },
+"UFO|Phenomenon": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3e/21/b5/3e21b5e6-8e57-7e09-f67d-cbc8138d9f13/5054526647893.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/phenomenon-bonus-track-version/1629180213"
+},
 "Ulcerate|Stare into Death and Be Still": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f0/90/a7/f090a7bb-48bc-c0e1-8f32-16e3f58ee151/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/stare-into-death-and-be-still/1501528592"
@@ -1867,6 +2843,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ed/fb/ab/edfbab37-0f41-cf36-760d-ab4803c6b372/4050538658354.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/demons-and-wizards-expanded-version/1541874636"
 },
+"Uriah Heep|Look at Yourself": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b6/3a/3f/b63a3f9f-7a75-6b7f-e6f0-f9b96b31457f/4050538658347.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/look-at-yourself-expanded-version/1541876755"
+},
 "Vader|De Profundis": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/25/70/0a2570e4-ed21-4b69-4c0c-c2e03cab47c1/cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/de-profundis/1570431995"
@@ -1875,13 +2855,33 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0d/1d/1b/0d1d1be3-fae7-bf8e-50f3-7456f66ed525/dj.kxnccpgq.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/litany/60367812"
 },
+"Van Halen|1984": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/79/98/f7/7998f761-20e0-aa8e-4fb2-190062af1638/603497894161.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/1984/976831013"
+},
+"Van Halen|Van Halen": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7a/ef/88/7aef88ad-25aa-be91-eb78-8917c3f114f7/603497894130.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/van-halen/976820530"
+},
 "Van Halen|Women and Children First": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/18/e6/44/18e644cc-df63-b4fe-19b2-2f6d081f3069/603497894109.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/women-and-children-first/977846743"
 },
+"Vektor|Outer Isolation": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/bd/d2/76/bdd27677-39c3-dffc-eb37-30ab41e85889/Vektor_OuterIsolation_1400.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/outer-isolation/546464717"
+},
+"Venom|Black Metal": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/8f/a0/64/8fa06407-2c2b-e697-88bf-e3b5085efda0/5414939528477.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/black-metal/1436231855"
+},
 "Venom|Welcome to Hell": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/b9/15/42/b91542db-736c-ecb7-f149-d614626a7fcd/5414939528378.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/welcome-to-hell/1435991510"
+},
+"Vicious Rumors|Digital Dictator": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/58/13/77/58137756-0ce7-a33c-4b9c-8f3a6d03541f/889845600671.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/digital-dictator/1049048121"
 },
 "Vio-lence|Eternal Nightmare": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/01/2a/1a/012a1adb-0491-6dd9-455b-a2d98754398f/Vio-Lence_-_Eternal_Nightmare.jpg/600x600bb.jpg",
@@ -1899,21 +2899,41 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/08/73/48087330-be97-8ba5-e7b1-4d649e53c3fe/0602527262758.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/dimension-hatr%C3%B6ss/1434392016"
 },
+"Voivod|Nothingface": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/9c/69/20/9c692002-242a-9485-4a40-5200a47a7310/00076732632628.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/nothing-face/1443471145"
+},
 "W.A.S.P.|The Crimson Idol": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/27/98/b4/mzi.dhillnci.tif/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/the-crimson-idol/157997368"
+},
+"W.A.S.P.|W.A.S.P.": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/08/88/c8/0888c861-916d-4dc2-7aca-9f4e6086b0ca/mzi.jgmgaatl.tif/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/w-a-s-p/210337187"
 },
 "Wardruna|Runaljod – Gap Var Ginnunga": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e6/59/07/e6590725-f66b-a2c6-34af-191b6ebf3924/194491641092_Cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/runaljod-gap-var-ginnunga/1750757042"
 },
+"Warlock|Triumph and Agony": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/e5/38/32e538a2-6f2b-5349-7d36-600640e5bd29/00042283280427.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/triumph-and-agony/1440658703"
+},
 "Warlord|Deliver Us": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2e/ae/e8/2eaee879-5195-7deb-0fc5-04d8f41be848/Warlord_-_Deliver_Us_Front_Cover.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/deliver-us/6801009781"
 },
+"Warning|Watching from a Distance": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/df/82/c9/df82c9b6-fd69-c987-0e6e-801097b2cc11/781676553815.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/watching-from-a-distance/1828481771"
+},
 "Watain|Lawless Darkness": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e1/3a/d5/e13ad5a4-fca1-83d3-89cf-cb8a997c8f97/886443785717.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/lawless-darkness/584517560"
+},
+"Watain|Sworn to the Dark": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ee/91/b8/ee91b83a-2a56-2249-21f5-1a0ae169c6ab/886443756540.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/sworn-to-the-dark/588000988"
 },
 "Watchtower|Control and Resistance": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d0/3e/c8/d03ec8f2-1f1a-6d72-bbb2-1d342d8dbe85/4050538394917.jpg/600x600bb.jpg",
@@ -1930,6 +2950,10 @@
 "Whitechapel|This Is Exile": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fa/3d/0d/fa3d0d1f-b03d-9280-6584-63e202152562/mzi.fttltrtf.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/this-is-exile/280784515"
+},
+"Whitesnake|Slide It In": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/05/e5/b705e55e-cc2d-0e67-ca9c-aed04eee0a72/24CRGIM47918.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/slide-it-in/1862642664"
 },
 "Whitesnake|Whitesnake": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/30/5f/79305ffb-2537-9cbf-e3ad-bbaaa9ab104f/24CRGIM42884.rgb.jpg/600x600bb.jpg",
@@ -1951,6 +2975,10 @@
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e3/ae/ef/e3aeef87-edec-b5d6-7a81-79adfdab9b33/828765193528.png/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/mother-earth/1550899956"
 },
+"Within Temptation|The Silent Force": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/2e/a2/fb/2ea2fbcc-14e3-1dd4-9cad-aa184d51e353/888880873552.png/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/the-silent-force/1553280562"
+},
 "Wolves in the Throne Room|Celestial Lineage": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cd/0a/32/cd0a32bf-73c8-76e1-2396-b6b40507ab9e/886443138520.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/celestial-lineage/456243804"
@@ -1966,6 +2994,14 @@
 "X JAPAN|Jealousy": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/65/a5/35/65a53502-28a9-d3d4-ec2a-946f2844adb1/dj.qkyhkout.jpg/600x600bb.jpg",
 "url": "https://music.apple.com/us/album/jealousy/290880497"
+},
+"X JAPAN|Vanishing Vision": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music2/v4/5c/e8/58/5ce85816-a47e-272c-73a8-5c0ff2beae2d/ANTCD-8651.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/jp/album/vanishing-vision/651848543"
+},
+"Y&T|Black Tiger": {
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/be/85/4f/be854fb6-f5d5-94b1-ea98-14165578f2f6/00602498885956.rgb.jpg/600x600bb.jpg",
+"url": "https://music.apple.com/us/album/black-tiger-bonus-track-version/1443750241"
 },
 "Year of No Light|Ausserwelt": {
 "img": "https://is1-ssl.mzstatic.com/image/thumb/Music/7b/e7/c9/mzi.bocmzouw.tif/600x600bb.jpg",
