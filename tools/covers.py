@@ -70,11 +70,22 @@ def pick(res, art, ttl, yr):
 
 # store names that differ from the guide's (US title, romanised name, original script)
 ALT = {
+    "Amorphis|Tales from the Thousand Lakes": [("Amorphis", "Tales from the Thousand Lakes / Black Winter Day")],
+    "Architects|Lost Forever // Lost Together": [("Architects", "Lost Forever / Lost Together")],
+    "Sólstafir|Svartir Sandar": [("Solstafir", "Svartir Sandar"), ("Sólstafir", "Svartir Sandar")],
+    "Krisiun|Conquerors of Armageddon": [("Krisiun", "Conquerors of Armagedon")],
+    "Mayhem|Deathcrush": [("Mayhem", "Deathcrush - EP")],
+    "My Dying Bride|The Angel and the Dark River": [("My Dying Bride", "The Angel & The Dark River")],
+    "Sepultura|Morbid Visions": [("Sepultura", "Morbid Visions / Bestial Devastation")],
+    "X JAPAN|ART OF LIFE": [("X JAPAN & YOSHIKI", "Art Of Life - EP"), ("X Japan", "Art Of Life - EP")],
+    "Grave|Into the Grave": [("Grave", "Into the Grave / Tremendous Pain - EP")],
+    "Gorefest|False": [("Gorefest", "False / Erase")],
+    "Periphery|Periphery II: This Time It's Personal": [("Periphery", "Periphery II")],
+    "Hanabie.|Reborn Superstar!": [("Hanabie.", "Reborn Superstar!"), ("花冷え。", "Reborn Superstar!")],
     "Judas Priest|Killing Machine": [("Judas Priest", "Hell Bent for Leather")],
     "Extreme|Pornograffitti": [("Extreme", "Extreme II: Pornograffitti")],
     "Yngwie J. Malmsteen|Rising Force": [("Yngwie Malmsteen", "Rising Force"), ("Yngwie Malmsteen's Rising Force", "Rising Force")],
     "Sabbat (UK)|History of a Time to Come": [("Sabbat", "History of a Time to Come")],
-    "X JAPAN|ART OF LIFE": [("X Japan", "Art of Life")],
     "Down|Down II: A Bustle in Your Hedgerow": [("Down", "Down II")],
     "マキシマム ザ ホルモン|ぶっ生き返す": [("Maximum the Hormone", "Buiikikaesu"), ("Maximum the Hormone", "Bu-ikikaesu")],
     "マキシマム ザ ホルモン|予襲復讐": [("Maximum the Hormone", "Yoshu Fukushu"), ("Maximum the Hormone", "Yoshū Fukushū")],
@@ -83,8 +94,6 @@ ALT = {
     "My Dying Bride|As the Flower Withers": [("My Dying Bride", "As the Flowers Withers")],
     "Rotting Christ|Thy Mighty Contract": [("Rotting Christ", "The Mighty Contract")],
     "Devin Townsend|Ocean Machine: Biomech": [("Devin Townsend", "Ocean Machine"), ("Ocean Machine", "Biomech")],
-    "Mayhem|Deathcrush": [("Mayhem", "Deathcrush")],
-    "Architects|Lost Forever // Lost Together": [("Architects", "Lost Forever Lost Together")],
 }
 dbg = {}
 n = 0
