@@ -19,13 +19,17 @@ def get(url):
     return None
 for n in sorted(names):
     n = n.replace('\\"', '"')
-    if n in out or re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", n): continue
+    if out.get(n) or re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", n): continue
     res = get("https://itunes.apple.com/search?" + urllib.parse.urlencode({"term": n, "entity": "musicArtist", "limit": 10, "country": "us"})); time.sleep(4)
     if res is None: continue
     ids = [x["artistId"] for x in res if norm(x.get("artistName", "")) == norm(n)][:1]
     if not ids: out[n] = ""; print("none", n); continue
-    jp = get(f"https://itunes.apple.com/lookup?id={ids[0]}&country=jp"); time.sleep(4)
-    name = (jp or [{}])[0].get("artistName", "") if jp else ""
+    # the Japanese store shows its own spelling in search results; match on the same artist id
+    name = ""
+    for ent in ("musicArtist", "album"):
+        jp = get("https://itunes.apple.com/search?" + urllib.parse.urlencode({"term": n, "entity": ent, "limit": 50, "country": "jp", "lang": "ja_jp"})); time.sleep(4)
+        hit = [x for x in (jp or []) if x.get("artistId") == ids[0]]
+        if hit: name = hit[0].get("artistName", ""); break
     out[n] = name if name and name != n else ""
     print("ok  ", n, "->", out[n])
 json.dump(out, open("aliases.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
