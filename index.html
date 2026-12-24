@@ -18,7 +18,6 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Big+Shoulders+Display:wght@700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" crossorigin="anonymous">
 <style>
 /* Layout: a forged-steel liner-notes spread. Era chapters on riveted plates, a wide genealogy board, then tools. Single dark world by design. */
 :root{
@@ -1004,6 +1003,8 @@ html.v2 #bands .play-on{display:none}
 .scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
 .scene-pair{grid-template-columns:repeat(2,minmax(0,1fr));position:relative;padding-bottom:12px;border-bottom:1px dashed #333}
 .scene-h{margin:16px 0 8px;font-size:1rem}
+/* off-screen cards skip layout and paint until they come near the screen */
+.alb.band,.person{content-visibility:auto;contain-intrinsic-size:auto 360px}
 /* links: colour only, no underline (underlines were hard to read on the textured plates) */
 a:not(.btn), .term, .ab-reset{text-decoration:none}
 .hl-band{color:var(--temper);font-weight:700}
@@ -2510,7 +2511,7 @@ function renderPanel(g) {
   // albums of this genre, then a jump to the full filtered list
   try { const ga = ALBUMS.filter(x => x[4] === g.id).sort((p, q) => (isEssential(q) - isEssential(p)) || p[2] - q[2]);
     if (ga.length) { const sh = el("section", "shelf rel-shelf g-albums"), hd = el("div", "shelf-h"); hd.append(el("h3", null, T(`${gName(g)}の名盤（${ga.length}枚）`, `${gName(g)} albums (${ga.length})`)));
-      const all = el("button", "shelf-all", T("すべて見る →", "See all →")); all.type = "button"; all.addEventListener("click", () => { if (typeof closeSheet === "function") try { closeSheet(); } catch (e) {} openSec("albums"); setTimeout(() => window.albGenre && window.albGenre(g.id), 0); });
+      const all = el("button", "shelf-all", T("すべて見る →", "See all →")); all.type = "button"; all.addEventListener("click", () => { if (typeof closeSheet === "function") try { closeSheet(); } catch (e) {} ensureRendered("albums"); openSec("albums"); setTimeout(() => window.albGenre && window.albGenre(g.id), 0); });
       hd.append(all); const row = el("div", "shelf-row"); ga.slice(0, 12).forEach(x => row.append(albTile(x))); sh.append(hd, row); P.append(sh); } } catch (e) {}
   if (typeof updateProgress === "function") updateProgress();
 }
@@ -4444,7 +4445,7 @@ function renderBands() {
       const nm = el("div", "alb-name"); nm.append(el("b", null, flagEmoji(b.cc) + " " + b.n), el("span", null, T(`${b.fr[0]}で結成`, `Formed in ${b.fr[1]}`))); top.append(nm);
       // a small cover of the band's earliest album in the list, once covers are known
       // every album of the band in the list, as small covers under its name
-      { const als = ALBUMS.filter(x => x[0] === b.n).sort((p, q) => p[2] - q[2]); if (als.length) { const strip = el("div", "band-strip");
+      { if (!window.__albByArt) { window.__albByArt = {}; ALBUMS.forEach(x => (window.__albByArt[x[0]] = window.__albByArt[x[0]] || []).push(x)); Object.values(window.__albByArt).forEach(l => l.sort((p, q) => p[2] - q[2])); } const als = window.__albByArt[b.n] || []; if (als.length) { const strip = el("div", "band-strip");
         als.forEach(al => { const bc = el("a", "band-cv"); bc.href = "#" + albSlug(al); bc.dataset.cv = al[0] + "|" + al[1]; bc.title = `${al[2]}『${al[1]}』`; bc.setAttribute("aria-label", bc.title); bc.append(el("span", "cv-ph"), el("small", null, String(al[2]))); miniCover(bc); strip.append(bc); });
         nm.append(strip); } }
       card.append(top, el("p", "alb-d", T(...b.s)));
@@ -4594,7 +4595,13 @@ function setSec(sec, open, remember) {
 const TAB_OF = { ask: 2, recOut: 2, everyday: 1, quizBox: 0 };
 // one view at a time: the hub (title + cards) or a single section
 let VIEW = "hub";
+// heavy lists are built the first time their page opens, not at start-up
+const LAZY_DONE = {};
+const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands });
+function ensureRendered(id) { const f = LAZY_FN()[id]; if (!f || LAZY_DONE[id]) return; LAZY_DONE[id] = true; try { f(); } catch (e) { console.warn("render failed", id, e); } }
+function lazyRenderAll() { Object.keys(LAZY_FN()).forEach(id => { if (LAZY_DONE[id]) { try { LAZY_FN()[id](); } catch (e) {} } else if (typeof VIEW !== "undefined" && VIEW === id) ensureRendered(id); }); }
 function showView(id, fromPop) {
+  ensureRendered(id === "history-en" ? "history" : id);
   if (id === "history" || id === "history-en") id = LANG === "en" ? "history-en" : "history";
   const target = id === "hub" ? null : document.getElementById(id);
   if (id !== "hub" && !target) id = "hub";
@@ -4626,6 +4633,9 @@ function openSec(id) {
   if (id === "enjoy") { showView("glossary"); return; }
   if (id in TAB_OF) { showView("quiz"); setFindTab(TAB_OF[id]); return; }
   if (id === "hub") { showView("hub"); return; }
+  if (id.startsWith("p-")) ensureRendered("people");
+  if (id.startsWith("b-")) ensureRendered("bands");
+  if (id.startsWith("a-") || id === "albums") ensureRendered("albums");
   if (id.startsWith("p-") && peopleFilter) peopleFilter("all");
   if (id.startsWith("b-") && bandFilter) bandFilter();
   if (id.startsWith("a-") && albumReset) albumReset();
@@ -4957,7 +4967,7 @@ function applyLang() {
     () => refreshAI(), // re-renders the tree panel, the quiz result and the AI note
     () => updateProgress(), () => renderTreeLegend(),
     () => { renderTreeList(); if (curGenre) syncTreeList(curGenre); },
-    () => renderGlossary(), () => renderPeople(), () => renderAlbums(), () => renderBands(),
+    () => renderGlossary(), () => lazyRenderAll(),
     () => { if (typeof renderHub === "function") renderHub(); },
     () => { if (typeof showView === "function" && /^history/.test(VIEW)) showView("history", true); },
     () => renderRecEx(), () => renderEveryday(), () => renderEnjoy(),
@@ -5035,7 +5045,7 @@ const NAV_OF = { ask: "quiz", bands: "dict", people: "dict", glossary: "dict", e
 const setOn = id => (id = NAV_OF[id] || id, links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id)));
 let navLock = 0, lockT = 0;
 function spy() {
-  if (navLock) return;
+  if (navLock || UIV2) return;
   const secs = [...document.querySelectorAll("main > section")].filter(s1 => !s1.hidden && !s1.classList.contains("vw-off"));
   if (!secs.length) return;
   const line = document.querySelector("nav.top").getBoundingClientRect().bottom + 48;
