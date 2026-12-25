@@ -1035,6 +1035,31 @@ html.v2 #bands .play-on{display:none}
 .ln-a,.ln-g{font-size:.68rem;color:#a9a397;line-height:1.3;overflow-wrap:anywhere}
 .ln-f{font-size:.66rem;color:#8d877c}
 .alb-formed{font-size:.8rem;color:#a9a397}
+.fest-badge{background:#2b5ea8!important}
+#festBox{display:grid;gap:22px}
+#festBox h3{font-size:1.02rem;margin:0 0 10px;color:#ece6dc}
+.fest-table{display:grid;gap:2px;font-size:.84rem}
+.fest-row{display:grid;grid-template-columns:minmax(92px,1.1fr) 1.5fr 1.5fr;gap:8px;padding:8px;border-radius:8px;background:#1b1a18;align-items:start}
+.fest-hdr{background:none;color:#a9a397;font-size:.74rem;padding:2px 8px}
+.fest-row.fest-o{border-left:3px solid #ff6a13}.fest-row.fest-j{border-left:3px solid #6fb4ff}
+.fest-name{font-weight:700;color:#ece6dc}
+.fest-cell{line-height:1.5;overflow-wrap:anywhere}.fest-cell b{color:#ffb27a;margin-right:2px}.fest-cell small,.fest-hs small{color:#8d877c;font-size:.72rem}
+.fest-none{color:#6e695f}
+.fest-band{color:#e9e2d6}a.fest-band{text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px}
+.fest-note{font-size:.74rem;color:#9d978b;line-height:1.6;margin:8px 0 0}
+.fest-chart{width:100%;height:auto;display:block;background:#151413;border-radius:10px}
+.fc-grid{stroke:#2c2a27;stroke-width:1}.fc-ax{fill:#a9a397;font-size:15px}
+.fc-dot.fc-o{fill:#ff6a13;fill-opacity:.55}.fc-dot.fc-j{fill:#6fb4ff;fill-opacity:.85;stroke:#0d1a2a;stroke-width:1}
+.fc-line{fill:none;stroke-width:2.5;stroke-linejoin:round}.fc-line.fc-o{stroke:#ff8a3d}.fc-line.fc-j{stroke:#8cc4ff}
+.fest-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.76rem;color:#c9c2b6;margin-bottom:8px}
+.fest-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.fl-o::before{background:#ff6a13}.fl-j::before{background:#6fb4ff}
+.fest-det{border:1px solid #2c2a27;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#171615}
+.fest-det summary{cursor:pointer;font-weight:700;min-height:28px}
+.fest-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:.84rem}
+.fest-list li{display:grid;grid-template-columns:44px 1fr;gap:6px;line-height:1.5}.fest-list li b{color:#ffb27a}
+.fest-lab{grid-column:2;color:#8d877c;font-size:.7rem;margin-top:-4px;order:3}
+.fest-cands .chip{font-size:.78rem}
 .ln-arr{align-self:center;color:#ff6a13;font-weight:900}
 .ln-note{margin:8px 0 0;font-size:.7rem;color:#8d887e}
 .scene-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -1549,6 +1574,15 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
       <p class="lede" id="enjoyLede">聴くだけで終わらせない。ライブで起きること、初めてのときの場所選び、日本のフェス、メタルTシャツの文化。</p>
     </div>
     <div class="plate enjoy" id="enjoyBox"></div>
+  </section>
+
+  <section id="fest">
+    <div class="sec-head">
+      <p class="eyebrow">Feature</p>
+      <h2 class="chromed" id="festH">フェスのトリで見る世代交代</h2>
+      <p class="lede" id="festLede"></p>
+    </div>
+    <div id="festBox"></div>
   </section>
 
   <section id="mine">
@@ -4998,6 +5032,8 @@ function renderHomeV2(box) {
     const nn = ALBUMS.filter(isNew).length;
     if (nn) { const nb = el("button", "v2-newline"); nb.type = "button"; nb.append(el("span", "new-badge", "NEW"), el("span", null, T(`新しく入った名盤 ${nn}枚`, `${nn} newly added albums`)), el("span", "v2-go", "→"));
       nb.addEventListener("click", () => { track("home/new"); ensureRendered("albums"); openSec("albums"); setTimeout(() => window.albNew && window.albNew(), 0); }); box.append(nb); } }
+  { const fb = el("button", "v2-newline v2-fest"); fb.type = "button"; fb.append(el("span", "new-badge fest-badge", T("特集", "Feature")), el("span", null, T("フェスのトリで見る世代交代（海外と日本）", "Festival headliners: the generation gap, abroad vs Japan")), el("span", "v2-go", "→"));
+    fb.addEventListener("click", () => { track("home/fest"); showView("fest"); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(fb); }
   box.append(searchBox(false));
   // where to start: three ways in, then situations
   const st = el("section", "v2-start"); st.append(el("h2", null, T("メタル、何から聴けばいい？", "Metal: where do I start?")));
@@ -5076,6 +5112,65 @@ let bandFilter = null; let bandFlush = null;
 // on the site each band's history and sources live in bands.json and load the first time a "More" opens
 let BAND_TXT = null;
 const loadBandText = () => BAND_TXT || (BAND_TXT = fetch("bands.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => { BAND_DB.forEach(b => { const x = m[b.n]; if (x) { b.h = x[0]; b.src = x[1]; } }); }).catch(e => { BAND_TXT = null; throw e; }));
+/* ---------- feature: festival headliners, abroad vs Japan ---------- */
+// FEST.fests: [{id, n, cc, side ("o" abroad / "j" Japan), ed: [[year, [headliners], label]], src: [urls]}]; FEST.formed: {name: year}
+const FEST = {"fests":[{"id":"wacken","n":"Wacken Open Air","cc":"DE","side":"o","ed":[[1992,["Saxon","Blind Guardian"],""],[1993,["Doro","Fates Warning"],""],[1994,["Paul Di'Anno's Killers","Skyclad","Gamma Ray"],""],[1995,["D:A:D","Tiamat","Pretty Maids","Morgoth"],""],[1996,["Böhse Onkelz","Kreator","The Exploited"],""],[1997,["Motörhead","Rage","Sodom","Tank","Overkill"],""],[1998,["Savatage","Blind Guardian","Iced Earth","JBO"],""],[2000,["Thin Lizzy","Venom","Iced Earth","Stratovarius"],""],[2001,["Saxon","Motörhead","W.A.S.P.","HammerFall","Dimmu Borgir","Helloween"],""],[2002,["Blind Guardian","Bruce Dickinson"],""],[2003,["Slayer","Twisted Sister","Running Wild","Stratovarius"],""],[2004,["Saxon","Warlock","Böhse Onkelz","Karmicon","Helloween","Motörhead","Doro"],""],[2005,["Accept","Nightwish","Machine Head","Kreator","Apocalyptica"],""],[2006,["Motörhead","Whitesnake","Scorpions","Ministry"],""],[2007,["Blind Guardian","Iced Earth","In Flames","Immortal","Saxon","Type O Negative"],""],[2008,["Iron Maiden","Avantasia","Nightwish","At the Gates","Children of Bodom","Gorgoroth"],""],[2009,["Heaven & Hell","Motörhead","Saxon","Machine Head","In Flames","Running Wild"],""],[2010,["Iron Maiden","Mötley Crüe","Slayer","Alice Cooper","Grave Digger","Immortal"],""],[2011,["Ozzy Osbourne","Judas Priest","Motörhead","Blind Guardian","Avantasia","Airbourne"],""],[2012,["Machine Head","Scorpions","Volbeat","Ministry","Dimmu Borgir","In Flames"],""],[2013,["Rammstein","Motörhead","Deep Purple","Nightwish","Alice Cooper","Doro"],""],[2014,["Slayer","Megadeth","Accept","King Diamond","Motörhead","Avantasia"],""],[2015,["Judas Priest","Rob Zombie","Savatage","Running Wild","Trans-Siberian Orchestra","Sabaton"],""],[2016,["Iron Maiden","Whitesnake","Blind Guardian","Twisted Sister","Testament","Ministry"],""],[2017,["Megadeth","Volbeat","Accept","Alice Cooper","Amon Amarth","Marilyn Manson"],""],[2018,["Judas Priest","Nightwish","In Flames","Helloween","Ghost","Danzig"],""],[2019,["Sabaton","Demons & Wizards","Slayer","Powerwolf","Parkway Drive"],""],[2022,["Judas Priest","Slipknot","Powerwolf","Mercyful Fate","In Extremo","Arch Enemy"],""],[2023,["Iron Maiden","Heaven Shall Burn","Helloween","Doro","Kreator","Megadeth","Wardruna"],""],[2024,["Scorpions","Korn","Amon Amarth","Avantasia","Blind Guardian","Gene Simmons","Architects"],""],[2025,["Guns N' Roses","Machine Head","Saltatio Mortis","Gojira","Dimmu Borgir","Papa Roach"],""],[2026,["Sabaton","Powerwolf","Def Leppard","Arch Enemy","Judas Priest","In Flames","Savatage"],""]],"src":["https://en.wikipedia.org/wiki/Wacken_Open_Air"]},{"id":"download","n":"Download / Monsters of Rock","cc":"GB","side":"o","ed":[[1980,["Rainbow"],"Monsters of Rock"],[1981,["AC/DC"],"Monsters of Rock"],[1982,["Status Quo"],"Monsters of Rock"],[1983,["Whitesnake"],"Monsters of Rock"],[1984,["AC/DC"],"Monsters of Rock"],[1985,["ZZ Top"],"Monsters of Rock"],[1986,["Ozzy Osbourne"],"Monsters of Rock"],[1987,["Bon Jovi"],"Monsters of Rock"],[1988,["Iron Maiden"],"Monsters of Rock"],[1990,["Whitesnake"],"Monsters of Rock"],[1991,["AC/DC"],"Monsters of Rock"],[1992,["Iron Maiden"],"Monsters of Rock"],[1994,["Aerosmith"],"Monsters of Rock"],[1995,["Metallica"],"Monsters of Rock"],[1996,["Kiss","Ozzy Osbourne"],"Monsters of Rock"],[2003,["Iron Maiden","Audioslave"],"Download Festival"],[2004,["Linkin Park","Metallica"],"Download Festival"],[2005,["Feeder","Black Sabbath","System of a Down"],"Download Festival"],[2006,["Tool","Metallica","Guns N' Roses"],"Download Festival"],[2007,["My Chemical Romance","Linkin Park","Iron Maiden"],"Download Festival"],[2008,["Kiss","The Offspring","Lostprophets"],"Download Festival"],[2009,["Faith No More","Slipknot","Def Leppard"],"Download Festival"],[2010,["AC/DC","Rage Against the Machine","Aerosmith"],"Download Festival"],[2011,["Def Leppard","System of a Down","Linkin Park"],"Download Festival"],[2012,["The Prodigy","Metallica","Black Sabbath"],"Download Festival"],[2013,["Slipknot","Iron Maiden","Rammstein"],"Download Festival"],[2014,["Avenged Sevenfold","Linkin Park","Aerosmith"],"Download Festival"],[2015,["Slipknot","Muse","Kiss"],"Download Festival"],[2016,["Rammstein","Black Sabbath","Iron Maiden"],"Download Festival"],[2017,["System of a Down","Biffy Clyro","Aerosmith"],"Download Festival"],[2018,["Avenged Sevenfold","Guns N' Roses","Ozzy Osbourne"],"Download Festival"],[2019,["Def Leppard","Slipknot","Tool"],"Download Festival"],[2022,["Kiss","Iron Maiden","Biffy Clyro"],"Download Festival"],[2023,["Metallica","Bring Me the Horizon","Slipknot"],"Download Festival"],[2024,["Queens of the Stone Age","Fall Out Boy","Avenged Sevenfold"],"Download Festival"],[2025,["Green Day","Sleep Token","Korn"],"Download Festival"],[2026,["Limp Bizkit","Guns N' Roses","Linkin Park"],"Download Festival"]],"src":["https://en.wikipedia.org/wiki/Download_Festival","https://en.wikipedia.org/wiki/Monsters_of_Rock","https://loudersound.com/features/bees-biting-and-pig-s-heads-the-history-of-monsters-of-rock"]},{"id":"hellfest","n":"Hellfest","cc":"FR","side":"o","ed":[[2006,["Dead to Fall","Motörhead","Dead Kennedys"],""],[2007,["Type O Negative","Emperor"],""],[2008,["Venom","Cavalera Conspiracy","Slayer","Carcass","Ministry","Morbid Angel"],""],[2009,["Mötley Crüe","Marilyn Manson","Manowar","Saint Vitus","Killing Joke","Hatebreed"],""],[2010,["Fear Factory","Alice Cooper","Kiss","Biohazard","Carcass","Slayer"],""],[2011,["Rob Zombie","Scorpions","Ozzy Osbourne","In Flames","Coroner","Opeth"],""],[2012,["Megadeth","Guns N' Roses","Ozzy Osbourne","King Diamond","Machine Head","Lamb of God"],""],[2013,["Def Leppard","Kiss","Volbeat","Avantasia","Korn","Ghost"],""],[2014,["Sabaton","Aerosmith","Black Sabbath","Trivium","Avenged Sevenfold"],""],[2015,["Judas Priest","Scorpions","Korn","Slipknot","Marilyn Manson","Nightwish"],""],[2016,["Rammstein","Twisted Sister","Black Sabbath","The Offspring","Korn","King Diamond"],""],[2017,["Rob Zombie","Aerosmith","Linkin Park","In Flames","Kreator","Slayer"],""],[2018,["Judas Priest","Avenged Sevenfold","Nightwish","A Perfect Circle","Parkway Drive","Marilyn Manson"],""],[2019,["Sabaton","Kiss","Tool","Gojira","Architects","Slayer"],""],[2022,["Deftones","Ghost","Gojira","Volbeat","Airbourne","Running Wild","Scorpions","Nine Inch Nails","Guns N' Roses","Metallica","Wardruna","Megadeth","Blind Guardian","Sabaton"],""],[2023,["Kiss","Mötley Crüe","Carpenter Brut","Slipknot","Parkway Drive","Sum 41","Within Temptation","Pantera"],""],[2024,["Avenged Sevenfold","Machine Head","Metallica","Foo Fighters"],""],[2025,["Korn","Muse","Scorpions","Linkin Park"],""],[2026,["Bring Me the Horizon","Iron Maiden","Limp Bizkit","The Offspring"],""]],"src":["https://blabbermouth.net/news/184-bands-announced-for-2025-edition-of-frances-hellfest-including-headliners-linkin-park-scorpions-korn-and-muse","https://everybodywiki.com/Liste_des_programmations_du_Hellfest","https://metalinjection.net/tour-dates/hellfest-announces-all-183-bands-playing-2026-iteration"]},{"id":"loudpark","n":"LOUD PARK","cc":"JP","side":"j","ed":[[2006,["Megadeth","Slayer"],""],[2007,["Heaven & Hell","Marilyn Manson"],""],[2008,["Slipknot","Mötley Crüe"],""],[2009,["Judas Priest","Slayer"],""],[2010,["Korn","Ozzy Osbourne"],""],[2011,["Limp Bizkit"],""],[2012,["Slayer"],""],[2013,["Stone Temple Pilots with Chester Bennington","Yngwie J. Malmsteen"],""],[2014,["Arch Enemy","Dream Theater"],""],[2015,["Slayer","Megadeth"],""],[2016,["Scorpions","Whitesnake"],""],[2017,["Slayer","Michael Schenker Fest"],""],[2023,["Pantera"],""],[2025,["Parkway Drive"],""]],"src":["https://www.weblio.jp/content/LOUDPARK"]},{"id":"knotfest_jp","n":"Knotfest Japan","cc":"JP","side":"j","ed":[[2014,["Slipknot"],""],[2016,["Slipknot"],""],[2023,["Slipknot"],""]],"src":["https://blabbermouth.net/news/slipknot-announces-this-years-edition-of-knotfest-japan","https://en.wikipedia.org/wiki/Knotfest","https://jrocknews.com/2023/01/knotfest-japan-2023.html"]},{"id":"download_jp","n":"Download Japan","cc":"JP","side":"j","ed":[[2019,["Judas Priest"],""],[2022,["Dream Theater"],""]],"src":["https://antimusic.com/news/19/March/26Judas_Priest_Perform_British_Steel_Rarity_At_Festival.shtml","https://www.thefirsttimes.jp/news/0000140175/"]},{"id":"ozzfest_jp","n":"Ozzfest Japan","cc":"JP","side":"j","ed":[[2013,["Slipknot","Black Sabbath"],""],[2015,["Korn","Ozzy Osbourne"],""]],"src":["https://natalie.mu/music/news/88717","https://www.billboard-japan.com/d_news/detail/26797/2"]}],"formed":{"Saxon":1975,"Blind Guardian":1984,"Doro":1989,"Fates Warning":1982,"Skyclad":1990,"Gamma Ray":1989,"D:A:D":1982,"Tiamat":1987,"Pretty Maids":1981,"Morgoth":1987,"Böhse Onkelz":1980,"Kreator":1982,"The Exploited":1978,"Motörhead":1975,"Rage":1984,"Sodom":1982,"Tank":1980,"Overkill":1980,"Savatage":1979,"Iced Earth":1984,"JBO":1989,"Thin Lizzy":1969,"Venom":1978,"Stratovarius":1984,"W.A.S.P.":1982,"HammerFall":1993,"Dimmu Borgir":1993,"Helloween":1984,"Bruce Dickinson":1990,"Slayer":1981,"Twisted Sister":1972,"Running Wild":1976,"Warlock":1982,"Accept":1976,"Nightwish":1996,"Machine Head":1991,"Apocalyptica":1993,"Whitesnake":1978,"Scorpions":1965,"Ministry":1981,"In Flames":1990,"Immortal":1990,"Type O Negative":1989,"Iron Maiden":1975,"Avantasia":1999,"At the Gates":1990,"Children of Bodom":1993,"Gorgoroth":1992,"Heaven & Hell":2006,"Mötley Crüe":1981,"Alice Cooper":1975,"Grave Digger":1980,"Ozzy Osbourne":1980,"Judas Priest":1969,"Airbourne":2001,"Volbeat":2001,"Rammstein":1994,"Deep Purple":1968,"Megadeth":1983,"King Diamond":1985,"Rob Zombie":1996,"Trans-Siberian Orchestra":1996,"Sabaton":1999,"Testament":1983,"Amon Amarth":1992,"Marilyn Manson":1989,"Ghost":2006,"Danzig":1987,"Demons & Wizards":1998,"Powerwolf":2004,"Parkway Drive":2003,"Slipknot":1995,"Mercyful Fate":1981,"In Extremo":1995,"Arch Enemy":1995,"Heaven Shall Burn":1995,"Wardruna":2003,"Korn":1993,"Gene Simmons":1978,"Architects":2004,"Guns N' Roses":1985,"Saltatio Mortis":2000,"Gojira":1996,"Papa Roach":1993,"Def Leppard":1977,"Rainbow":1975,"AC/DC":1973,"Status Quo":1962,"ZZ Top":1969,"Bon Jovi":1983,"Aerosmith":1970,"Metallica":1981,"Kiss":1973,"Audioslave":2001,"Linkin Park":1996,"Feeder":1994,"Black Sabbath":1968,"System of a Down":1994,"Tool":1990,"My Chemical Romance":2001,"The Offspring":1984,"Lostprophets":1997,"Faith No More":1979,"Rage Against the Machine":1991,"The Prodigy":1990,"Avenged Sevenfold":1999,"Muse":1994,"Biffy Clyro":1995,"Bring Me the Horizon":2004,"Queens of the Stone Age":1996,"Fall Out Boy":2001,"Green Day":1987,"Sleep Token":2016,"Limp Bizkit":1994,"Dead to Fall":1999,"Dead Kennedys":1978,"Emperor":1991,"Cavalera Conspiracy":2007,"Carcass":1985,"Morbid Angel":1983,"Manowar":1980,"Saint Vitus":1978,"Killing Joke":1979,"Hatebreed":1994,"Fear Factory":1989,"Biohazard":1987,"Coroner":1983,"Opeth":1990,"Lamb of God":1994,"Trivium":1999,"A Perfect Circle":1999,"Deftones":1988,"Nine Inch Nails":1988,"Carpenter Brut":2012,"Sum 41":1996,"Within Temptation":1996,"Pantera":1981,"Foo Fighters":1994,"Stone Temple Pilots with Chester Bennington":2013,"Yngwie J. Malmsteen":1984,"Dream Theater":1985,"Michael Schenker Fest":2016}};
+function renderFest() {
+  const box = $("#festBox"); if (!box || !FEST) return; box.replaceChildren();
+  $("#festH").textContent = T("フェスのトリで見る世代交代", "Festival headliners and the generation gap");
+  $("#festLede").textContent = T("海外の大型フェスと日本のフェスで、トリ（ヘッドライナー）を務めたバンドの結成年を比べます。新しい世代のバンドがトリに立つまでに、海外と日本でどれだけ時間差があるかが見えてきます。", "Comparing the year each headliner was formed, at the big European festivals and in Japan, shows how long it takes a new generation to reach the top of the bill in each place.");
+  // new projects and solo careers of established musicians would read as "young" bands, so they stay out of the counts
+  const VET = new Set(["Heaven & Hell", "Audioslave", "Cavalera Conspiracy", "Demons & Wizards", "Michael Schenker Fest", "Stone Temple Pilots with Chester Bennington", "Bruce Dickinson", "Gene Simmons", "Alice Cooper", "Doro", "Ozzy Osbourne", "Rob Zombie"]);
+  const fy = n => VET.has(n) ? null : FEST.formed[n] || null;
+  const link = n => { const b = bandByName[n]; if (b) { const a = el("a", "fest-band", n); a.href = "#b-" + bslug(b.n); return a; } return el("span", "fest-band", n); };
+  // 1) milestones: the first time a band formed in the 1990s / 2000s headlined
+  const firstOf = (f, lo) => { for (const [y, hs] of f.ed) { const h = hs.filter(n => fy(n) >= lo); if (h.length) return [y, h]; } return null; };
+  const ms = el("div", "fest-ms");
+  ms.append(el("h3", null, T("新しい世代が初めてトリに立った年", "When a newer generation first headlined")));
+  const tb = el("div", "fest-table");
+  const hdr = el("div", "fest-row fest-hdr"); hdr.append(el("span", null, T("フェス", "Festival")), el("span", null, T("2000年以降に結成したバンドが初めてトリ", "First headliner formed in 2000 or later")), el("span", null, T("直近5回のトリの結成年（中央値）", "Median formation year, last 5 editions"))); tb.append(hdr);
+  const cell = r => { const c = el("span", "fest-cell"); if (!r) { c.append(el("small", "fest-none", T("まだなし", "Not yet"))); return c; } c.append(el("b", null, String(r[0]))); r[1].forEach(n => { c.append(" ", link(n), el("small", null, `（${fy(n)}${T("年結成", "")}）`)); }); return c; };
+  const med = f => { const v = f.ed.slice(-5).flatMap(([, hs]) => hs.map(fy)).filter(Boolean).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
+  const medCell = f => { const c = el("span", "fest-cell"), m = med(f), eds = f.ed.slice(-5); c.append(el("b", null, m ? T(`${m}年`, String(m)) : "—"), el("small", null, T(`（${eds[0][0]}〜${eds[eds.length - 1][0]}の${eds.length}回）`, ` (${eds.length} editions, ${eds[0][0]}–${eds[eds.length - 1][0]})`))); return c; };
+  FEST.fests.forEach(f => { const r = el("div", "fest-row fest-" + f.side); r.append(el("span", "fest-name", flagEmoji(f.cc) + " " + f.n), cell(firstOf(f, 2000)), medCell(f)); tb.append(r); });
+  ms.append(tb, el("p", "fest-note", T("「結成年」はバンドが結成された年（改名前を含む）。トリが複数いる年は、その誰か1組でも当てはまれば数えています。中央値の数字が大きいほど、最近のトリに若い世代が多いことを表します。", "\"Formed\" is the year the band started, including under an earlier name. In years with several headliners, one is enough to count. A later median means younger bands on top of the bill recently.")));
+  box.append(ms);
+  // 2) chart: every headliner as a dot, festival year (x) vs formation year (y)
+  const pts = []; FEST.fests.forEach(f => f.ed.forEach(([y, hs]) => hs.forEach(n => { const v = fy(n); if (v) pts.push({ x: y, y: v, n, side: f.side, f: f.n }); })));
+  const X0 = 1980, X1 = 2026, Y0 = 1960, Y1 = 2020, W = 420, H = 380, L = 46, R = 10, Tp = 14, B = 30;
+  const sx = x => L + (x - X0) / (X1 - X0) * (W - L - R), sy = y => Tp + (Y1 - y) / (Y1 - Y0) * (H - Tp - B);
+  const NS = "http://www.w3.org/2000/svg", mk = (t, at) => { const e = document.createElementNS(NS, t); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, class: "fest-chart", role: "img", "aria-label": T("フェスの年と、トリのバンドの結成年の散布図", "Scatter of festival year against the headliners' formation year") });
+  for (let y = Y0; y <= Y1; y += 10) { svg.append(mk("line", { x1: L, x2: W - R, y1: sy(y), y2: sy(y), class: "fc-grid" })); const t = mk("text", { x: L - 6, y: sy(y) + 4, class: "fc-ax", "text-anchor": "end" }); t.textContent = y; svg.append(t); }
+  for (let x = 1980; x <= 2020; x += 10) { const t = mk("text", { x: sx(x), y: H - 10, class: "fc-ax", "text-anchor": "middle" }); t.textContent = x; svg.append(t); }
+  // a moving median per side shows the trend under the dots
+  ["o", "j"].forEach(side => {
+    const P = pts.filter(p => p.side === side), d = [];
+    for (let x = X0; x <= X1; x++) { const w = P.filter(p => Math.abs(p.x - x) <= 2).map(p => p.y).sort((a, b) => a - b); if (w.length >= 2) d.push([x, w[Math.floor(w.length / 2)]]); }
+    if (d.length > 1) svg.append(mk("polyline", { points: d.map(([x, y]) => `${sx(x)},${sy(y)}`).join(" "), class: "fc-line fc-" + side }));
+  });
+  pts.forEach(p => { const c = mk("circle", { cx: sx(p.x) + (p.side === "j" ? 2 : -2), cy: sy(p.y), r: 4.5, class: "fc-dot fc-" + p.side }); const t = mk("title", {}); t.textContent = `${p.x} ${p.f}: ${p.n}（${p.y}${T("年結成", "")}）`; c.append(t); svg.append(c); });
+  const lg = el("div", "fest-legend"); lg.append(el("span", "fl-o", T("海外（Wacken・Download・Hellfest）", "Abroad (Wacken, Download, Hellfest)")), el("span", "fl-j", T("日本（LOUD PARK・Knotfest・Download・Ozzfest）", "Japan (LOUD PARK, Knotfest, Download, Ozzfest)")));
+  const ch = el("div", "fest-chartbox"); ch.append(el("h3", null, T("トリのバンドは、いつ結成された？", "When were the headliners formed?")), lg, svg, el("p", "fest-note", T("点が1組のトリ。横軸がフェスの年、縦軸がそのバンドの結成年。線は前後2年の中央値です。点が右上に行くほど、新しい世代がトリを務めています。", "Each dot is one headliner: festival year across, formation year up. Lines are a running median over ±2 years. Dots toward the top right mean a newer generation on top of the bill.")));
+  box.append(ch);
+  // 3) every edition, festival by festival
+  const all = el("div", "fest-all"); all.append(el("h3", null, T("フェス別・歴代のトリ", "Every headliner, by festival")));
+  FEST.fests.forEach(f => {
+    const det = el("details", "fest-det"), sm = el("summary", null, `${flagEmoji(f.cc)} ${f.n}（${f.ed[0][0]}–${f.ed[f.ed.length - 1][0]}）`), ul = el("ul", "fest-list");
+    f.ed.slice().reverse().forEach(([y, hs, lab]) => { const li = el("li"); li.append(el("b", null, String(y)), lab ? el("small", "fest-lab", lab) : ""); const span = el("span", "fest-hs"); hs.forEach((n, i) => { if (i) span.append("、"); span.append(link(n)); if (fy(n)) span.append(el("small", null, `（${fy(n)}）`)); else if (VET.has(n)) span.append(el("small", null, T("（ベテランのユニット／ソロ）", " (veterans' project / solo)"))); }); li.append(span); ul.append(li); });
+    const src = el("p", "psrc", T("出典：", "Sources: ")); f.src.forEach((u, k) => { if (k) src.append("、"); src.append(ext(el("a", null, (u.match(/\/\/([^/]+)/) || [, "link"])[1] + " ↗"), u)); });
+    det.append(sm, ul, src); all.append(det);
+  });
+  all.append(el("p", "fest-note", T("トリの決め方は出典によって違います。Wackenはウィキペディアの「Headliners」欄（上位の数組）、DownloadとHellfestは各日のメイン・ステージの最上段、日本のフェスは各日の大トリ（出典の記載から判断）です。確かめられなかった年は載せていません。Heaven & HellやAudioslaveのような、すでに活躍していた音楽家の新ユニットやソロは、結成年だけ見ると若い世代に見えてしまうため、集計とグラフから外しています。", "Sources define headliners differently: Wacken uses Wikipedia's \"Headliners\" column (several top acts), Download and Hellfest the top of each day's main stage, Japanese festivals each day's closing act as the sources describe it. Years that could not be confirmed are left out. New projects and solo careers of established musicians, such as Heaven & Hell or Audioslave, would look like young bands by formation year, so they are left out of the counts and the chart.")));
+  box.append(all);
+  // 4) who might headline next: younger bands in this guide
+  const nx = el("div", "fest-next"); nx.append(el("h3", null, T("次のトリ候補？ 2008年以降に結成された、このガイドのバンド", "Next headliners? Bands in this guide formed in 2008 or later")));
+  const heads = new Set(); FEST.fests.forEach(f => f.ed.forEach(([, hs]) => hs.forEach(n => heads.add(n))));
+  const cand = BAND_DB.filter(b => b.y >= 2008 && !heads.has(b.n)).sort((a, b) => a.y - b.y || a.n.localeCompare(b.n));
+  const chips = el("div", "chips fest-cands"); cand.forEach(b => { const a = el("a", "chip", `${flagEmoji(b.cc)} ${b.n}（${b.y}）`); a.href = "#b-" + bslug(b.n); chips.append(a); });
+  nx.append(chips, el("p", "fest-note", T("まだどのフェスでもトリを務めていないバンドです。押すとバンド辞典へ移ります。", "None of these has headlined the festivals above yet. Tap one to open the band encyclopedia.")));
+  box.append(nx);
+}
 function renderBands() {
   const box = $("#bandBox"); if (!box) return; box.replaceChildren();
   $("#bandH").textContent = T("バンド辞典", "Band Encyclopedia");
@@ -5275,7 +5370,7 @@ const TAB_OF = { ask: 2, recOut: 2, everyday: 1, quizBox: 0 };
 let VIEW = "hub";
 // heavy lists are built the first time their page opens, not at start-up
 const LAZY_DONE = {};
-const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands });
+const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands, fest: renderFest });
 function ensureRendered(id) { const f = LAZY_FN()[id]; if (!f || LAZY_DONE[id]) return; LAZY_DONE[id] = true; try { f(); } catch (e) { console.warn("render failed", id, e); } }
 function lazyRenderAll() { Object.keys(LAZY_FN()).forEach(id => { if (LAZY_DONE[id]) { try { LAZY_FN()[id](); } catch (e) {} } else if (typeof VIEW !== "undefined" && VIEW === id) ensureRendered(id); }); }
 function showView(id, fromPop) {
