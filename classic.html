@@ -5174,7 +5174,7 @@ function renderReads() {
 }
 /* ---------- columns: shared prose renderer ---------- */
 // official YouTube videos for column songs: {"artist|song": id}; nothing loads from YouTube until the viewer taps
-const COL_YT = {};
+const COL_YT = {"SiM|The Rumbling":"OBqw818mQ1E","SiM|UNDER THE TREE":"IPX-L2F78fU"};
 function ytEmbed(id, label) {
   const w = el("div", "yt-wrap"), b = el("button", "yt-btn"); b.type = "button";
   b.append(el("span", "yt-ic", "▶"), el("span", null, T("ここで再生", "Play here")), el("small", null, label || ""));
