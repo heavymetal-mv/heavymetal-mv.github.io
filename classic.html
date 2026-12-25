@@ -1036,6 +1036,11 @@ html.v2 #bands .play-on{display:none}
 .ln-a,.ln-g{font-size:.68rem;color:#a9a397;line-height:1.3;overflow-wrap:anywhere}
 .ln-f{font-size:.66rem;color:#8d877c}
 .alb-formed{font-size:.8rem;color:#a9a397}
+.yt-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#2a1a10,#121110);border:1px solid #3a3530}
+.yt-wrap.on{border-color:transparent;background:#000}.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-btn{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:#ece6dc;font-size:.92rem;text-align:center;padding:12px}
+.yt-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#ff6a13;color:#fff;font-size:1.3rem;box-shadow:0 6px 20px rgba(255,106,19,.35)}.yt-btn small{color:#a9a397;font-size:.76rem}
+.yt-btn:focus-visible{outline:2px solid #ff8a3d;outline-offset:-4px}
 .col-essay{display:grid;gap:12px;font-size:.95rem;line-height:1.9;color:#e4ded3}.col-essay p{margin:0}.col-essay h3{margin:10px 0 0;font-size:1.05rem;color:#ffb27a}
 .col-play{color:#ffcf9e;text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px;white-space:normal}.col-in{color:#9fd0ff}
 .reads{display:grid;gap:10px}.read-card{display:grid;gap:4px;text-align:left;width:100%;font:inherit;color:#ece6dc;padding:14px;border-radius:12px;border:1px solid #3a3530;background:#1b1a18;cursor:pointer}.read-card b{font-size:1.02rem}.read-card span{font-size:.8rem;color:#a9a397;line-height:1.5}.read-card .read-k{font-size:.68rem;color:#ffb27a;letter-spacing:.08em}
@@ -5168,11 +5173,21 @@ function renderReads() {
   READS.forEach(r => { const c = el("button", "read-card"); c.type = "button"; c.append(el("span", "read-k", T(...r.k)), el("b", null, T(...r.t)), el("span", null, T(...r.d))); c.addEventListener("click", () => { track("reads/" + r.id); showView(r.id); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(c); });
 }
 /* ---------- columns: shared prose renderer ---------- */
+// official YouTube videos for column songs: {"artist|song": id}; nothing loads from YouTube until the viewer taps
+const COL_YT = {};
+function ytEmbed(id, label) {
+  const w = el("div", "yt-wrap"), b = el("button", "yt-btn"); b.type = "button";
+  b.append(el("span", "yt-ic", "▶"), el("span", null, T("ここで再生", "Play here")), el("small", null, label || ""));
+  b.addEventListener("click", () => { track("play/embed"); const f = document.createElement("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = label || "YouTube"; f.loading = "lazy"; w.classList.add("on"); w.replaceChildren(f); });
+  w.append(b); return w;
+}
+
 // paragraphs may contain [[artist|song]] (inline listen link) and [[#b-slug|text]] (in-site link)
 function colProse(box, paras) {
   const art = el("article", "col-essay");
   paras.forEach(p => {
     if (p.startsWith("## ")) { art.append(el("h3", null, p.slice(3))); return; }
+    const ym = p.match(/^\[\[yt:([^|\]]+)\|([^\]]+)\]\]$/); if (ym) { const id = COL_YT[ym[1] + "|" + ym[2]]; if (id) art.append(ytEmbed(id, `${ym[1]}「${ym[2]}」`)); return; }
     const para = el("p");
     p.split(/(\[\[[^\]]+\]\])/).forEach(seg => {
       const m = seg.match(/^\[\[([^|\]]+)\|([^\]]+)\]\]$/);
@@ -5206,12 +5221,15 @@ const COL_ESSAY_TEE_EN = [
 const COL_ESSAY_TV = [
   "メタルを「聴いたことがない」と思っている人でも、実はもう耳にしていることが多い。入口はたいてい、アニメの主題歌やCM、スポーツ中継だ。",
   "## アニメの主題歌は、いちばん身近な入口",
+  "[[yt:SiM|The Rumbling]]",
   "『進撃の巨人』The Final Season Part 2のオープニング[[SiM|The Rumbling]]は、2022年1月からNHK総合で流れた。SiMは翌年の完結編（前編）でも[[SiM|UNDER THE TREE]]を担当している。",
   "マキシマム ザ ホルモンは、2006年に『DEATH NOTE』第2期のオープニング[[マキシマム ザ ホルモン|What's up, people?!]]を手がけ、2022年には『チェンソーマン』第3話のエンディング[[マキシマム ザ ホルモン|刃渡り2億センチ]]も担当した。",
   "ほかにも、BAND-MAIDは2024年から2025年にかけて『グレンダイザーU』『全修。』『ロックは淑女の嗜みでして』『桃源暗鬼』と主題歌が続いた。coldrainは『炎炎ノ消防隊』、Fear, and Loathing in Las Vegasは『寄生獣 セイの格率』や『バキ』のオープニングを担当している。アニメから入った人にとって、メタルはもう「知らない音楽」ではない。",
   "## 「甲賀忍法帖」は、アニメからCMへ",
+  "[[yt:陰陽座|甲賀忍法帖]]",
   "陰陽座の[[陰陽座|甲賀忍法帖]]は、2005年のアニメ『バジリスク 〜甲賀忍法帖〜』のオープニングだ。同じアニメのパチスロでも流れたことで知られ、のちに日清カップヌードルのCM「カプヌの具紹介タイム」篇では替え歌として使われた。2018年の続編『バジリスク 〜桜花忍法帖〜』でも、陰陽座が[[陰陽座|桜花忍法帖]]でオープニングを担当している。",
   "## CMとテレビで流れたメタル",
+  "[[yt:X JAPAN|紅]]",
   "X JAPANの[[X JAPAN|紅]]は、2026年に中古車情報サービス「カーセンサー」のCMで使われた。マキシマム ザ ホルモンの[[マキシマム ザ ホルモン|ハングリー・プライド]]は、2023年の日清食品「カレーメシ」のCMに起用されている。",
   "## スポーツとプロレス",
   "プロレスラー蝶野正洋の入場曲として知られるのが、デンマークのROYAL HUNTの曲だ。関西テレビの『プロ野球中継2021』では、Fear, and Loathing in Las Vegasの[[Fear, and Loathing in Las Vegas|One Shot, One Mind]]がテーマ曲になった。",
@@ -5245,6 +5263,7 @@ function renderCol() {
     const pl = play(el("a", "btn forge small"), `${ar} ${so}`); pl.textContent = T("▶ 聴く", "▶ Listen"); pl.addEventListener("click", () => track("play/col")); acts.append(pl);
     const b = bandOf(ar); if (b) { const a = el("a", "btn steel small", T("バンド辞典で見る", "Band encyclopedia")); a.href = "#b-" + bslug(b.n); acts.append(a); }
     acts.append(ext(el("a", "col-src", T("出典 ↗", "Source ↗")), src));
+    const yid = COL_YT[ar + "|" + so]; if (yid) body.append(ytEmbed(yid, `${ar}「${so}」`));
     body.append(acts); d.append(sm, body); return d;
   };
   // three songs most people in Japan are likely to know, first
