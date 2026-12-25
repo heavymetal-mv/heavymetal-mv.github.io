@@ -3,12 +3,12 @@
 <head><script>window.UI_V2=false</script><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ヘヴィメタルの名盤ガイド｜Heavy Metal Multiverse</title>
-<meta name="description" content="知るほど、聴きたくなる。メタルの名盤1,000枚超を、出典つきの解説と「どこから来て、どこへつながるか」の系譜つきで。読んだその場で聴けます。">
+<title>ヘヴィメタルのディスクガイド｜Heavy Metal Multiverse</title>
+<meta name="description" content="知るほど、聴きたくなる。メタルのアルバム1,000枚超（うち名盤100）を、出典つきの解説と「どこから来て、どこへつながるか」の系譜つきで。読んだその場で聴けます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heavy Metal Multiverse">
-<meta property="og:title" content="ヘヴィメタルの名盤ガイド">
-<meta property="og:description" content="知るほど、聴きたくなる。メタルの名盤1,000枚超を、出典つきの解説と「どこから来て、どこへつながるか」の系譜つきで。読んだその場で聴けます。">
+<meta property="og:title" content="ヘヴィメタルのディスクガイド">
+<meta property="og:description" content="知るほど、聴きたくなる。メタルのアルバム1,000枚超（うち名盤100）を、出典つきの解説と「どこから来て、どこへつながるか」の系譜つきで。読んだその場で聴けます。">
 <meta property="og:url" content="https://heavymetal-mv.github.io/">
 <link rel="canonical" href="https://heavymetal-mv.github.io/">
 <meta property="og:image" content="https://heavymetal-mv.github.io/icon-512.png">
@@ -989,6 +989,7 @@ html.v2 #bands .play-on{display:none}
 .alb-fams{margin-bottom:8px;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .alb-fams::-webkit-scrollbar{display:none}
 .alb-fams .chip{flex:none;white-space:nowrap}
+.alb-def{margin:2px 0 6px;font-size:.74rem;line-height:1.6;color:#a9a397}
 .alb-tierrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:nowrap;margin:8px 0 4px}
 .alb-tierrow .seg{flex:none}
 .seg{display:inline-flex;border:1px solid #333;border-radius:20px;overflow:hidden}
@@ -1138,7 +1139,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
     <a href="#quiz">Find<span>見つける</span></a>
     <a href="#history">I–VI<span>歴史</span></a>
     <a href="#tree">Tree<span>系統樹</span></a>
-    <a href="#albums">Albums<span>名盤</span></a>
+    <a href="#albums">Albums<span>アルバム</span></a>
     <a href="#dict">Dict<span>辞典</span></a>
     <a href="#mine">Mine<span>私の沼</span></a>
   </div>
@@ -1569,7 +1570,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
   <section id="albums">
     <div class="sec-head">
       <p class="eyebrow">Albums</p>
-      <h2 class="chromed" id="albumH">名盤</h2>
+      <h2 class="chromed" id="albumH">ディスクガイド</h2>
       <p class="lede" id="albumLede"></p>
     </div>
     <div class="plate alb-box" id="albumBox"></div>
@@ -4723,7 +4724,7 @@ function openAlbum(slug) {
   const sh = albSheetEl(), body = sh.querySelector(".tsheet-body");
   if (albStack[albStack.length - 1] !== slug) albStack.push(slug);
   body.replaceChildren(albDetail(a)); body.scrollTop = 0;
-  const t = sh.querySelector(".tsheet-t"); t.replaceChildren(); const b = el("b"); b.append(gIcon(a[4]), T("名盤", "Album")); t.append(b);
+  const t = sh.querySelector(".tsheet-t"); t.replaceChildren(); const b = el("b"); b.append(gIcon(a[4]), T("アルバム", "Albums")); t.append(b);
   const back = sh.querySelector(".asheet-back"); back.hidden = albStack.length < 2; back.textContent = T("← 前の盤", "← Back");
   sh.querySelector(".tsheet-x:not(.asheet-back)").textContent = T("✕ 閉じる", "✕ Close");
   if (sh.hidden) { sh.hidden = false; document.documentElement.classList.add("sheet-open"); }
@@ -4768,7 +4769,7 @@ function albTile(a) {
 }
 function renderAlbums() {
   const box = $("#albumBox"); if (!box) return; box.replaceChildren();
-  $("#albumH").textContent = T(`名盤${ALBUMS.length}`, `${ALBUMS.length} Essential Albums`);
+  $("#albumH").textContent = T(`ディスクガイド ${ALBUMS.length}枚`, `Disc guide: ${ALBUMS.length} albums`);
   $("#albumLede").textContent = T(`1969年から2020年代まで、まず聴いてほしい${ALBUMS.length}枚（追加中）。カードを押すと解説が開きます。解説はこのサイト独自のもので、評価の記録には出典を付けています。`, `From 1969 to the 2020s, ${ALBUMS.length} albums to hear first (still growing). Tap a card for the notes. The notes are this site's own; recorded accolades come with sources.`);
   const st = { q: "", era: "all", g: "all", jp: false, rs: false, unheard: false, abroad: false, hidden: false, fam: "all", tier: "ess", sort: "year" };
   const tools = el("div", "alb-tools");
@@ -4777,8 +4778,10 @@ function renderAlbums() {
   [["all", T("すべてのジャンル", "All genres"), "All genres"], ...FAMILIES].forEach(([k, j, e]) => { const b = el("button", "chip" + (k === "all" ? " on" : ""), k === "all" ? j : T(j, e)); b.type = "button"; b.dataset.f = k;
     b.addEventListener("click", () => { track("albums/family/" + k); st.fam = k; st.g = "all"; gs.value = "all"; fams.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); b.scrollIntoView({ inline: "nearest", block: "nearest" }); }); fams.append(b); });
   // starter 100 or everything
+  // what "名盤100" means in this guide (shown while the 100 are selected)
+  const def = el("p", "alb-def", T("名盤100：Rolling Stone誌「史上最高のメタル・アルバム100」（2017年）から73枚と、そのリストにない日本のバンドや基本の名盤27枚を合わせた、このガイドの名盤です。「すべて」には、ジャンルを深く聴くための約1,000枚が入っています。", "The 100: 73 albums from Rolling Stone's \"100 Greatest Metal Albums\" (2017) plus 27 cornerstones the list leaves out, including Japanese bands. \"All\" adds about 1,000 albums for going deeper into each genre."));
   const tier = el("div", "seg alb-tier"), tEss = el("button", "on"), tAll = el("button"); tEss.type = tAll.type = "button";
-  const paintTier = () => { tEss.classList.toggle("on", st.tier === "ess"); tAll.classList.toggle("on", st.tier === "all"); tEss.textContent = T("★ 入門の100枚", "★ Starter 100"); tAll.textContent = T(`すべて ${ALBUMS.length}`, `All ${ALBUMS.length}`); };
+  const paintTier = () => { tEss.classList.toggle("on", st.tier === "ess"); tAll.classList.toggle("on", st.tier === "all"); tEss.textContent = T("★ 名盤100", "★ The 100"); tAll.textContent = T(`すべて ${ALBUMS.length}`, `All ${ALBUMS.length}`); def.hidden = st.tier !== "ess"; };
   tEss.addEventListener("click", () => { track("albums/tier/ess"); st.tier = "ess"; paintTier(); draw(); }); tAll.addEventListener("click", () => { track("albums/tier/all"); st.tier = "all"; paintTier(); draw(); }); tier.append(tEss, tAll); paintTier();
   // sort order
   const so = el("select", "alb-sort"); so.setAttribute("aria-label", T("並び順", "Sort"));
@@ -4877,10 +4880,10 @@ function renderAlbums() {
     const nh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 0, y0 = box.getBoundingClientRect().top + scrollY - nh;
     if (scrollY > y0) window.scrollTo({ top: y0, behavior: "instant" });
     if (!rows.length) grid.append(el("p", "disclaimer", T("条件に合うアルバムはありません。", "No albums match.")));
-    allH.textContent = (st.tier === "ess" && !st.q ? T("★ 入門の100枚", "★ Starter 100") : T("すべての名盤", "All albums")) + T(`（${rows.length}枚・${so.options[so.selectedIndex].text}）`, ` (${rows.length}, ${so.options[so.selectedIndex].text})`);
+    allH.textContent = (st.tier === "ess" && !st.q ? T("★ 入門の100枚", "★ Starter 100") : T("すべてのアルバム", "All albums")) + T(`（${rows.length}枚・${so.options[so.selectedIndex].text}）`, ` (${rows.length}, ${so.options[so.selectedIndex].text})`);
   };
   const allH = el("h3", "alb-allh", T("年代順にすべて", "Everything, by year"));
-  box.append(srow, shelves, tools, tierRow, allH, grid, sentinel, el("p", "disclaimer", T("「Wikipediaで調べる」は検索結果を開きます。Rolling Stoneの順位は2017年の「The 100 Greatest Metal Albums of All Time」に基づきます。名盤は今後も追加していきます。", "\"Look up on Wikipedia\" opens a search. Rolling Stone ranks are from its 2017 \"The 100 Greatest Metal Albums of All Time\". More albums will be added.")));
+  box.append(srow, shelves, tools, tierRow, def, allH, grid, sentinel, el("p", "disclaimer", T("「Wikipediaで調べる」は検索結果を開きます。Rolling Stoneの順位は2017年の「The 100 Greatest Metal Albums of All Time」に基づきます。名盤は今後も追加していきます。", "\"Look up on Wikipedia\" opens a search. Rolling Stone ranks are from its 2017 \"The 100 Greatest Metal Albums of All Time\". More albums will be added.")));
   draw();
 }
 
@@ -5006,7 +5009,7 @@ function globalSearch(q) {
   return out;
 }
 function searchBox(autofocus) {
-  const sb = el("div", "v2-search"), inp = el("input"); inp.type = "search"; inp.placeholder = T("名盤・バンド・人物を探す", "Search albums, bands, people"); inp.setAttribute("aria-label", inp.placeholder);
+  const sb = el("div", "v2-search"), inp = el("input"); inp.type = "search"; inp.placeholder = T("アルバム・バンド・人物を探す", "Search albums, bands, people"); inp.setAttribute("aria-label", inp.placeholder);
   const res = el("div", "v2-res");
   inp.addEventListener("input", () => { res.replaceChildren(); globalSearch(inp.value).forEach(([kj, ke, label, go]) => {
     const r = typeof go === "string" ? el("a", "v2-hit") : el("button", "v2-hit"); if (typeof go === "string") r.href = go; else { r.type = "button"; r.addEventListener("click", go); }
@@ -5075,14 +5078,14 @@ function openScene(id) {
   } else if (sc.pairs) { sc.pairs.forEach(([o, n]) => { const r = grid([o, n]); r.classList.add("scene-pair"); body.append(r); });
     body.append(el("h3", "scene-h", T(sc.thenJ, sc.thenE)), grid(sc.then)); }
   else body.append(grid(sc.a));
-  const more = el("button", "btn steel small", T("名盤ページで探す →", "Browse all albums →")); more.type = "button"; more.addEventListener("click", () => { closeModal(); openSec("albums"); });
-  const fr = el("div", "scene-foot"); fr.append(shareBtn(SITE_URL + "s/" + sc.id + ".html", T(sc.j, sc.e) + T("｜ヘヴィメタルの名盤ガイド", " | Heavy metal album guide")), more); body.append(fr);
+  const more = el("button", "btn steel small", T("アルバム一覧で探す →", "Browse all albums →")); more.type = "button"; more.addEventListener("click", () => { closeModal(); openSec("albums"); });
+  const fr = el("div", "scene-foot"); fr.append(shareBtn(SITE_URL + "s/" + sc.id + ".html", T(sc.j, sc.e) + T("｜ヘヴィメタルのディスクガイド", " | Heavy metal disc guide")), more); body.append(fr);
   setParam("s", sc.id);
 }
 function renderHomeV2(box) {
   const wrapX = $("#hubExtra"); if (wrapX) wrapX.remove();
   { const hd = el("div", "v2-title"); const gN = new Set(ALBUMS.map(a => a[4])).size;
-    hd.append(el("h1", null, T("ヘヴィメタルの名盤ガイド", "A guide to heavy metal's essential albums")),
+    hd.append(el("h1", null, T("ヘヴィメタルのディスクガイド", "A heavy metal disc guide")),
       el("p", "v2-tag", T("知るほど、聴きたくなる。", "The more you know, the more you want to hear.")));
     box.append(hd); }
   { const sc = storyOfWeek(), card = el("button", "v2-story"); card.type = "button";
@@ -5135,7 +5138,7 @@ function renderHomeV2(box) {
   // for you: albums in the genre the test picked
   if (done) { const g = compute().top[0].g, near = new Set([g.id, ...g.kids, ...g.par]); const fy = ALBUMS.filter(a => near.has(a[4]) && !HEARD[albKey(a)]).slice(0, 12);
     if (fy.length) box.append(shelfV2(T(`あなた向け：${gName(g)}の周辺`, `For you: around ${gName(g)}`), fy.map(albTile))); }
-  const extra = [shelfV2(T("新しく入った名盤", "Newly added albums"), ALBUMS.slice(-12).reverse().map(albTile), [T("すべて →", "All →"), () => openSec("albums")]),
+  const extra = [shelfV2(T("新しく入ったアルバム", "Newly added albums"), ALBUMS.slice(-12).reverse().map(albTile), [T("すべて →", "All →"), () => openSec("albums")]),
     shelfV2(T("隠れた名盤", "Hidden classics"), ALBUMS.filter(isHidden).slice(0, 12).map(albTile)),
     shelfV2(T("英米以外から", "Beyond the US and UK"), ALBUMS.filter(isAbroad).slice(-12).reverse().map(albTile))];
   // at most three shelves at first; the rest opens on request
@@ -5151,7 +5154,7 @@ function renderHomeV2(box) {
 }
 function drawTabbar() {
   const tb = document.querySelector(".tabbar"); if (!tb) return; tb.setAttribute("aria-label", T("メイン", "Main")); tb.replaceChildren();
-  [["hub", "compass", "ホーム", "Home"], ["history", "clock", "歴史", "History"], ["tree", "branch", "系統樹", "Tree"], ["albums", "vinyl", "名盤", "Albums"], ["dict", "book", "辞典", "Dictionary"]].forEach(([v, ic, j, e]) => {
+  [["hub", "compass", "ホーム", "Home"], ["history", "clock", "歴史", "History"], ["tree", "branch", "系統樹", "Tree"], ["albums", "vinyl", "アルバム", "Albums"], ["dict", "book", "辞典", "Dictionary"]].forEach(([v, ic, j, e]) => {
     const a = el("a"); a.href = "#" + v; a.dataset.v = v; a.append(icon(ic, "tb-ico"), el("span", null, T(j, e))); tb.append(a); });
   let cur = "hub"; try { cur = VIEW; } catch (e) {} tb.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.v === (["bands", "people", "glossary"].includes(cur) ? "dict" : String(cur).replace("-en", ""))));
 }
@@ -5276,7 +5279,7 @@ function renderCol3() {
   $("#col3H").textContent = T("ライブの楽しみ方は、ジャンルでこんなに違う", "Every genre has its own way to enjoy a show");
   $("#col3Lede").textContent = T("黙って聴くか、一緒に歌うか、頭を振るか。比べてみると、メタルのライブがどんな場所か見えてくる。", "Listen in silence, sing along, or headbang? Comparing genres shows what a metal show is like.");
   colProse(box, LANG === "en" ? COL_ESSAY_LIVE_EN : COL_ESSAY_LIVE);
-  const go = el("div", "col-acts"); const a = el("a", "btn forge small", T("名盤から1枚選ぶ →", "Pick an album →")); a.href = "#albums"; go.append(a); box.append(go);
+  const go = el("div", "col-acts"); const a = el("a", "btn forge small", T("名盤100から1枚選ぶ →", "Pick from the 100 →")); a.href = "#albums"; go.append(a); box.append(go);
   const src = el("p", "psrc", T("出典：", "Sources: ")); COL_LIVE_SRC.forEach((u, k) => { if (k) src.append("、"); src.append(ext(el("a", null, (u.match(/\/\/([^/]+)/) || [, "link"])[1].replace("www.", "") + " ↗"), u)); }); box.append(src);
 }
 /* ---------- column: metal you may have heard on TV ---------- */
@@ -5449,7 +5452,7 @@ function renderBands() {
       const ddH = el("dd", null, b.h ? T(...b.h) : T("読み込み中…", "Loading…")); dl.append(el("dt", null, T("歩み", "Story")), ddH);
       if (b.songs.length) { const dd = el("dd", "band-songs"); b.songs.slice(0, 1).forEach(sg => dd.append(play(el("a", "chip", "♪ " + sg), `${b.n} ${sg}`))); dl.append(el("dt", null, T("代表曲（押すと再生先で開く）", "Signature song (tap to play)")), dd); }
       const al = albumsOf(b.n);
-      if (al.length) { const dd = el("dd", "band-links"); dd.classList.add("cv-list"); al.forEach(a => { const l = el("a", "chip cv-chip"); l.href = "#a-" + bslug(a[0] + "-" + a[1]); l.dataset.cv = a[0] + "|" + a[1]; l.append(el("span", "cv-ph"), el("span", "cv-tx", `${a[2]}『${a[1]}』`)); miniCover(l); dd.append(l); }); dl.append(el("dt", null, T("名盤の解説を読む", "Read the album notes")), dd); }
+      if (al.length) { const dd = el("dd", "band-links"); dd.classList.add("cv-list"); al.forEach(a => { const l = el("a", "chip cv-chip"); l.href = "#a-" + bslug(a[0] + "-" + a[1]); l.dataset.cv = a[0] + "|" + a[1]; l.append(el("span", "cv-ph"), el("span", "cv-tx", `${a[2]}『${a[1]}』`)); miniCover(l); dd.append(l); }); dl.append(el("dt", null, T("アルバムの解説を読む", "Read the album notes")), dd); }
       const pp = (b.p || []).filter(id => pById[id]);
       if (pp.length) { const dd = el("dd", "band-links"); pp.forEach(id => { const x = pById[id], l = el("a", "chip", flagEmoji(x.cc) + " " + T(x.nj, x.ne)); l.href = "#p-" + id; dd.append(l); }); dl.append(el("dt", null, T("人物辞典", "Who's Who")), dd); }
       const src = el("p", "psrc"); const fillSrc = () => { src.replaceChildren(T("出典：", "Sources: ")); (b.src || []).forEach(([lab, url], k) => { if (k) src.append("、"); src.append(ext(el("a", null, lab + " ↗"), url)); }); }; if (b.src) fillSrc();
