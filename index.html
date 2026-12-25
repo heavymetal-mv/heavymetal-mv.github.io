@@ -96,6 +96,15 @@ h3{font-family:var(--f-disp);font-weight:900;font-size:1.12rem;line-height:1.45;
 .plate p,.plate dd,.plate li,.plate h3,.plate span,.plate label{text-shadow:0 1px 2px rgba(0,0,0,.75)}
 .hl-band{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--temper);text-underline-offset:3px}
 .hl-band:hover{color:var(--temper)}
+/* outbound play links: ▶ in front, ↗ after, so they never look like a link to an album page */
+a[data-q]::after,a.am-out::after{content:"\2197";display:inline-block;margin-left:.22em;font-size:.8em;opacity:.75;font-weight:400;text-decoration:none}
+a.hl-band[data-q]::before,a.chip[data-q]::before,a.start[data-q]::before,a.col-play::before{content:"\25B6";display:inline-block;margin-right:.3em;font-size:.68em;vertical-align:.08em;text-decoration:none}
+a.v2-song::after{content:none}
+.v2-play{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:.8rem}
+.alb-open{color:inherit;text-decoration:underline;text-decoration-color:var(--temper);text-underline-offset:3px;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.alb-open::after{content:" \203A";color:var(--temper);font-weight:700}
+.mini-play{margin-left:.5em;font-size:.82em;white-space:nowrap}
+.alb-cover{position:relative}.alb-cover .cv-badge{position:absolute;left:6px;bottom:6px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.75);color:#fff;font-size:.72rem;font-weight:700;line-height:1.3;pointer-events:none}
 .hl-genre{color:var(--forge);text-decoration:underline;text-decoration-style:dashed;text-decoration-color:rgba(255,106,19,.6);text-underline-offset:3px;cursor:pointer}
 .hl-genre:hover{color:#ffb37a}
 .weld{height:3px;border:0;margin:0;background:linear-gradient(90deg,transparent,var(--seam) 8%,var(--seam) 92%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.04)}
@@ -2628,7 +2637,7 @@ function renderPanel(g) {
   if (g.al) {
     const ul = el("ul", "albums");
     g.al.forEach(([y, t0, q], k) => { const t = LANG === "en" && ((GEN_EN[g.id] || {}).al || {})[k] || t0, li = el("li"), m = t0.match(/^(.*?)『(.+)』/);
-      const a = play(el("a", "hl-band", (m ? flag(m[1]) : "") + t), q || (m ? `${m[1]} ${m[2]} album` : t0));
+      const a = m ? albRef(m[1], m[2], flag(m[1]) + t, q || `${m[1]} ${m[2]} album`) : play(el("a", "hl-band", t), q || t0);
       li.append(el("span", "y", y), a); if (LADDER[g.id]) li.append(heardBtn(g.id + ":A" + k)); ul.append(li); });
     const w = el("div"); w.style.cssText = "display:grid;gap:6px"; w.append(el("p", "label", "Essential"), ul); w.firstChild.append(el("i", null, T("必聴盤", "must-hear albums"))); left.append(w); pEss = w;
   }
@@ -2918,7 +2927,7 @@ function renderResult(box) {
       const row = el("div", "runner"); row.style.alignItems = "baseline";
       const gb = el("button", null, gName(g)); gb.type = "button"; gb.addEventListener("click", () => selectGenre(g.id, true));
       const rec = el("span"); rec.style.cssText = "text-align:right;font-size:.9rem";
-      rec.append(play(el("a", "hl-band", m ? `${flag(m[1])}${m[1]}『${m[2]}』` : t), m ? `${m[1]} ${m[2]} album` : t), el("span", "match", ` ${y}`));
+      rec.append(m ? albRef(m[1], m[2], `${flag(m[1])}${m[1]}『${m[2]}』`, `${m[1]} ${m[2]} album`) : play(el("a", "hl-band", t), t), el("span", "match", ` ${y}`));
       row.classList.add("branch-row");
       row.append(gb, rec); box.append(row);
     });
@@ -4667,8 +4676,8 @@ function albDetail(a) {
   const cv = coverOf(a), svcSel = $("#svcSel"), svcName = svcSel ? svcSel.options[svcSel.selectedIndex].textContent : "";
   const other = play(el("a", "btn small" + (cv ? " steel" : ""), cv ? T(`${svcName}で聴く`, `Listen on ${svcName}`) : T("聴く", "Listen")), `${art} ${ttl} album`);
   if (cv && svcSel && svcSel.value !== "apple") {
-    const am = el("a", "btn small", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, other, hb);
-  } else if (cv) { const am = el("a", "btn small", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, hb); }
+    const am = el("a", "btn small am-out", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, other, hb);
+  } else if (cv) { const am = el("a", "btn small am-out", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, hb); }
   else acts.append(other, hb);
   acts.append(shareBtn(SITE_URL + "a/" + albSlug(a) + ".html", `${ttl} / ${art}（${yr}）`));
   const meta = el("div", "alb-meta");
@@ -4679,7 +4688,7 @@ function albDetail(a) {
   if (bk) { const bl = el("a", "alb-band", T(SOLO_P[art] ? "人物辞典で見る" : "バンド辞典で見る", SOLO_P[art] ? "See in Who's Who" : "See the band")); bl.href = bk; bl.addEventListener("click", () => closeAlbum(true)); meta.append(bl); }
   meta.append(ext(el("a", "alb-wiki", T("Wikipediaで調べる ↗", "Look up on Wikipedia ↗")), `https://${LANG === "en" ? "en" : "ja"}.wikipedia.org/w/index.php?search=${encodeURIComponent(art + " " + ttl)}`));
   if (cv) {
-    const row = el("div", "alb-cover-row"), fig = el("a", "alb-cover"); fig.href = cv.url; fig.target = "_blank"; fig.rel = "noopener"; fig.setAttribute("aria-label", T("Apple Musicで開く", "Open in Apple Music"));
+    const row = el("div", "alb-cover-row"), fig = el("a", "alb-cover"); fig.href = cv.url; fig.target = "_blank"; fig.rel = "noopener"; fig.setAttribute("aria-label", T("Apple Musicで開く", "Open in Apple Music")); fig.append(el("span", "cv-badge", T("▶ Apple Music ↗", "▶ Apple Music ↗")));
     const im = new Image(); im.src = cv.img.replace("600x600bb", "400x400bb"); im.alt = `${ttl} / ${art}`; im.referrerPolicy = "no-referrer"; im.onerror = () => fig.remove(); fig.append(im);
     const side = el("div", "alb-cover-side"); side.append(top, acts); row.append(fig, side);
     wrap.append(row); if (svcSel && svcSel.value !== "apple") wrap.append(svcNote(a)); wrap.append(desc, meta);
@@ -4765,6 +4774,13 @@ function applyCover(t, a) {
 }
 try { if (location.protocol.startsWith("http")) fetch("covers.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => { COVERS = j || {}; if (typeof UIV2 !== "undefined" && UIV2 && VIEW === "hub") renderHub(); document.querySelectorAll(".atile").forEach(t => { const a = albBySlug(t.dataset.s); if (a) applyCover(t, a); }); document.querySelectorAll(".cv-chip, .band-cv").forEach(miniCover); }).catch(() => {}); } catch (e) {}
 // one small card: year, title, flag + band, genre; tap opens the sheet
+// an album named in text: opens its notes when the guide has it, and a separate small ▶ link plays it
+function albRef(artist, title, label, q) {
+  const a = ALBUMS.find(x => x[0] === artist && x[1] === title), f = document.createDocumentFragment();
+  if (!a) { f.append(play(el("a", "hl-band", label), q)); return f; }
+  const o = el("button", "alb-open", label); o.type = "button"; o.addEventListener("click", () => openAlbum(albSlug(a)));
+  f.append(o, play(el("a", "hl-band mini-play", T("聴く", "Play")), q)); return f;
+}
 function albTile(a) {
   const s = albSlug(a), t = el("button", "atile"); t.type = "button"; t.dataset.s = s; t.dataset.era = albEra(a[2]);
   t.classList.toggle("is-heard", !!HEARD[albKey(a)]);
@@ -4780,7 +4796,7 @@ function albTile(a) {
 function renderAlbums() {
   const box = $("#albumBox"); if (!box) return; box.replaceChildren();
   $("#albumH").textContent = T(`ディスクガイド ${ALBUMS.length}枚`, `Disc guide: ${ALBUMS.length} albums`);
-  $("#albumLede").textContent = T(`1969年から2020年代まで、まず聴いてほしい${ALBUMS.length}枚（追加中）。カードを押すと解説が開きます。解説はこのサイト独自のもので、評価の記録には出典を付けています。`, `From 1969 to the 2020s, ${ALBUMS.length} albums to hear first (still growing). Tap a card for the notes. The notes are this site's own; recorded accolades come with sources.`);
+  $("#albumLede").textContent = T(`1969年から2020年代まで、まず聴いてほしい${ALBUMS.length}枚（追加中）。カードを押すと解説が開きます。▶や↗の付いたリンクは、外部の音楽サービスで再生します。解説はこのサイト独自のもので、評価の記録には出典を付けています。`, `From 1969 to the 2020s, ${ALBUMS.length} albums to hear first (still growing). Tap a card for the notes. Links marked ▶ or ↗ play on an outside music service. The notes are this site's own; recorded accolades come with sources.`);
   const st = { q: "", era: "all", g: "all", jp: false, rs: false, unheard: false, abroad: false, hidden: false, fam: "all", tier: "ess", sort: "year" };
   const tools = el("div", "alb-tools");
   // genre families as tabs
@@ -5146,9 +5162,9 @@ function renderHomeV2(box) {
     let seed = WEEK_NO * 9301 + 49297; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280; const pool = keys.slice(), picks = [];
     while (picks.length < 10 && pool.length) picks.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
     const cards = picks.map((b, i) => { const m = MVS[b], c = play(el("a", "v2-song"), `${b} ${m.song}`); const al = ALBUMS.find(a => a[0] === b && coverOf(a));
-      const th = el("span", "v2-song-art"); if (al) { const im = new Image(); im.loading = "lazy"; im.src = coverOf(al).img.replace("600x600bb", "200x200bb"); im.alt = ""; im.referrerPolicy = "no-referrer"; th.append(im); } th.append(el("i", null, String(i + 1)));
+      const th = el("span", "v2-song-art"); if (al) { const im = new Image(); im.loading = "lazy"; im.src = coverOf(al).img.replace("600x600bb", "200x200bb"); im.alt = ""; im.referrerPolicy = "no-referrer"; th.append(im); } th.append(el("i", null, String(i + 1)), el("span", "v2-play", "▶"));
       c.append(th, el("b", null, m.song), el("span", null, b)); return c; });
-    box.append(shelfV2(T("今週のプレイリスト", "Playlist of the week"), cards, [T("▶ まとめて再生", "▶ Play all"), () => window.open("https://www.youtube.com/watch_videos?video_ids=" + picks.map(b => MVS[b].id).join(","), "_blank", "noopener")]));
+    box.append(shelfV2(T("今週のプレイリスト（押すと再生）", "Playlist of the week (tap to play)"), cards, [T("▶ まとめて再生", "▶ Play all"), () => window.open("https://www.youtube.com/watch_videos?video_ids=" + picks.map(b => MVS[b].id).join(","), "_blank", "noopener")]));
   }
   // continue where you left off
   let rc = []; try { rc = JSON.parse(localStorage.getItem("hmm-recent") || "[]").map(albBySlug).filter(Boolean); } catch (e) {}
@@ -5468,7 +5484,7 @@ function renderBands() {
       card.append(meta);
       const det = el("details", "alb-det"), sm = el("summary", null, T("くわしく", "More")), dl = el("dl");
       const ddH = el("dd", null, b.h ? T(...b.h) : T("読み込み中…", "Loading…")); dl.append(el("dt", null, T("歩み", "Story")), ddH);
-      if (b.songs.length) { const dd = el("dd", "band-songs"); b.songs.slice(0, 1).forEach(sg => dd.append(play(el("a", "chip", "♪ " + sg), `${b.n} ${sg}`))); dl.append(el("dt", null, T("代表曲（押すと再生先で開く）", "Signature song (tap to play)")), dd); }
+      if (b.songs.length) { const dd = el("dd", "band-songs"); b.songs.slice(0, 1).forEach(sg => dd.append(play(el("a", "chip", sg), `${b.n} ${sg}`))); dl.append(el("dt", null, T("代表曲（押すと再生先で開く）", "Signature song (tap to play)")), dd); }
       const al = albumsOf(b.n);
       if (al.length) { const dd = el("dd", "band-links"); dd.classList.add("cv-list"); al.forEach(a => { const l = el("a", "chip cv-chip"); l.href = "#a-" + bslug(a[0] + "-" + a[1]); l.dataset.cv = a[0] + "|" + a[1]; l.append(el("span", "cv-ph"), el("span", "cv-tx", `${a[2]}『${a[1]}』`)); miniCover(l); dd.append(l); }); dl.append(el("dt", null, T("アルバムの解説を読む", "Read the album notes")), dd); }
       const pp = (b.p || []).filter(id => pById[id]);
