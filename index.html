@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ヘヴィメタルのディスクガイド｜Heavy Metal Multiverse</title>
+<title>ヘヴィメタルディスクガイド｜Heavy Metal Multiverse</title>
 <meta name="description" content="知るほど、聴きたくなる。メタルのアルバム1,000枚超（うち名盤100）を、出典つきの解説と「どこから来て、どこへつながるか」の系譜つきで。読んだその場で聴けます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heavy Metal Multiverse">
-<meta property="og:title" content="ヘヴィメタルのディスクガイド">
+<meta property="og:title" content="ヘヴィメタルディスクガイド">
 <meta property="og:description" content="知るほど、聴きたくなる。メタルのアルバム1,000枚超（うち名盤100）を、出典つきの解説と「どこから来て、どこへつながるか」の系譜つきで。読んだその場で聴けます。">
 <meta property="og:url" content="https://heavymetal-mv.github.io/">
 <link rel="canonical" href="https://heavymetal-mv.github.io/">
@@ -1000,7 +1000,7 @@ html.v2 #bands .play-on{display:none}
 .atile.ess .at-y{color:#ffd166}
 .v2-title{margin:4px 0 14px}
 .v2-eye{margin:0;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#ff6a13;font-weight:800}
-.v2-title h1{margin:4px 0 6px;font-size:1.6rem;line-height:1.25;color:#f3eee6}
+.v2-title h1{margin:4px 0 6px;font-size:clamp(1.15rem,6.2vw,1.6rem);line-height:1.25;color:#f3eee6;white-space:nowrap;letter-spacing:.01em}
 .v2-tag{margin:0 0 6px;font-size:1.05rem;font-weight:900;color:#ff8a3d;letter-spacing:.02em}
 .v2-stats{margin:0 0 6px;font-weight:800;color:#e3b06a;font-size:.88rem}
 .v2-lead{margin:0;color:#cfc9be;font-size:.92rem;line-height:1.6}
@@ -5079,13 +5079,13 @@ function openScene(id) {
     body.append(el("h3", "scene-h", T(sc.thenJ, sc.thenE)), grid(sc.then)); }
   else body.append(grid(sc.a));
   const more = el("button", "btn steel small", T("アルバム一覧で探す →", "Browse all albums →")); more.type = "button"; more.addEventListener("click", () => { closeModal(); openSec("albums"); });
-  const fr = el("div", "scene-foot"); fr.append(shareBtn(SITE_URL + "s/" + sc.id + ".html", T(sc.j, sc.e) + T("｜ヘヴィメタルのディスクガイド", " | Heavy metal disc guide")), more); body.append(fr);
+  const fr = el("div", "scene-foot"); fr.append(shareBtn(SITE_URL + "s/" + sc.id + ".html", T(sc.j, sc.e) + T("｜ヘヴィメタルディスクガイド", " | Heavy metal disc guide")), more); body.append(fr);
   setParam("s", sc.id);
 }
 function renderHomeV2(box) {
   const wrapX = $("#hubExtra"); if (wrapX) wrapX.remove();
   { const hd = el("div", "v2-title"); const gN = new Set(ALBUMS.map(a => a[4])).size;
-    hd.append(el("h1", null, T("ヘヴィメタルのディスクガイド", "A heavy metal disc guide")),
+    hd.append(el("h1", null, T("ヘヴィメタルディスクガイド", "A heavy metal disc guide")),
       el("p", "v2-tag", T("知るほど、聴きたくなる。", "The more you know, the more you want to hear.")));
     box.append(hd); }
   { const sc = storyOfWeek(), card = el("button", "v2-story"); card.type = "button";
