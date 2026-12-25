@@ -5109,7 +5109,7 @@ function renderHomeV2(box) {
       const b = play(el("a", "btn forge small v2-wk1-btn"), `${ar} ${kt[1]}`); b.textContent = T(`▶ ${ar}「${kt[1]}」`, `▶ ${ar}: "${kt[1]}"`); b.addEventListener("click", () => track("play/week1"));
       row.append(b, el("small", null, T(`『${ti}』から。物語の最初の1枚です`, `From ${ti}, the story's first album`))); box.append(row); }
     const nn = ALBUMS.filter(isNew).length;
-    if (nn) { const nb = el("button", "v2-newline"); nb.type = "button"; nb.append(el("span", "new-badge", "NEW"), el("span", null, T(`新しく入った名盤 ${nn}枚`, `${nn} newly added albums`)), el("span", "v2-go", "→"));
+    if (nn) { const nb = el("button", "v2-newline"); nb.type = "button"; nb.append(el("span", "new-badge", "NEW"), el("span", null, T(`新しく入ったアルバム ${nn}枚`, `${nn} newly added albums`)), el("span", "v2-go", "→"));
       nb.addEventListener("click", () => { track("home/new"); ensureRendered("albums"); openSec("albums"); setTimeout(() => window.albNew && window.albNew(), 0); }); box.append(nb); } }
   { const rb = el("button", "v2-newline v2-fest"); rb.type = "button"; rb.append(el("span", "new-badge fest-badge col-badge", T("読みもの", "Reads")), el("span", null, T(`特集とコラム ${READS.length}本（フェスのトリ、アニメ・CMのメタル…）`, `${READS.length} features and columns`)), el("span", "v2-go", "→"));
     rb.addEventListener("click", () => { track("home/reads"); showView("reads"); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(rb); }
