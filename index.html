@@ -1100,6 +1100,8 @@ html.v2 #bands .play-on{display:none}
 .aa-tip p{flex:1 1 100%;margin:0;line-height:1.6}
 .v2-story{display:grid;gap:4px;justify-items:start;text-align:left;width:100%;font:inherit;color:#ece6dc;margin:6px 0 10px;padding:14px;border:1px solid #ff6a13;border-radius:14px;background:linear-gradient(150deg,#2b1609,#141210);cursor:pointer}
 .v2-story b{font-size:1.12rem;line-height:1.3}
+.v2-story-gs{font-size:.74rem;color:#ffb27a;letter-spacing:.02em}
+.v2-wk1{display:grid;gap:6px;justify-items:start;margin:-2px 0 12px;padding:10px 14px;border-radius:12px;background:#1b1a18;border:1px solid #3a3530}.v2-wk1 small{font-size:.74rem;color:#a9a397}.v2-wk1-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .v2-story-lead{font-size:.8rem;color:#c9c2b6;line-height:1.5}
 .v2-story-cvs{display:flex;gap:6px;margin:6px 0 2px}
 .v2-story-cv .cv-ph{display:block;width:44px;height:44px;border-radius:5px;background:#2a2a2a;overflow:hidden}
@@ -1769,7 +1771,7 @@ const G = [
  {id:"industrialmusic",root:true,n:"インダストリアル",en:"Industrial",c:1,r:8,y:"1970s後半–",par:[],d:"機械音、ノイズ、反復するビート。Killing Jokeがロックとの橋を架け、80年代末にメタルと接合された。",b:["Throbbing Gristle","Killing Joke","Einstürzende Neubauten"],al:[["1980","Killing Joke『Killing Joke』"]]},
  {id:"hiphop",root:true,n:"ヒップホップ／ファンク",en:"Hip Hop / Funk",c:1,r:9,y:"1970s–",par:[],d:"ラップとブレイクビーツ、跳ねるベース。1986年のRun-DMCとAerosmithの共演がロックとの壁を壊し、のちのニューメタルの土台になった。",b:["Run-DMC","Public Enemy","Red Hot Chili Peppers"],al:[["1986","Run-DMC『Raising Hell』"]]},
  {id:"glam",n:"グラムメタル",en:"Glam Metal",c:2,r:0,y:"1970s末–80s",par:["heavy","hard"],d:"LAを中心に、キャッチーなサビと派手なルックスでMTV時代を制した。グラム・ロック（Bowie、T. Rex、KISS）の美学とVan Halenの技巧が下地。Quiet Riotの全米1位（1983）は「初めて1位になったメタル作品」と呼ばれることが多い。",b:["Mötley Crüe","Bon Jovi","Poison"],al:[["1983","Quiet Riot『Metal Health』"],["1983","Mötley Crüe『Shout at the Devil』"]],p:[6,3,8,4,1,3,0]},
- {id:"nwobhm",n:"NWOBHM／正統派",en:"NWOBHM",c:2,r:1,y:"1979–",par:["heavy","punk"],d:"英国の新世代がパンクの勢いと自主制作の精神を取り込み、ツインギターとハイトーンで様式を確立した。名前は1979年に英誌Soundsで生まれた。先行世代のJudas Priestは影響元に当たる。",b:["Iron Maiden","Saxon","Def Leppard"],al:[["1980","Iron Maiden『Iron Maiden』"],["1980","Saxon『Wheels of Steel』"],["1982","Iron Maiden『The Number of the Beast』"]],p:[7,5,8,6,4,6,1]},
+ {id:"nwobhm",n:"NWOBHM",en:"NWOBHM",c:2,r:1,y:"1979–",par:["heavy","punk"],d:"英国の新世代がパンクの勢いと自主制作の精神を取り込み、ツインギターとハイトーンで様式を確立した。名前は1979年に英誌Soundsで生まれた。先行世代のJudas Priestは影響元に当たる。",b:["Iron Maiden","Saxon","Def Leppard"],al:[["1980","Iron Maiden『Iron Maiden』"],["1980","Saxon『Wheels of Steel』"],["1982","Iron Maiden『The Number of the Beast』"]],p:[7,5,8,6,4,6,1]},
  {id:"power",n:"パワーメタル",en:"Power Metal",c:2,r:2,y:"1980s",par:["nwobhm","neoclassical"],d:"疾走するツーバスと高揚する旋律、ファンタジックな歌詞。Dio期のRainbowを下地に、ドイツと北欧で花開いた。",b:["Helloween","Blind Guardian","Stratovarius"],al:[["1987","Helloween『Keeper of the Seven Keys Part I』"],["1992","Blind Guardian『Somewhere Far Beyond』"]],p:[9,4,10,7,2,9,0]},
  {id:"neoclassical",n:"ネオクラシカル",en:"Neoclassical Metal",c:2,r:3,y:"1980s",par:["hard","classical"],d:"バッハやパガニーニの音階と和声を、ハーモニック・マイナーの超高速ソロで鳴らす様式美の極北。リッチー・ブラックモアが開いた道を、1984年にイングヴェイ・マルムスティーンが決定的にした。その語法はパワーメタルや日本の様式美系にも広く影響した。",b:["Yngwie Malmsteen","Tony MacAlpine","Vinnie Moore"],al:[["1984","Yngwie J. Malmsteen『Rising Force』"],["1986","Tony MacAlpine『Edge of Insanity』"],["1986","Vinnie Moore『Mind's Eye』"]],p:[9,4,9,10,3,8,0]},
  {id:"thrash",n:"スラッシュメタル",en:"Thrash Metal",c:2,r:4,y:"1980s",par:["nwobhm","punk"],d:"NWOBHMのリフにハードコアの速度を掛け合わせた。Motörheadの『Overkill』（1979）などのスピードメタルが前段。米国の「ビッグ4」とサンフランシスコ湾岸（ベイエリア）のシーン、ドイツ勢、ブラジルのSepulturaが広げた。",b:["Metallica","Slayer","Megadeth","Kreator"],al:[["1986","Metallica『Master of Puppets』"],["1986","Slayer『Reign in Blood』"]],p:[9,8,4,7,6,3,4]},
@@ -5060,6 +5062,8 @@ const SCENES = [
 ];
 // one story a week, in order; the week starts on Monday (Japan time)
 const STORY_LIST = () => SCENES.filter(x => x.story);
+// one song per story for a one-tap listen on the home card (taken from the first album's 聴きどころ)
+const STORY_KT = {"st-thrash": ["Black Sabbath|Paranoid", "War Pigs"], "st-death": ["Slayer|Reign in Blood", "Angel of Death"], "st-black": ["Bathory|Under the Sign of the Black Mark", "Massacre"], "st-gothenburg": ["At the Gates|Slaughter of the Soul", "Blinded by Fear"], "st-doom": ["Black Sabbath|Black Sabbath", "Black Sabbath"], "st-nu": ["Korn|Korn", "Blind"], "st-japan": ["LOUDNESS|THE BIRTHDAY EVE", "Loudness"], "st-prog": ["Rush|2112", "2112"], "st-djent": ["Meshuggah|Destroy Erase Improve", "Future Breed Machine"], "st-core": ["Converge|Jane Doe", "Concubine"], "st-power": ["Helloween|Keeper of the Seven Keys Part I", "Halloween"], "st-post": ["Melvins|Houdini", "Honey Bucket"]};
 function storyOfWeek(offset = 0) { const L = STORY_LIST(); const wk = Math.floor((Date.now() + 9 * 3600e3 - Date.UTC(2026, 11, 21)) / (7 * 864e5)) + offset; return L[((wk % L.length) + L.length) % L.length]; }
 // albums added most recently get a NEW mark for two weeks
 const NEW_ADD = { from: 874, until: Date.UTC(2027, 0, 7) };
@@ -5095,9 +5099,15 @@ function renderHomeV2(box) {
   { const sc = storyOfWeek(), card = el("button", "v2-story"); card.type = "button";
     const cvs = el("span", "v2-story-cvs");
     sc.a.slice(0, 5).forEach(k => { const [ar, ti] = k.split("|"); const a = ALBUMS.find(x => x[0] === ar && x[1] === ti); if (!a) return; const c = el("span", "v2-story-cv"); c.dataset.cv = k; c.append(el("span", "cv-ph")); miniCover(c); cvs.append(c); });
-    card.append(el("span", "v2-k", T("今週の物語", "Story of the week")), el("b", null, T(sc.j, sc.e)), el("span", "v2-story-lead", T(sc.ej, sc.ee)), cvs, el("span", "v2-go", T("5枚をたどる →", "Follow the five →")));
+    // which genres the five albums belong to, so the card says what kind of music it is before you tap
+    const gs = [...new Set(sc.a.map(k => { const [ar, ti] = k.split("|"); const a = ALBUMS.find(x => x[0] === ar && x[1] === ti); return a && byId[a[4]] ? T(byId[a[4]].n, byId[a[4]].en) : null; }).filter(Boolean))];
+    card.append(el("span", "v2-k", T("今週の物語", "Story of the week")), el("b", null, T(sc.j, sc.e)), gs.length ? el("span", "v2-story-gs", gs.join(" → ")) : "", el("span", "v2-story-lead", T(sc.ej, sc.ee)), cvs, el("span", "v2-go", T("5枚をたどる →", "Follow the five →")));
     card.addEventListener("click", () => { track("home/story/" + sc.id); openScene(sc.id); });
     box.append(card);
+    const kt = STORY_KT[sc.id];
+    if (kt) { const [ar, ti] = kt[0].split("|"); const row = el("div", "v2-wk1"); row.append(el("span", "v2-k", T("今週の1曲", "Song of the week")));
+      const b = play(el("a", "btn forge small v2-wk1-btn"), `${ar} ${kt[1]}`); b.textContent = T(`▶ ${ar}「${kt[1]}」`, `▶ ${ar}: "${kt[1]}"`); b.addEventListener("click", () => track("play/week1"));
+      row.append(b, el("small", null, T(`『${ti}』から。物語の最初の1枚です`, `From ${ti}, the story's first album`))); box.append(row); }
     const nn = ALBUMS.filter(isNew).length;
     if (nn) { const nb = el("button", "v2-newline"); nb.type = "button"; nb.append(el("span", "new-badge", "NEW"), el("span", null, T(`新しく入った名盤 ${nn}枚`, `${nn} newly added albums`)), el("span", "v2-go", "→"));
       nb.addEventListener("click", () => { track("home/new"); ensureRendered("albums"); openSec("albums"); setTimeout(() => window.albNew && window.albNew(), 0); }); box.append(nb); } }
