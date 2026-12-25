@@ -1059,13 +1059,14 @@ html.v2 #bands .play-on{display:none}
 .col-cv small{font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .col-essay{display:grid;gap:12px;font-size:.95rem;line-height:1.9;color:#e4ded3}.col-essay p{margin:0}.col-essay h3{margin:10px 0 0;font-size:1.05rem;color:#ffb27a}
 .col-play{color:#ffcf9e;text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px;white-space:normal}.col-in{color:#9fd0ff}
-.reads{display:grid;gap:10px}.read-card{display:grid;gap:4px;text-align:left;width:100%;font:inherit;color:#ece6dc;padding:14px;border-radius:12px;border:1px solid #3a3530;background:#1b1a18;cursor:pointer}.read-card b{font-size:1.02rem}.read-card span{font-size:.8rem;color:#a9a397;line-height:1.5}.read-card .read-k{font-size:.68rem;color:#ffb27a;letter-spacing:.08em}
+.read-share{display:flex;justify-content:flex-end}.reads{display:grid;gap:10px}.read-card{display:grid;gap:4px;text-align:left;width:100%;font:inherit;color:#ece6dc;padding:14px;border-radius:12px;border:1px solid #3a3530;background:#1b1a18;cursor:pointer}.read-card b{font-size:1.02rem}.read-card span{font-size:.8rem;color:#a9a397;line-height:1.5}.read-card .read-k{font-size:.68rem;color:#ffb27a;letter-spacing:.08em}
 .col-badge{background:#7a3db8!important}
 .col-shout{margin:18px 0;padding:6px 0 6px 14px;border-left:4px solid #ff6a13;font-size:clamp(1.35rem,5.6vw,1.9rem);font-weight:900;line-height:1.35;letter-spacing:.02em;background:linear-gradient(180deg,#fff 0%,#ffd2a8 55%,#ff7a2a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .col-stat{display:grid;gap:2px;margin:16px 0;padding:14px 16px;border-radius:12px;background:radial-gradient(120% 140% at 0% 0%,#3a1d0c 0%,#1b1a18 60%);border:1px solid #5a3a22}
 .col-stat b{font-size:clamp(2rem,10vw,3rem);font-weight:900;line-height:1.05;color:#ff8a3d;text-shadow:0 0 18px rgba(255,106,19,.35);font-variant-numeric:tabular-nums}
 .col-stat span{font-size:.84rem;color:#d9d2c5;line-height:1.5}
 .col-shout.fx,.col-stat.fx{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.col-shout.fx.in,.col-stat.fx.in{opacity:1;transform:none}
+.col-fig{margin:14px 0;display:grid;justify-items:center;gap:6px}.col-fig-cv{position:relative;display:block;width:min(260px,72vw);border-radius:8px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.6)}.col-fig-cv::after{content:none}.col-fig-cv img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.col-fig-cv .cv-badge{position:absolute;left:6px;bottom:6px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.75);color:#fff;font-size:.72rem;font-weight:700}.col-fig figcaption{font-size:.8rem;color:#a9a397}
 /* MANOWAR feature: a slow, endless strip of every studio album cover (CSS only, pauses when motion is reduced) */
 .mw-reel{position:relative;overflow:hidden;margin:0 -16px;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mw-track{display:flex;gap:12px;width:max-content;animation:mwreel 48s linear infinite;will-change:transform}
@@ -5303,6 +5304,12 @@ function colProse(box, paras) {
   const art = el("article", "col-essay");
   paras.forEach(p => {
     if (p.startsWith("## ")) { art.append(el("h3", null, p.slice(3))); return; }
+    const cm = p.match(/^\[\[cover:([^|\]]+)\|([^|\]]+)(?:\|([^\]]*))?\]\]$/);
+    if (cm) { const cv = COVERS[cm[1] + "|" + cm[2]]; if (!cv) return;
+      // an album cover inside the essay; it links to the album on Apple Music, as the artwork terms ask
+      const f = el("figure", "col-fig"), a = el("a", "col-fig-cv am-out"); a.href = cv.url; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", T("Apple Musicで開く", "Open in Apple Music"));
+      const im = new Image(); im.loading = "lazy"; im.decoding = "async"; im.alt = cm[2]; im.referrerPolicy = "no-referrer"; im.onerror = () => f.remove(); im.src = cv.img.replace("600x600bb", "400x400bb"); a.append(im, el("span", "cv-badge", "▶ Apple Music ↗"));
+      f.append(a, el("figcaption", null, `『${cm[2]}』` + (cm[3] ? `（${cm[3]}）` : ""))); art.append(f); return; }
     if (p.startsWith(">> ")) { art.append(el("p", "col-shout", p.slice(3))); return; }
     if (p.startsWith("!! ")) { const [v, c] = p.slice(3).split("|"), st = el("div", "col-stat"); st.append(el("b", null, v), el("span", null, c || "")); art.append(st); return; }
     const ym = p.match(/^\[\[yt:([^|\]]+)\|([^\]]+)\]\]$/); if (ym) { const id = COL_YT[ym[1] + "|" + ym[2]]; if (id) art.append(ytEmbed(id, `${ym[1]}「${ym[2]}」`)); return; }
@@ -5705,7 +5712,11 @@ const TAB_OF = { ask: 2, recOut: 2, everyday: 1, quizBox: 0 };
 let VIEW = "hub";
 // heavy lists are built the first time their page opens, not at start-up
 const LAZY_DONE = {};
-const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands, fest: renderFest, col: renderCol, col2: renderCol2, col3: renderCol3, col4: renderCol4, reads: renderReads });
+// every feature and column gets a share button (top and bottom); the link opens that read directly via r/<id>.html
+function withShare(id, fn) { return () => { fn(); const box = $("#" + id + "Box"), r = READS.find(x => x.id === id); if (!box || !r) return;
+  const mk = () => { const w = el("div", "read-share"); w.append(shareBtn(SITE_URL + "r/" + id + ".html", T(...r.t) + T("｜ヘヴィメタルディスクガイド", " | Heavy Metal Disc Guide"))); return w; };
+  box.prepend(mk()); box.append(mk()); }; }
+const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands, fest: withShare("fest", renderFest), col: withShare("col", renderCol), col2: withShare("col2", renderCol2), col3: withShare("col3", renderCol3), col4: withShare("col4", renderCol4), reads: renderReads });
 function ensureRendered(id) { const f = LAZY_FN()[id]; if (!f || LAZY_DONE[id]) return; LAZY_DONE[id] = true; try { f(); } catch (e) { console.warn("render failed", id, e); } }
 function lazyRenderAll() { Object.keys(LAZY_FN()).forEach(id => { if (LAZY_DONE[id]) { try { LAZY_FN()[id](); } catch (e) {} } else if (typeof VIEW !== "undefined" && VIEW === id) ensureRendered(id); }); }
 function showView(id, fromPop) {
@@ -6206,9 +6217,10 @@ try { history.scrollRestoration = "manual"; } catch (e) {}
 if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
 const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 renderHub(); showView("hub", true);
-{ let qa = null, qs = null; try { const sp = new URLSearchParams(location.search); qa = sp.get("a"); qs = sp.get("s"); } catch (e) {}
+{ let qa = null, qs = null, qr = null; try { const sp = new URLSearchParams(location.search); qa = sp.get("a"); qs = sp.get("s"); qr = sp.get("r"); } catch (e) {}
   try { history.replaceState({ v: "hub" }, ""); } catch (e) {}
   if (qa && albBySlug(qa)) { track("arrive/album", true); setTimeout(() => openAlbum(qa), 0); }
+  else if (qr && READS.some(x => x.id === qr)) { track("arrive/read/" + qr, true); setTimeout(() => { showView(qr); toTop(); }, 0); }
   else if (qs && SCENES.some(x => x.id === qs)) { track("arrive/scene/" + qs, true); setTimeout(() => openScene(qs), 0); } }
 toTop(); requestAnimationFrame(toTop);
 window.addEventListener("load", () => { toTop(); setTimeout(toTop, 120); }, { once: true });
