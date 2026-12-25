@@ -989,6 +989,7 @@ html.v2 #bands .play-on{display:none}
 .alb-fams{margin-bottom:8px;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .alb-fams::-webkit-scrollbar{display:none}
 .alb-fams .chip{flex:none;white-space:nowrap}
+.hl-more{margin-top:8px;font-size:.9em;color:#c9c2b6}.hl-more summary{cursor:pointer;color:#ffb27a;font-size:.86em;min-height:32px;display:flex;align-items:center}.hl-more p{margin:4px 0 0;line-height:1.75}
 .alb-def{margin:2px 0 6px;font-size:.74rem;line-height:1.6;color:#a9a397}
 .alb-tierrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:nowrap;margin:8px 0 4px}
 .alb-tierrow .seg{flex:none}
@@ -4679,7 +4680,9 @@ function albDetail(a) {
   wrap.append(keyTrackBox(a, d), lineageBox(a));
   const dl = el("dl", "alb-dl");
   if (d) {
-    [["bg", "背景", "Background"], ["hl", "聴きどころ", "What to listen for"], ["pos", "歴史的な位置", "Place in history"]].forEach(([k, j, e]) => { if (d[k]) dl.append(el("dt", null, T(j, e)), el("dd", null, T(...d[k]))); });
+    [["bg", "背景", "Background"], ["hl", "聴きどころ", "What to listen for"], ["pos", "歴史的な位置", "Place in history"]].forEach(([k, j, e]) => { if (!d[k]) return; const dd = el("dd", null, T(...d[k])); dl.append(el("dt", null, T(j, e)), dd);
+      // extra listening notes that did not fit the short 聴きどころ
+      if (k === "hl" && d.more) { const m = el("details", "hl-more"); m.append(el("summary", null, T("もっと深く", "Go deeper")), el("p", null, T(...d.more))); dd.append(m); } });
     const recs = [...(rs ? [[`Rolling Stone「史上最高のメタルアルバム100」（2017年）${rs}位`, `Rolling Stone "100 Greatest Metal Albums" (2017): No. ${rs}`]] : []), ...d.rec];
     if (recs.length) { const ul = el("ul"); recs.forEach(r => ul.append(el("li", null, T(...r)))); const dd = el("dd"); dd.append(ul); dl.append(el("dt", null, T("評価の記録", "Recognition")), dd); }
   }
