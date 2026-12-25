@@ -1041,6 +1041,7 @@ html.v2 #bands .play-on{display:none}
 .ln-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:6px}
 .ln-node{display:grid;justify-items:start;align-content:start;gap:2px;text-align:left;font:inherit;color:#e9e4da;background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:8px;min-width:0;cursor:pointer}
 .ln-node.ln-me{border-color:#ff6a13;background:#24180f;cursor:default}
+.ln-node.ln-linked{border-color:#8a5a2b}.ln-why{font-size:.66rem;color:#ffcf9e;line-height:1.45;margin-top:3px}.ln-pio{margin:0 0 8px;font-size:.86rem;color:#d9d2c5}.ln-pio b{display:inline-block;padding:2px 10px;border-radius:999px;background:#3a1d0c;border:1px solid #ff6a13;color:#ffb27a}.ln-pio a{color:#ffb27a;font-size:.76rem}
 .ln-node .cv-ph{display:block;width:100%;aspect-ratio:1;background:#2a2a2a;border-radius:6px;overflow:hidden}
 .ln-node .cv-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ln-k{font-size:.68rem;font-weight:800;color:#ff8a3d;letter-spacing:.04em}
@@ -4701,30 +4702,46 @@ function keyTrackBox(a, d) {
 }
 // where this album came from and where it led, along the genre family tree
 const tagEl = (n, g) => { const t = tagOf(n, g); return t ? el("span", "alb-tag", T(...TAG_L[t])) : ""; };
+// documented connections (member moves, stated influences) come first; formation-year neighbours are only a fallback
+const LINKS = [];
+const PIONEERS = [];
 function lineagePick(a) {
   const [art, , yr, , gid] = a, g = byId[gid]; if (!g) return {};
-  // within the same genre only, compared by the year each band formed (fallback: first album in the guide);
-  // bands formed within 2 years of each other are contemporaries, neither elder nor younger
   if (!window.__firstYr) { window.__firstYr = {}; ALBUMS.forEach(x => { const f = window.__firstYr[x[0]]; if (f == null || x[2] < f) window.__firstYr[x[0]] = x[2]; }); }
   const fy = n => FORMED[n] || window.__firstYr[n], me = fy(art);
+  // the album that stands for a linked band: a starter album if there is one, near this album's year
+  const rep = (band, wantBefore) => { const l = ALBUMS.filter(x => x[0] === band); if (!l.length) return null;
+    const ok = l.filter(x => wantBefore ? x[2] <= yr : x[2] >= yr), pool = ok.length ? ok : l;
+    return pool.sort((p, q) => (isEssential(q) - isEssential(p)) || (wantBefore ? q[2] - p[2] : p[2] - q[2]))[0]; };
+  const kindRank = k => k === "member" ? 0 : k === "influence" ? 1 : 2;
+  const lb = LINKS.filter(l => l.to === art && l.from !== art).sort((p, q) => kindRank(p.kind) - kindRank(q.kind) || (fy(q.from) - fy(p.from)))[0];
+  const la = LINKS.filter(l => l.from === art && l.to !== art).sort((p, q) => kindRank(p.kind) - kindRank(q.kind) || (fy(p.to) - fy(q.to)))[0];
+  let before = lb ? rep(lb.from, true) : null, after = la ? rep(la.to, false) : null;
+  // fallback: same genre, same tag, formed at least 3 years apart
   const same = ALBUMS.filter(x => x[4] === gid && x[0] !== art && tagOf(x[0], gid) === tagOf(art, gid));
-  // the closest elder and the closest younger band, preferring starter albums when tied
   const near = (l, d) => l.sort((p, q) => d * (fy(q[0]) - fy(p[0])) || (isEssential(q) - isEssential(p)) || p[2] - q[2])[0] || null;
-  const before = near(same.filter(x => fy(x[0]) <= me - 3 && x[2] <= yr), 1);
-  const after = near(same.filter(x => fy(x[0]) >= me + 3 && x[2] >= yr), -1);
-  return { before, after, bg: before && g, ag: after && g };
+  if (!before) before = near(same.filter(x => fy(x[0]) <= me - 3 && x[2] <= yr), 1);
+  if (!after) after = near(same.filter(x => fy(x[0]) >= me + 3 && x[2] >= yr), -1);
+  const pio = PIONEERS.find(x => x.band === art);
+  return { before, after, lb: before && lb && before[0] === lb.from ? lb : null, la: after && la && after[0] === la.to ? la : null, pio };
 }
 function lineageBox(a) {
-  const { before, after, bg, ag } = lineagePick(a); if (!before && !after) return document.createTextNode("");
-  const box = el("section", "lineage"), g = byId[a[4]];
-  box.append(el("h3", null, T("同じジャンルの、少し前と少し後", "Same genre: a little earlier, a little later")));
-  const node = (x, k, sub) => { const n = el(x === a ? "div" : "button", "ln-node" + (x === a ? " ln-me" : "")); if (x !== a) { n.type = "button"; n.addEventListener("click", () => openAlbum(albSlug(x))); }
-    n.dataset.cv = x[0] + "|" + x[1]; const ph = el("span", "cv-ph"); n.append(el("span", "ln-k", k), ph, el("b", null, x[1]), el("span", "ln-a", `${x[0]} · ${x[2]}`), FORMED[x[0]] ? el("span", "ln-f", T(`${FORMED[x[0]]}年結成`, `formed ${FORMED[x[0]]}`)) : "", el("span", "ln-g", sub), tagEl(x[0], x[4])); miniCover(n); return n; };
+  const { before, after, lb, la, pio } = lineagePick(a); if (!before && !after && !pio) return document.createTextNode("");
+  const box = el("section", "lineage");
+  box.append(el("h3", null, T("この1枚の前と後", "Before and after this album")));
+  if (pio) { const p = el("p", "ln-pio"); p.append(el("b", null, T(`${pio.scope_ja}の先駆け`, `A pioneer of ${pio.scope_en}`)), " "); p.append(ext(el("a", null, T("出典 ↗", "Source ↗")), pio.src)); box.append(p); }
+  const node = (x, k, why) => { const n = el(x === a ? "div" : "button", "ln-node" + (x === a ? " ln-me" : "") + (why ? " ln-linked" : "")); if (x !== a) { n.type = "button"; n.addEventListener("click", () => openAlbum(albSlug(x))); }
+    n.dataset.cv = x[0] + "|" + x[1]; const ph = el("span", "cv-ph"); n.append(el("span", "ln-k", k), ph, el("b", null, x[1]), el("span", "ln-a", `${x[0]} · ${x[2]}`), FORMED[x[0]] ? el("span", "ln-f", T(`${FORMED[x[0]]}年結成`, `formed ${FORMED[x[0]]}`)) : "", el("span", "ln-g", gName(byId[x[4]])), tagEl(x[0], x[4]));
+    if (why) n.append(el("span", "ln-why", T(why.why_ja, why.why_en))); miniCover(n); return n; };
   const row = el("div", "ln-row");
-  if (before) row.append(node(before, before[4] === a[4] ? T("同じジャンルの先輩", "Earlier, same genre") : T("系統の先輩", "Elder in the line"), gName(bg)), el("span", "ln-arr", "→"));
-  row.append(node(a, T("この1枚", "This album"), gName(g)));
-  if (after) row.append(el("span", "ln-arr", "→"), node(after, after[4] === a[4] ? T("同じジャンルの後輩", "Later, same genre") : T("系統の後輩", "Younger in the line"), gName(ag)));
-  box.append(row, el("p", "ln-note", T("同じジャンルのバンドを、結成年の順に並べています。結成が近い（2年以内の）バンドは選びません。「エピック」などの札が付いたバンドは、同じ札のバンドとだけ並べます。直接影響を受けたという意味ではありません。", "Bands of the same genre, ordered by the year each was formed (bands formed within two years of each other are left out). Bands with a tag such as 'Epic' are only paired with bands carrying the same tag. Not a claim of direct influence.")));
+  if (before) row.append(node(before, lb ? T("つながる先輩", "Connected, earlier") : T("同時代の少し前", "Same genre, a little earlier"), lb), el("span", "ln-arr", "→"));
+  row.append(node(a, T("この1枚", "This album")));
+  if (after) row.append(el("span", "ln-arr", "→"), node(after, la ? T("つながる後輩", "Connected, later") : T("同時代の少し後", "Same genre, a little later"), la));
+  if (before || after) box.append(row);
+  const srcs = [lb, la].filter(Boolean);
+  const note = el("p", "ln-note", T("「つながる」は、メンバーの移籍や本人が語った影響など、出典で確かめたつながりです。それ以外は、同じジャンル（「エピック」などの札があれば同じ札）のバンドを結成年の順に並べたもので、影響関係を示すものではありません。", "\u201cConnected\u201d means a documented link (a member who moved, an influence they named). Otherwise these are bands of the same genre (and the same tag, if any) ordered by formation year, not a claim of influence."));
+  srcs.forEach(l => { note.append(" "); note.append(ext(el("a", null, T("出典 ↗", "Source ↗")), l.src)); });
+  box.append(note);
   return box;
 }
 function albDetail(a) {
