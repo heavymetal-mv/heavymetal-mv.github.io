@@ -920,7 +920,7 @@ html.v2 footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 html.v2 nav.top .row{display:none}
 html.v2 .set-lang .lang{display:flex !important;gap:8px}
 html.v2 .sec-head .lede{display:none}
-html.v2 #fest .sec-head .lede,html.v2 #col .sec-head .lede,html.v2 #col2 .sec-head .lede,html.v2 #col3 .sec-head .lede{display:block;font-size:.86rem;line-height:1.7;color:#c9c2b6}
+html.v2 #fest .sec-head .lede,html.v2 #col .sec-head .lede,html.v2 #col2 .sec-head .lede,html.v2 #col3 .sec-head .lede,html.v2 #col4 .sec-head .lede{display:block;font-size:.86rem;line-height:1.7;color:#c9c2b6}
 html.v2 main{padding-bottom:84px}
 html.v2 main .plate:not(.v2-keep){background-image:none !important;background-color:#181818;border:1px solid #262626;box-shadow:none;clip-path:none}
 html.v2 #hub,html.v2 .hero .lede,html.v2 .hero .abyss-line,html.v2 .hero .eyebrow,html.v2 .fs-hint{display:none !important}
@@ -1061,7 +1061,22 @@ html.v2 #bands .play-on{display:none}
 .col-play{color:#ffcf9e;text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px;white-space:normal}.col-in{color:#9fd0ff}
 .reads{display:grid;gap:10px}.read-card{display:grid;gap:4px;text-align:left;width:100%;font:inherit;color:#ece6dc;padding:14px;border-radius:12px;border:1px solid #3a3530;background:#1b1a18;cursor:pointer}.read-card b{font-size:1.02rem}.read-card span{font-size:.8rem;color:#a9a397;line-height:1.5}.read-card .read-k{font-size:.68rem;color:#ffb27a;letter-spacing:.08em}
 .col-badge{background:#7a3db8!important}
-#colBox,#col2Box,#col3Box{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.col-shout{margin:18px 0;padding:6px 0 6px 14px;border-left:4px solid #ff6a13;font-size:clamp(1.35rem,5.6vw,1.9rem);font-weight:900;line-height:1.35;letter-spacing:.02em;background:linear-gradient(180deg,#fff 0%,#ffd2a8 55%,#ff7a2a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.col-stat{display:grid;gap:2px;margin:16px 0;padding:14px 16px;border-radius:12px;background:radial-gradient(120% 140% at 0% 0%,#3a1d0c 0%,#1b1a18 60%);border:1px solid #5a3a22}
+.col-stat b{font-size:clamp(2rem,10vw,3rem);font-weight:900;line-height:1.05;color:#ff8a3d;text-shadow:0 0 18px rgba(255,106,19,.35);font-variant-numeric:tabular-nums}
+.col-stat span{font-size:.84rem;color:#d9d2c5;line-height:1.5}
+.col-shout.fx,.col-stat.fx{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.col-shout.fx.in,.col-stat.fx.in{opacity:1;transform:none}
+/* MANOWAR feature: a slow, endless strip of every studio album cover (CSS only, pauses when motion is reduced) */
+.mw-reel{position:relative;overflow:hidden;margin:0 -16px;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mw-track{display:flex;gap:12px;width:max-content;animation:mwreel 48s linear infinite;will-change:transform}
+.mw-reel:hover .mw-track{animation-play-state:paused}
+.mw-cv{flex:none;width:132px;display:grid;gap:4px;color:#d9d2c5;font-size:.7rem;text-align:center}
+.mw-cv span{display:block;width:132px;height:132px;border-radius:6px;overflow:hidden;background:repeating-radial-gradient(circle,#0c0c0c 0 2px,#1b1b1b 2px 3px);box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.mw-cv img{width:100%;height:100%;object-fit:cover;display:block}
+.mw-cv b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes mwreel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mw-track{animation:none}.mw-reel{overflow-x:auto}}
+#colBox,#col2Box,#col3Box,#col4Box{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 #colBox *,#col2Box *{min-width:0;overflow-wrap:anywhere}
 #col2Box{gap:0}.col-listh{margin:22px 0 6px;font-size:1.02rem}.tee-k{margin:4px 0 0;font-size:.76rem;color:#ffb27a}.tee-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.8rem;color:#c9c2b6;line-height:1.55}.tee-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 6px}.tee-list li b{color:#ffb27a}.tee-list li .col-src{grid-column:2}
 .col-pick .col-row:last-child{border-bottom:0}.col-pick .col-body{padding-bottom:10px}
@@ -1643,6 +1658,15 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
       <p class="lede" id="col2Lede"></p>
     </div>
     <div id="col2Box"></div>
+  </section>
+
+  <section id="col4">
+    <div class="sec-head">
+      <p class="eyebrow">Feature</p>
+      <h2 class="chromed" id="col4H">MANOWAR特集　偽りのメタルに死を</h2>
+      <p class="lede" id="col4Lede"></p>
+    </div>
+    <div id="col4Box"></div>
   </section>
 
   <section id="col3">
@@ -5219,8 +5243,31 @@ let bandFilter = null; let bandFlush = null;
 // on the site each band's history and sources live in bands.json and load the first time a "More" opens
 let BAND_TXT = null;
 const loadBandText = () => BAND_TXT || (BAND_TXT = fetch("bands.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => { BAND_DB.forEach(b => { const x = m[b.n]; if (x) { b.h = x[0]; b.src = x[1]; } }); }).catch(e => { BAND_TXT = null; throw e; }));
+/* ---------- feature: MANOWAR ---------- */
+const MW_ALBUMS = [["Manowar", "Battle Hymns", 1982], ["Manowar", "Into Glory Ride", 1983], ["Manowar", "Hail to England", 1984], ["Manowar", "Sign of the Hammer", 1984], ["Manowar", "Fighting the World", 1987], ["Manowar", "Kings of Metal", 1988], ["Manowar", "The Triumph of Steel", 1992], ["Manowar", "Louder Than Hell", 1996], ["Manowar", "Warriors of the World", 2002], ["Manowar", "Gods of War", 2007], ["Manowar", "The Lord of Steel", 2012]];
+const COL_MW = ["## 入口：なぜ今、MANOWARなのか", "MANOWAR（マノウォー）は、1980年にニューヨークで生まれたヘヴィメタル・バンドだ。結成から40年以上たった今も、2027年のツアーでは、ドイツ公演が次々に売り切れている。", "彼らのスローガンは「Death to False Metal（偽りのメタルに死を）」。流行に合わせて音を変えたことはない。2025年、ベースのジョーイ・ディマイオはこう言った。「俺たちは一度も妥協したことがない。今から始めるつもりもない」。", ">> Death to False Metal ── 偽りのメタルに死を。", "この文章は、そんなバンドをまだ知らない人に向けて書いている。必要なのは、少し大きめの音量と、1時間ほどの時間だけだ。", "## 誕生：サバスのツアーで出会った二人", "始まりは1980年のイギリスだ。ブラック・サバスが『Heaven and Hell』ツアーで回っていたころ、ニューカッスル・シティ・ホールの公演で二人のニューヨーカーが出会った。", "一人はジョーイ・ディマイオ。サバスのクルーとして、火薬を使う演出（パイロ）を担当していた。もう一人はロス・フリードマン、通称ロス・ザ・ボス。前座バンドShakin' Streetのギタリストだった。", "ロスはすでに経歴のある男だった。1973年にパンクバンド、ザ・ディクテイターズを結成し、3枚のアルバムを残している。ロスはのちに「ジョーイと出会ったとき、俺はもうメジャーのアルバムを4枚出していた」と振り返っている。", "バンドを組めと二人に勧めたのは、ロニー・ジェイムズ・ディオだったという。", "歌い手には、ディマイオの同郷の友人が呼ばれた。ニューヨーク州オーバーン出身のルイス・マルロ、のちのエリック・アダムスだ。芸名はロスの提案で、ロスの二人の息子エリックとアダムから取られた。", "ドラムは最初のツアーまでドニー・ハムジックが叩き、2作目からはスコット・コロンバスが座った。バンド名は楽器デザイナー、ジョン“ドーク”スティルウェルにちなむ。", "## 信条：血で書いた契約書", "1983年、MANOWARはアメリカのMegaforce、ヨーロッパのMusic for Nationsとレコード契約を結んだ。その署名には、ある特別なものが使われた。", ">> 署名に使ったのは、インクではない。血だ。", "デビュー作を出した大手レーベルとはうまくいかなかった。本気で向き合わない業界への、彼らなりの答えだった。英Kerrang!誌は1983年7〜8月号でこの話を報じている。", "こう書くと過激に聞こえるかもしれない。だが根っこにあるのは、ファンへの約束だ。ロスは仲間とファンの関係を「血で結ばれ、メタルで結ばれている」と表現した。", "『Hail to England』という題名も同じ考えから来ている。母国アメリカより先に、イギリスのファンが彼らを支えた。ディマイオは「俺たちを支えてくれる人たちと共にいる」と題名の理由を語った。", "## 音：4オクターブの声、主旋律を弾くベース、そして音量", "MANOWARの音は三つの柱で立っている。", "一つ目はエリック・アダムスの声だ。全盛期の声域は4オクターブを超え、低いG1から高いC6まで届いた。手本はディープ・パープルのイアン・ギラン。本人は「ボイスレッスンは人生で一度しか受けていない」と言う。スウェーデンのバンド、グランド・メイガスのJBは、アダムスを「メタルで最も過小評価されたシンガー」と呼んだ。", "!! 4オクターブ超|エリック・アダムスの全盛期の声域（低いG1から高いC6まで）", "二つ目はディマイオのベースだ。彼は主に「ピッコロ・チューニング」で弾く。普通のベースより1オクターブ高く弦を合わせるやり方で、低音を支えるだけの楽器がギターのように旋律を歌い出す。楽器は改造したリッケンバッカー4003だ。", "デビュー作の「William's Tale」は、ロッシーニ『ウィリアム・テル序曲』の終曲をベース1本で弾き切る。ディマイオは収録の理由を「自分が世界最速のベーシストだと世界に告げるため」と語った。", "三つ目は音量だ。ツアーで、ディマイオはロスに「持ってる機材を全部持ってきて、それを通して弾け」と言ったという。日本でもこの姿勢は変わらない。2014年、機材を積んだ船が港の火災で遅れたとき、彼らは借り物の機材で出る道を選ばなかった。ディマイオは、自分たちの機材は特注で、代わりがきかないと説明している。", "## まず聴く、アルバムの道のり", "入口はデビュー作『Battle Hymns』（1982）がいい。[[MANOWAR|Dark Avenger]]では、オーソン・ウェルズが語りを入れている。公式サイトは自分たちを「オーソン・ウェルズと録音した唯一のバンド」と呼ぶ。バンドはヴィンセント・プライスらも候補にしたが、最後にウェルズの事務所が引き受けた。重い足取りのリフの上に、あの深い声が物語を運んでくる。", "アルバムはマイアミのCriteria Studiosで録られた。締めは[[MANOWAR|Battle Hymn]]で、原曲は約7分ある。ロスはこのアルバムを「最初の本物のパワーメタルのレコード」と呼んでいる。", "2作目は『Into Glory Ride』（1983）。1曲目「Warlord」から、ニューヨーク州ロチェスターで録った生々しい音が飛び出してくる。最後の「March for Revenge」は8分半に及ぶ。", "3作目『Hail to England』（1984）は、トロントのスタジオでわずか12日間、約2万ドルで録られた。曲は録音前に磨き上げてあった。[[MANOWAR|Blood of My Enemies]]のじわじわ迫る重さと、[[MANOWAR|Kill With Power]]の突進を続けて聴いてほしい。ディマイオはこれを「俺たちの作った最初の良いアルバム」と言った。", "5作目『Fighting the World』（1987）は、2027年のツアーで全曲演奏される2枚のうちの1枚だ。ここにはウェルズの語りを入れ直した[[MANOWAR|Defender]]が入っている。『Battle Hymns』のころに録った2本目の語りは、まず1983年のシングルで使われ、この再録版にも入った。このアルバムはドイツで25万枚を超え、ゴールドに認定された。", "そして翌年の6作目『Kings of Metal』（1988）。バンドで最も知られ、最も売れた作品だ。ロスが参加した最後のアルバムになった。", "ロスとディマイオが共作した[[MANOWAR|Hail and Kill]]は、静かな歌い出しから一気に走り出す。", "[[MANOWAR|The Crown and the Ring (Lament of the Kings)]]では、クライヴ・グリフィス指揮のカノルディア男声合唱団が加わる。重なった男たちの声が、大聖堂のように広がっていく。", "[[MANOWAR|Sting of the Bumblebee]]は、リムスキー＝コルサコフの曲をディマイオがベース用に編んだインストゥルメンタルだ。高音域で細かく刻まれる音は、言われなければベースだと気づかないかもしれない。", "1992年の『The Triumph of Steel』は、1曲目から勝負に出る。[[MANOWAR|Achilles, Agony and Ecstasy in Eight Parts]]は28分37秒。ホメロスの叙事詩『イリアス』を下敷きに、序章と8つのパートで英雄アキレウスの戦いを描く。ディマイオは4弦、8弦、ピッコロのベースを持ち替えている。ギターのデヴィッド・シャンクル、ドラムのライノが参加した唯一の作品で、アルバムはドイツで8位に入った。", "!! 28分37秒|「Achilles, Agony and Ecstasy in Eight Parts」。アルバムの1曲目だ", "1996年の『Louder Than Hell』からは[[MANOWAR|The Gods Made Heavy Metal]]を。題名そのものが、彼らの信仰告白のようなものだ。", "2002年の『Warriors of the World』で、アダムスはプッチーニのオペラのアリア[[MANOWAR|Nessun Dorma]]を歌った。亡き母に捧げた歌唱だ。エレキギターの壁を背に、アリアの旋律を声がまっすぐ昇っていく。", "同じアルバムの[[MANOWAR|Warriors of the World United]]は、ドイツのシングルチャートで18位まで上がった。所属レーベルNuclear Blastの歴史で最高位だった。アルバムもドイツで2位に入った。", "2007年の『Gods of War』は、北欧神話の主神オーディンを軸にしたバンド初の全編コンセプト作だ。自分たちのレーベルMagic Circle Musicから出し、ドイツで2位に入った。", "## 記録：世界一の音量と、5時間1分", "1984年、MANOWARはギネスブックに「最も音の大きい演奏」として載った。記録は約135デシベル。彼らはその轟音を「Divine Wind（神の風）」と呼んだ。", "!! 約135dB|1984年、ギネスブックに載った「最も音の大きい演奏」", "1994年にはドイツのハノーファーで129.5デシベルを記録した。のちにギネスは、この記録を掲載から外している。", "それでも彼らは音を下げなかった。2008年、ドイツで開いた自分たちの祭典Magic Circle Festivalのサウンドチェックで、64台のサブウーファー（低音専用スピーカー）を含むPAが139デシベルを叩き出した。", "同じ2008年の7月5日、ブルガリアの海辺の町カヴァルナ。約2万人を前に、彼らは5時間1分演奏した。曲数は40曲を超え、全スタジオ作から選ばれた。記録上最長のヘヴィメタル・コンサートだ。", "!! 5時間1分|2008年7月5日、ブルガリア・カヴァルナ。約2万人の前で、40曲以上", "これはファンとの約束だった。前年2007年、同じ町で3時間のライブをした彼らは、次は記録を破ると宣言し、ギネスの担当者を招いていた。", "## ファンとの絆：「Immortals」と呼ばれる人たち", "MANOWARのファンクラブの名は「Army of Immortals（不死者の軍団）」。ツアーのチケットは、まずこの軍団の仲間に先行で売られる。『Hail to England』には[[MANOWAR|Army of the Immortals]]という曲もある。", "2007年のカヴァルナ公演で、彼らはブルガリアのファンへの感謝としてブルガリア国歌を演奏した。それから20年。2027年7月、彼らはブルガリアのMidalidare Rockでヘッドライナーを務める。", "ドイツでの結びつきも深い。2007年の第1回Magic Circle Festivalには2万5000人が集まった。翌2008年は4日間に広げられ、バンドは最初の6枚のアルバムを全曲演奏すると発表した。「The Crown and the Ring」をオリジナルの合唱団とオーケストラで演奏するのは、このときが初めてと告知された。", "日本との縁もある。2014年、LOUD PARK出演が機材の遅れで流れたとき、彼らは10月29日と30日にZepp DiverCity Tokyoで単独公演を開いた。ディマイオは「100%のMANOWARに満たない解決策は、日本のファンに不公平だ」と語り、日本のファンを“Manowarriors”と呼んだ。", "仲間を失ったときも、彼らはファンと一緒に悼んだ。2011年、スコット・コロンバスが54歳で亡くなると、ディマイオはケルクラーデでのスピーチで「スコットは俺たちの兄弟であり、君たちのメタルの兄弟だった」と語った。", "## 受け継いだ者たち", "MANOWARの神話的な剣と魔法の歌詞は、多くのパワーメタル・バンドに影響を与えた。パワーメタルとは、速いテンポと高らかな歌、勇壮な物語を特徴とするメタルのことだ。米Loudwireは2017年、『Kings of Metal』をパワーメタル史上のベストアルバム13位に選んでいる。", "サバトンのヨアキム・ブローデンは初めてMANOWARを聴いた日を「なんと重く、力強く感じたことか」と振り返る。", "グランド・メイガスのJBの言葉はもっとまっすぐだ。「メタルのパスティーシュ（模倣）じゃない。これこそがヘヴィメタルだ。本物だ」。", "2026年3月26日、ロス・ザ・ボスがALSのため72歳で世を去った。彼がディマイオと6年で作った6枚は、「メタル作曲界のレノン＝マッカートニー」と呼ばれた二人の仕事として残っている。", "## 締め：音量を上げて、王の帰還を待つ", "2027年、MANOWARは『Kings of Metal』と『Fighting the World』を全曲演奏するツアーに出る。夜ごとにどちらかのアルバムを頭から最後まで鳴らす。結成メンバーのディマイオとアダムスは、今もバンドの中心にいる。", "準備はひとつでいい。音量をいつもより2目盛り上げることだ。まずは[[MANOWAR|Hail and Kill]]の静かな歌い出しに耳を澄ませてほしい。数十秒後、ギターが走り出す。その瞬間に拳が上がったなら、あなたはもう不死者の軍団の一員だ。", ">> Hail and Kill."];
+const COL_MW_EN = ["Manowar formed in New York in 1980, and more than four decades later their 2027 German dates are selling out. Their motto is \"Death to False Metal,\" and bassist Joey DeMaio says they have never compromised.", ">> Death to False Metal.", "The band began when DeMaio, a pyro tech on Black Sabbath's Heaven and Hell tour, met guitarist Ross \"the Boss\" Friedman of the Dictators and support act Shakin' Street at Newcastle City Hall in 1980. Ronnie James Dio encouraged them to form a band; DeMaio's hometown friend Louis Marullo became singer Eric Adams.", "In 1983 they signed with Megaforce and Music for Nations in their own blood, a stance against an industry they felt had slighted them. The title Hail to England thanked the British fans who backed them first.", "Their sound rests on Adams's four-octave voice, DeMaio's piccolo-tuned bass that carries melodies like a guitar, and sheer volume.", "Start with \"Dark Avenger,\" narrated by Orson Welles, and \"Battle Hymn\" from the 1982 debut. Hail to England was cut in 12 days in Toronto: try \"Blood of My Enemies\" and \"Kill With Power.\"", "Kings of Metal (1988), their best-known record, gives you \"Hail and Kill,\" the choir-led \"The Crown and the Ring\" and DeMaio's bass arrangement of Rimsky-Korsakov, \"Sting of the Bumblebee.\" The Triumph of Steel opens with a 28-minute suite based on the Iliad.", "Later highlights include \"The Gods Made Heavy Metal\" (1996), Adams's \"Nessun Dorma,\" sung for his late mother, and \"Warriors of the World United,\" a German Top 20 single.", "Guinness listed them in 1984 for the loudest performance, around 135 dB. In 2008 they hit 139 dB at a soundcheck, and in Kavarna, Bulgaria, played 5 hours and 1 minute, the longest heavy metal concert on record.", "Their fan club is the Army of Immortals. They played Bulgaria's national anthem for fans there in 2007, and when gear delays scrapped their 2014 Loud Park slot, they played two Tokyo club shows instead.", "Their sword-and-sorcery lyrics influenced many power metal bands; Sabaton's Joakim Brodén and Grand Magus's JB both speak of them with awe. Ross the Boss died in March 2026, aged 72.", "In 2027 they tour playing Kings of Metal or Fighting the World in full. Turn it up and start with \"Hail and Kill.\"", ">> Hail and Kill."];
+const COL_MW_SRC = ["https://blabbermouth.net/news/former-manowar-guitarist-ross-the-boss-friedman-dies-at-72", "https://blabbermouth.net/news/manowar-attempts-to-break-guinness-record-with-five-hour-concert", "https://blabbermouth.net/news/manowar-bassist-scott-columbus-was-our-brother-and-your-brother-in-metal", "https://blabbermouth.net/news/manowar-make-german-chart-history-with-new-single", "https://blabbermouth.net/news/manowar-performs-bulgarian-national-anthem-video-available", "https://blabbermouth.net/news/manowar-to-celebrate-kings-of-metal-and-fighting-the-world-albums-on-2027-world-tour", "https://blabbermouth.net/news/manowar-to-perform-first-six-albums-in-their-entirety-at-magic-circle-festival", "https://blabbermouth.net/news/manowars-return-to-japan-delayed-by-los-angeles-dock-fire", "https://blabbermouth.net/news/ross-the-boss-on-his-creative-relationship-with-joey-demaio-people-called-us-the-lennon-and-mccartney-of-metal-songwriting", "https://en.wikipedia.org/wiki/Battle_Hymns_(Manowar_album)", "https://en.wikipedia.org/wiki/Eric_Adams_(musician)", "https://en.wikipedia.org/wiki/Gods_of_War_(Manowar_album)", "https://en.wikipedia.org/wiki/Into_Glory_Ride", "https://en.wikipedia.org/wiki/Joey_DeMaio", "https://en.wikipedia.org/wiki/Kings_of_Metal", "https://en.wikipedia.org/wiki/Louder_Than_Hell_(Manowar_album)", "https://en.wikipedia.org/wiki/Magic_Circle_Festival", "https://en.wikipedia.org/wiki/Manowar", "https://en.wikipedia.org/wiki/Manowar_discography", "https://en.wikipedia.org/wiki/Power_metal", "https://en.wikipedia.org/wiki/Ross_the_Boss", "https://en.wikipedia.org/wiki/The_Triumph_of_Steel", "https://en.wikipedia.org/wiki/Warriors_of_the_World", "https://manowar.com/los-angeles-dock-fire-causes-manowar-to-reschedule-return-to-japan/", "https://manowar.com/news", "https://www.creativeman.co.jp/?p=25074", "https://www.loudersound.com/features/grand-magus-talking-about-manowar-is-the-most-metal-thing-ever", "https://www.loudersound.com/features/loudest-concerts-", "https://www.loudersound.com/features/manowar-best-albums", "https://www.loudersound.com/features/manowar-hail-to-england-album-interview", "https://www.loudersound.com/features/manowar-hail-to-england-story-behind-album", "https://www.loudersound.com/features/manowar-story-of-hail-to-england", "https://www.loudersound.com/features/the-10-most-manowar-manowar-songs-ever", "https://www.openculture.com/2013/12/orson-welles-records-two-songs-with-the-1980s-heavy-metal-band-manowar.html"];
+function mwReel() {
+  const reel = el("div", "mw-reel"), tr = el("div", "mw-track"); reel.setAttribute("aria-hidden", "true");
+  const one = ([a, t, y]) => { const c = el("div", "mw-cv"), ph = el("span"), cv = COVERS[a + "|" + t];
+    if (cv) { const im = new Image(); im.loading = "lazy"; im.decoding = "async"; im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = () => im.remove(); im.src = cv.img.replace("600x600bb", "200x200bb"); ph.append(im); }
+    c.append(ph, el("b", null, t), el("small", null, String(y))); return c; };
+  // the list twice, so the strip loops without a seam
+  [...MW_ALBUMS, ...MW_ALBUMS].forEach(x => tr.append(one(x))); reel.append(tr); return reel;
+}
+function renderCol4() {
+  const box = $("#col4Box"); if (!box) return; box.replaceChildren();
+  $("#col4H").textContent = T("MANOWAR特集　偽りのメタルに死を", "MANOWAR: Death to False Metal");
+  $("#col4Lede").textContent = T("編集部がいちばん愛するバンドを、まだ知らない人へ。音量を上げて読んでほしい。", "The band this guide loves most, for anyone who has not met them yet. Turn it up.");
+  box.append(mwReel());
+  colProse(box, LANG === "en" ? COL_MW_EN : COL_MW);
+  const go = el("div", "col-acts"); const b = el("a", "btn steel small", T("バンド辞典でMANOWARを見る", "MANOWAR in the band encyclopedia")); b.href = "#b-" + bslug("Manowar"); go.append(b); box.append(go);
+  const src = el("p", "psrc", T("出典：", "Sources: ")); COL_MW_SRC.forEach((u, k) => { if (k) src.append("、"); src.append(ext(el("a", null, (u.match(/\/\/([^/]+)/) || [, "link"])[1].replace("www.", "") + " ↗"), u)); }); box.append(src);
+}
 /* ---------- reads: the list of features and columns ---------- */
 const READS = [
+  { id: "col4", k: ["特集", "Feature"], t: ["MANOWAR特集　偽りのメタルに死を", "MANOWAR: Death to False Metal"], d: ["血で署名した契約、世界一の音量、5時間1分のライブ。編集部がいちばん愛するバンドを語り尽くす。", "A contract signed in blood, the loudest band on earth, a five-hour show: the band this guide loves most."] },
   { id: "col", k: ["コラム", "Column"], t: ["あの曲、実はメタル", "Heard it on TV? It was metal"], d: ["アニメの主題歌、CM、プロレスの入場曲。メタルは思っているより身近なところで鳴っている。", "Anime themes, TV ads, wrestling entrances: metal is closer than you think."] },
   { id: "col2", k: ["コラム", "Column"], t: ["あのTシャツのバンド", "That band on the T-shirt"], d: ["アベイルやGAP、古着屋で見かけるバンドTシャツ。そのバンドは何者で、どんな音なのか。", "Band tees from GAP, GU and vintage shops: who are the bands, and what do they sound like?"] },
   { id: "col3", k: ["コラム", "Column"], t: ["ライブの楽しみ方は、ジャンルでこんなに違う", "Every genre has its own way to enjoy a show"], d: ["アイドル、ヴィジュアル系、クラシック、ジャズ、そしてメタル。何でもありなのに、誰も置いていかない。", "Idols, visual kei, classical, jazz and metal: anything goes, and nobody gets left behind."] },
@@ -5256,16 +5303,24 @@ function colProse(box, paras) {
   const art = el("article", "col-essay");
   paras.forEach(p => {
     if (p.startsWith("## ")) { art.append(el("h3", null, p.slice(3))); return; }
+    if (p.startsWith(">> ")) { art.append(el("p", "col-shout", p.slice(3))); return; }
+    if (p.startsWith("!! ")) { const [v, c] = p.slice(3).split("|"), st = el("div", "col-stat"); st.append(el("b", null, v), el("span", null, c || "")); art.append(st); return; }
     const ym = p.match(/^\[\[yt:([^|\]]+)\|([^\]]+)\]\]$/); if (ym) { const id = COL_YT[ym[1] + "|" + ym[2]]; if (id) art.append(ytEmbed(id, `${ym[1]}「${ym[2]}」`)); return; }
     const para = el("p");
     p.split(/(\[\[[^\]]+\]\])/).forEach(seg => {
       const m = seg.match(/^\[\[([^|\]]+)\|([^\]]+)\]\]$/);
       if (!m) { if (seg) para.append(seg); return; }
       if (m[1].startsWith("#")) { const a = el("a", "col-in", m[2]); a.href = m[1]; para.append(a); return; }
-      const a = play(el("a", "col-play"), `${m[1]} ${m[2]}`); a.textContent = `「${m[2]}」▶`; a.addEventListener("click", () => track("play/col-essay")); para.append(a);
+      const a = play(el("a", "col-play"), `${m[1]} ${m[2]}`); a.textContent = `「${m[2]}」`; a.addEventListener("click", () => track("play/col-essay")); para.append(a);
     });
     art.append(para);
   });
+  // emphasis lines rise in once as they scroll into view
+  const fx = art.querySelectorAll(".col-shout, .col-stat");
+  if (fx.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .4 });
+    fx.forEach(x => { x.classList.add("fx"); io.observe(x); });
+  }
   box.append(art); return art;
 }
 const COL_ESSAY_TEE = [
@@ -5650,7 +5705,7 @@ const TAB_OF = { ask: 2, recOut: 2, everyday: 1, quizBox: 0 };
 let VIEW = "hub";
 // heavy lists are built the first time their page opens, not at start-up
 const LAZY_DONE = {};
-const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands, fest: renderFest, col: renderCol, col2: renderCol2, col3: renderCol3, reads: renderReads });
+const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands, fest: renderFest, col: renderCol, col2: renderCol2, col3: renderCol3, col4: renderCol4, reads: renderReads });
 function ensureRendered(id) { const f = LAZY_FN()[id]; if (!f || LAZY_DONE[id]) return; LAZY_DONE[id] = true; try { f(); } catch (e) { console.warn("render failed", id, e); } }
 function lazyRenderAll() { Object.keys(LAZY_FN()).forEach(id => { if (LAZY_DONE[id]) { try { LAZY_FN()[id](); } catch (e) {} } else if (typeof VIEW !== "undefined" && VIEW === id) ensureRendered(id); }); }
 function showView(id, fromPop) {
