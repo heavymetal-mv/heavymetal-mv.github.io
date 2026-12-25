@@ -1038,11 +1038,17 @@ html.v2 #bands .play-on{display:none}
 .alb-formed{font-size:.8rem;color:#a9a397}
 .col-badge{background:#7a3db8!important}
 #colBox{display:grid;gap:22px}
-.col-group{display:grid;gap:10px}.col-group h3{font-size:1.02rem;margin:0}
-.col-item{display:grid;gap:4px;padding:12px 14px;border-radius:10px;background:#1b1a18;border-left:3px solid #7a3db8}
-.col-top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.col-song{font-size:1.02rem;color:#ece6dc}.col-art{color:#ffb27a;font-size:.86rem}
+.col-row{border-bottom:1px solid #2a2826}.col-row summary{list-style:none;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"k s" "k a";gap:0 10px;padding:10px 4px;cursor:pointer;align-items:center}
+.col-row summary::-webkit-details-marker{display:none}
+.col-k{grid-area:k;font-size:.66rem;padding:3px 6px;border-radius:5px;background:#2a2826;color:#c9c2b6;white-space:nowrap;align-self:center}
+.col-k-anime{background:#3a2552;color:#e3cdfc}.col-k-cm{background:#4a2c12;color:#ffd2ae}.col-k-sports{background:#123a2c;color:#b5f0d6}.col-k-tv,.col-k-drama{background:#1d2e4a;color:#c6dcff}
+.col-song{grid-area:s;font-size:.98rem;color:#ece6dc;line-height:1.35}.col-art{grid-area:a;color:#ffb27a;font-size:.8rem}
+.col-body{display:grid;gap:6px;padding:0 4px 14px}
 .col-where{margin:0;font-size:.82rem;color:#c9c2b6}.col-ja{margin:0;font-size:.82rem;color:#a9a397;line-height:1.6}
-.col-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.col-src{font-size:.72rem;color:#8d877c;justify-self:start}
+.col-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.col-pick{display:grid;padding:12px 14px;border-radius:12px;background:#1b1a18;border:1px solid #7a3db8}.col-pick h3{margin:0 0 4px}
+.col-chips{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}.col-chips .chip{white-space:nowrap;flex:none;writing-mode:horizontal-tb}
+.col-src{font-size:.72rem;color:#8d877c;justify-self:start}
 .fest-badge{background:#2b5ea8!important;white-space:nowrap;flex:none}
 #festBox{display:grid;gap:22px}
 #festBox h3{font-size:1.02rem;margin:0 0 10px;color:#ece6dc}
@@ -5138,22 +5144,28 @@ function renderCol() {
   $("#colH").textContent = T("あの曲、実はメタル", "Heard it on TV? It was metal");
   $("#colLede").textContent = T("アニメの主題歌、CM、テレビ番組、プロレスの入場曲。メタルを聴かない人でも、どこかで耳にしているメタルの曲を集めました。どれも、どこで使われたかを出典で確かめています。気になった曲は、その場で聴けます。", "Anime themes, TV ads, shows and wrestling entrances: metal songs you may already have heard without knowing it. Every use is checked against a source, and each song is one tap away.");
   const bandOf = n => { const k = n.toLowerCase(); return BAND_DB.find(b => b.n.toLowerCase() === k || [].concat(ALIAS[b.n] || []).some(x => String(x).toLowerCase().split(/[,、|]/).map(y => y.trim()).includes(k))); };
-  const KIND = { anime: T("アニメ", "Anime"), cm: T("CM", "TV ads"), drama: T("ドラマ", "Drama"), tv: T("テレビ番組", "TV shows"), sports: T("スポーツ・プロレス", "Sports & wrestling") };
-  Object.keys(KIND).forEach(k => {
-    const list = COL_TV.filter(x => x[0] === k); if (!list.length) return;
-    const g = el("div", "col-group"); g.append(el("h3", null, `${KIND[k]}（${list.length}）`));
-    list.slice().sort((a, b) => (b[4] || 0) - (a[4] || 0)).forEach(([, ar, so, wk, yr, ja, src]) => {
-      const c = el("article", "col-item");
-      const top = el("div", "col-top"); top.append(el("b", "col-song", `「${so}」`), el("span", "col-art", ar));
-      const where = el("p", "col-where", wk + (yr ? `（${yr}）` : ""));
-      const acts = el("div", "col-acts");
-      const pl = play(el("a", "btn forge small"), `${ar} ${so}`); pl.textContent = T("▶ 聴く", "▶ Listen"); pl.addEventListener("click", () => track("play/col")); acts.append(pl);
-      const b = bandOf(ar); if (b) { const a = el("a", "btn steel small", T("バンド辞典で見る", "In the band encyclopedia")); a.href = "#b-" + bslug(b.n); acts.append(a); }
-      c.append(top, where, LANG === "en" ? "" : el("p", "col-ja", ja), acts, ext(el("a", "col-src", T("出典 ↗", "Source ↗")), src));
-      g.append(c);
-    });
-    box.append(g);
-  });
+  const KIND = { all: T("すべて", "All"), anime: T("アニメ", "Anime"), cm: T("CM", "TV ads"), drama: T("ドラマ", "Drama"), tv: T("テレビ", "TV"), sports: T("スポーツ・プロレス", "Sports") };
+  // one compact row per song; tapping a row opens the fact, the listen button and the source
+  const row = ([k, ar, so, wk, yr, ja, src]) => {
+    const d = el("details", "col-row"), sm = el("summary");
+    sm.append(el("span", "col-k col-k-" + k, KIND[k] || k), el("b", "col-song", so), el("span", "col-art", ar));
+    const body = el("div", "col-body");
+    body.append(el("p", "col-where", wk + (yr ? `（${yr}）` : "")), LANG === "en" ? "" : el("p", "col-ja", ja));
+    const acts = el("div", "col-acts");
+    const pl = play(el("a", "btn forge small"), `${ar} ${so}`); pl.textContent = T("▶ 聴く", "▶ Listen"); pl.addEventListener("click", () => track("play/col")); acts.append(pl);
+    const b = bandOf(ar); if (b) { const a = el("a", "btn steel small", T("バンド辞典で見る", "Band encyclopedia")); a.href = "#b-" + bslug(b.n); acts.append(a); }
+    acts.append(ext(el("a", "col-src", T("出典 ↗", "Source ↗")), src));
+    body.append(acts); d.append(sm, body); return d;
+  };
+  // three songs most people in Japan are likely to know, first
+  const PICK = ["甲賀忍法帖", "The Rumbling", "紅"];
+  const pk = el("div", "col-pick"); pk.append(el("h3", null, T("まずはこの3曲", "Start with these three")));
+  PICK.forEach(t => { const x = COL_TV.find(y => y[2] === t); if (x) { const r = row(x); r.open = true; pk.append(r); } });
+  box.append(pk);
+  const st = { k: "all" }, chips = el("div", "chips col-chips"), list = el("div", "col-list");
+  const draw = () => { list.replaceChildren(); COL_TV.filter(x => (st.k === "all" || x[0] === st.k) && !(x[2] === "甲賀忍法帖" && x[0] === "anime" && st.k === "all" && false)).slice().sort((a, b) => (b[4] || 0) - (a[4] || 0)).forEach(x => list.append(row(x))); };
+  Object.keys(KIND).forEach(k => { const n = k === "all" ? COL_TV.length : COL_TV.filter(x => x[0] === k).length; if (!n) return; const c = el("button", "chip" + (k === "all" ? " on" : ""), `${KIND[k]} ${n}`); c.type = "button"; c.addEventListener("click", () => { st.k = k; chips.querySelectorAll(".chip").forEach(z => z.classList.toggle("on", z === c)); draw(); }); chips.append(c); });
+  const all = el("div", "col-allbox"); all.append(el("h3", null, T("ぜんぶの曲", "All songs")), chips, list); box.append(all); draw();
   box.append(el("p", "fest-note", T("使われた番組やCMの名前と年は、出典に書かれているとおりです。年が分からないものは書いていません。", "Programme and ad names and years are as the sources give them; years are left out where the source has none.")));
 }
 /* ---------- feature: festival headliners, abroad vs Japan ---------- */
