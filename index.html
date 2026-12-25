@@ -4559,29 +4559,28 @@ function keyTrackBox(a, d) {
 // where this album came from and where it led, along the genre family tree
 function lineagePick(a) {
   const [art, , yr, , gid] = a, g = byId[gid]; if (!g) return {};
-  // compare bands by formation year (fallback: first album in the guide); bands formed within 2 years are contemporaries, neither elder nor younger
+  // within the same genre only, compared by the year each band formed (fallback: first album in the guide);
+  // bands formed within 2 years of each other are contemporaries, neither elder nor younger
   if (!window.__firstYr) { window.__firstYr = {}; ALBUMS.forEach(x => { const f = window.__firstYr[x[0]]; if (f == null || x[2] < f) window.__firstYr[x[0]] = x[2]; }); }
   const fy = n => FORMED[n] || window.__firstYr[n], me = fy(art);
-  const best = l => l.sort((p, q) => (isEssential(q) - isEssential(p)) || p[2] - q[2])[0] || null;
-  const elder = x => x[0] !== art && fy(x[0]) <= me - 3 && x[2] <= yr;
-  const younger = x => x[0] !== art && fy(x[0]) >= me + 3 && x[2] >= yr;
-  let before = best(ALBUMS.filter(x => elder(x) && g.par.includes(x[4]))), bg = before && byId[before[4]];
-  if (!before) { before = best(ALBUMS.filter(x => elder(x) && x[4] === gid)); bg = before && g; }
-  let after = best(ALBUMS.filter(x => younger(x) && g.kids.includes(x[4]))), ag = after && byId[after[4]];
-  if (!after) { after = best(ALBUMS.filter(x => younger(x) && x[4] === gid)); ag = after && g; }
-  return { before, after, bg, ag };
+  const same = ALBUMS.filter(x => x[4] === gid && x[0] !== art);
+  // the closest elder and the closest younger band, preferring starter albums when tied
+  const near = (l, d) => l.sort((p, q) => d * (fy(q[0]) - fy(p[0])) || (isEssential(q) - isEssential(p)) || p[2] - q[2])[0] || null;
+  const before = near(same.filter(x => fy(x[0]) <= me - 3 && x[2] <= yr), 1);
+  const after = near(same.filter(x => fy(x[0]) >= me + 3 && x[2] >= yr), -1);
+  return { before, after, bg: before && g, ag: after && g };
 }
 function lineageBox(a) {
   const { before, after, bg, ag } = lineagePick(a); if (!before && !after) return document.createTextNode("");
   const box = el("section", "lineage"), g = byId[a[4]];
-  box.append(el("h3", null, T("どこから来て、どこへつながるか", "Where it came from, where it led")));
+  box.append(el("h3", null, T("同じジャンルの、少し前と少し後", "Same genre: a little earlier, a little later")));
   const node = (x, k, sub) => { const n = el(x === a ? "div" : "button", "ln-node" + (x === a ? " ln-me" : "")); if (x !== a) { n.type = "button"; n.addEventListener("click", () => openAlbum(albSlug(x))); }
     n.dataset.cv = x[0] + "|" + x[1]; const ph = el("span", "cv-ph"); n.append(el("span", "ln-k", k), ph, el("b", null, x[1]), el("span", "ln-a", `${x[0]} · ${x[2]}`), FORMED[x[0]] ? el("span", "ln-f", T(`${FORMED[x[0]]}年結成`, `formed ${FORMED[x[0]]}`)) : "", el("span", "ln-g", sub)); miniCover(n); return n; };
   const row = el("div", "ln-row");
   if (before) row.append(node(before, before[4] === a[4] ? T("同じジャンルの先輩", "Earlier, same genre") : T("系統の先輩", "Elder in the line"), gName(bg)), el("span", "ln-arr", "→"));
   row.append(node(a, T("この1枚", "This album"), gName(g)));
   if (after) row.append(el("span", "ln-arr", "→"), node(after, after[4] === a[4] ? T("同じジャンルの後輩", "Later, same genre") : T("系統の後輩", "Younger in the line"), gName(ag)));
-  box.append(row, el("p", "ln-note", T("系統樹で隣り合うジャンルから選んだ「同じ系統の先輩・後輩」です。先輩・後輩はバンドの結成年で比べ、結成が近いバンドは選びません。直接影響を受けた作品という意味ではありません。", "Elders and younger albums from neighbouring genres on the family tree, compared by the year each band formed (bands formed within a couple of years of each other are left out). Not a claim of direct influence.")));
+  box.append(row, el("p", "ln-note", T("同じジャンルのバンドを、結成年の順に並べています。結成が近い（2年以内の）バンドは選びません。直接影響を受けたという意味ではありません。", "Bands of the same genre, ordered by the year each was formed (bands formed within two years of each other are left out). Not a claim of direct influence.")));
   return box;
 }
 function albDetail(a) {
