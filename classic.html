@@ -384,11 +384,11 @@ body[data-view] section{padding-top:20px}
 .sec-toggle{display:none !important}
 .sec-head{padding-right:24px !important}
 .flag{font-style:normal;margin-right:.25em}
-.people{display:grid;gap:16px}
-.people-list{display:grid;gap:22px}
-.people-group{display:grid;gap:10px}
+.people{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.people-list{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.people-group{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .people-group h3{color:var(--forge)}
-.person{display:grid;gap:6px;padding:14px 16px;background:rgba(0,0,0,.28);border-left:3px solid var(--temper)}
+.person{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px;background:rgba(0,0,0,.28);border-left:3px solid var(--temper)}
 .person .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .person .head b{font-family:var(--f-disp);font-weight:900;font-size:1.08rem;color:var(--chrome)}
 .person .role{font-size:.8rem;color:var(--temper);font-weight:700}
@@ -1035,7 +1035,7 @@ html.v2 #bands .play-on{display:none}
 .ln-a,.ln-g{font-size:.68rem;color:#a9a397;line-height:1.3;overflow-wrap:anywhere}
 .ln-f{font-size:.66rem;color:#8d877c}
 .alb-formed{font-size:.8rem;color:#a9a397}
-.fest-badge{background:#2b5ea8!important}
+.fest-badge{background:#2b5ea8!important;white-space:nowrap;flex:none}
 #festBox{display:grid;gap:22px}
 #festBox h3{font-size:1.02rem;margin:0 0 10px;color:#ece6dc}
 .fest-table{display:grid;gap:2px;font-size:.84rem}
@@ -5437,7 +5437,10 @@ $("#backBtn").addEventListener("click", () => { showView("hub"); window.scrollTo
 function scrollToEl(t) {
   const sec = t.closest("main > section"), bar = sec && sec.querySelector(".alb-tools, .tl-jump:not([hidden])");
   const off = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 96) + (bar && bar.offsetParent && !bar.contains(t) ? bar.offsetHeight : 0) + 10;
-  window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + scrollY - off), behavior: "instant" });
+  // the list may be rebuilt while we wait, so find the element by id again each time
+  const go = () => { const e = (t.id && document.getElementById(t.id)) || t; if (e.isConnected) window.scrollTo({ top: Math.max(0, e.getBoundingClientRect().top + scrollY - off), behavior: "instant" }); };
+  // cards above use content-visibility:auto, so their real height appears only once they are near the screen: correct the jump a few times
+  go(); requestAnimationFrame(() => { go(); setTimeout(go, 120); setTimeout(go, 400); });
 }
 // "go back" after jumping from one entry to another (album → band → person …)
 const BACK = [];
@@ -5454,7 +5457,11 @@ document.addEventListener("click", e => {
   e.preventDefault();
   if (id.startsWith("a-") && openAlbum(id)) return;
   // band cards are built in batches: make sure the target exists before deciding how to jump
-  if (id.startsWith("b-") && !document.getElementById(id)) { ensureRendered("bands"); if (bandFlush) bandFlush(); }
+  if (!document.getElementById(id)) {
+    if (id.startsWith("b-")) { ensureRendered("bands"); if (bandFlush) bandFlush(); }
+    else if (id.startsWith("p-")) ensureRendered("people");
+    else Object.keys(LAZY_FN()).forEach(ensureRendered);
+  }
   const t = document.getElementById(id), entry = t && !t.matches("main > section") && id !== "hub" && id !== "dict";
   // remember where the jump started only for entry-to-entry jumps from inside the content
   if (entry && a.closest("main")) { const from = a.closest("article, .person, .era, li"); BACK.push({ v: VIEW, y: scrollY, id: from && from.id }); if (BACK.length > 20) BACK.shift(); }
