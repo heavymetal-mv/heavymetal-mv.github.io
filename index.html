@@ -848,7 +848,7 @@ html.big .atile{aspect-ratio:auto;min-height:150px}
 .shelf-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
 .shelf-h h3,.alb-allh{margin:0;font-family:var(--f-disp);font-size:1rem;font-weight:900;color:var(--chrome)}
 .alb-allh{margin:6px 0 8px}
-.shelf-all{font:inherit;font-size:.84rem;font-weight:700;background:none;border:0;color:#d98f4e;cursor:pointer;padding:6px 0;min-height:36px}
+.shelf-all{white-space:nowrap;font:inherit;font-size:.84rem;font-weight:700;background:none;border:0;color:#d98f4e;cursor:pointer;padding:6px 0;min-height:36px}
 .shelf-row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;scrollbar-width:thin}
 .shelf-row .atile{flex:none;width:min(40vw,160px);scroll-snap-align:start}
 .alb-shelves,.alb-allh,.alb-grid{padding-right:0}
@@ -4741,7 +4741,7 @@ function lineageBox(a) {
   row.append(node(a, T("この1枚", "This album")));
   if (after) row.append(el("span", "ln-arr", "→"), node(after, la ? T("つながる後輩", "Connected, later") : T("同時代の少し後", "Same genre, a little later"), la));
   if (before || after) box.append(row);
-  const srcs = [lb, la].filter(Boolean);
+  const srcs = [lb, la].filter(Boolean).filter((l, i, arr) => arr.findIndex(x => x.src === l.src) === i);
   const note = el("p", "ln-note", T("「つながる」は、メンバーの移籍や本人が語った影響など、出典で確かめたつながりです。それ以外は、同じジャンル（「エピック」などの札があれば同じ札）のバンドを結成年の順に並べたもので、影響関係を示すものではありません。", "\u201cConnected\u201d means a documented link (a member who moved, an influence they named). Otherwise these are bands of the same genre (and the same tag, if any) ordered by formation year, not a claim of influence."));
   srcs.forEach(l => { note.append(" "); note.append(ext(el("a", null, T("出典 ↗", "Source ↗")), l.src)); });
   box.append(note);
@@ -5349,7 +5349,7 @@ function renderCol4() {
   fold(T(`全アルバム紹介（${COL_MW_DISCO.albums.length}枚）`, `Every album (${COL_MW_DISCO.albums.length})`), T("1枚ずつ、まず聴く1曲つき", "One card each, with the song to play first"), d => d.append(mwDisco()));
   fold(T(`付録：ジョーイ・ディマイオ語録（${COL_MW_Q.length}本）`, `Appendix: Joey DeMaio in his own words (${COL_MW_Q.length})`), T("妥協しない男の言葉を、出典つきで", "A man who never compromised, with sources"), d => d.append(mwQuotes()));
   const go = el("div", "col-acts"); const b = el("a", "btn steel small", T("バンド辞典でMANOWARを見る", "MANOWAR in the band encyclopedia")); b.href = "#b-" + bslug("Manowar"); go.append(b); box.append(go);
-  const src = el("p", "psrc", T("出典：", "Sources: ")); COL_MW_SRC.forEach((u, k) => { if (k) src.append("、"); src.append(ext(el("a", null, (u.match(/\/\/([^/]+)/) || [, "link"])[1].replace("www.", "") + " ↗"), u)); }); box.append(src);
+  const src = el("p", "psrc", T("出典：", "Sources: ")), cnt = {}; COL_MW_SRC.forEach((u, k) => { const d = (u.match(/\/\/([^/]+)/) || [, "link"])[1].replace("www.", ""); cnt[d] = (cnt[d] || 0) + 1; if (k) src.append("、"); src.append(ext(el("a", null, d + (COL_MW_SRC.filter(x => x.includes(d)).length > 1 ? ` (${cnt[d]})` : "") + " ↗"), u)); }); box.append(src);
 }
 /* ---------- reads: the list of features and columns ---------- */
 const READS = [
@@ -5735,6 +5735,8 @@ function glossify(root, lang = LANG) {
     const t = node.nodeValue; re.lastIndex = 0; let m, last = 0, changed = false; const frag = document.createDocumentFragment();
     while ((m = re.exec(t))) {
       const id = map[m[0].toLowerCase()]; if (!id || seen.has(id)) continue;
+      const kata = c => /[\u30a0-\u30ff]/.test(c || ""), w = m[0], pre = t[m.index - 1], post = t[m.index + w.length];
+      if (kata(w[0]) && kata(pre)) continue; if (kata(w[w.length - 1]) && kata(post) && post !== "ー") continue;
       seen.add(id); changed = true;
       const b = el("button", "term", m[0]); b.type = "button"; b.dataset.t = id;
       frag.append(t.slice(last, m.index), b); last = m.index + m[0].length;
