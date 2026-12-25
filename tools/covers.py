@@ -70,6 +70,9 @@ def pick(res, art, ttl, yr):
 
 # store names that differ from the guide's (US title, romanised name, original script)
 ALT = {
+    "Negură Bunget|Om": [("Negura Bunget", "Om")],
+    "Hermética|Ácido argentino": [("Hermetica", "Acido Argentino")],
+    "Batushka|Hospodi": [("Batushka", "Господи")],
     "Amorphis|Tales from the Thousand Lakes": [("Amorphis", "Tales from the Thousand Lakes / Black Winter Day")],
     "Architects|Lost Forever // Lost Together": [("Architects", "Lost Forever / Lost Together")],
     "Sólstafir|Svartir Sandar": [("Solstafir", "Svartir Sandar"), ("Sólstafir", "Svartir Sandar")],
@@ -84,7 +87,7 @@ ALT = {
     "Hanabie.|Reborn Superstar!": [("Hanabie.", "Reborn Superstar!"), ("花冷え。", "Reborn Superstar!")],
     "Judas Priest|Killing Machine": [("Judas Priest", "Hell Bent for Leather")],
     "Extreme|Pornograffitti": [("Extreme", "Extreme II: Pornograffitti")],
-    "Yngwie J. Malmsteen|Rising Force": [("Yngwie Malmsteen", "Rising Force"), ("Yngwie Malmsteen's Rising Force", "Rising Force")],
+    "Yngwie J. Malmsteen|Rising Force": [("Yngwie Malmsteen", "Yngwie J. Malmsteen's Rising Force"), ("Yngwie Malmsteen", "Rising Force")],
     "Sabbat (UK)|History of a Time to Come": [("Sabbat", "History of a Time to Come")],
     "Down|Down II: A Bustle in Your Hedgerow": [("Down", "Down II")],
     "マキシマム ザ ホルモン|ぶっ生き返す": [("Maximum the Hormone", "Buiikikaesu"), ("Maximum the Hormone", "Bu-ikikaesu")],
