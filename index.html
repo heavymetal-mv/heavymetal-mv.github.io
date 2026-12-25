@@ -910,7 +910,7 @@ html.v2 footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 html.v2 nav.top .row{display:none}
 html.v2 .set-lang .lang{display:flex !important;gap:8px}
 html.v2 .sec-head .lede{display:none}
-html.v2 #fest .sec-head .lede,html.v2 #col .sec-head .lede{display:block;font-size:.86rem;line-height:1.7;color:#c9c2b6}
+html.v2 #fest .sec-head .lede,html.v2 #col .sec-head .lede,html.v2 #col2 .sec-head .lede{display:block;font-size:.86rem;line-height:1.7;color:#c9c2b6}
 html.v2 main{padding-bottom:84px}
 html.v2 main .plate:not(.v2-keep){background-image:none !important;background-color:#181818;border:1px solid #262626;box-shadow:none;clip-path:none}
 html.v2 #hub,html.v2 .hero .lede,html.v2 .hero .abyss-line,html.v2 .hero .eyebrow,html.v2 .fs-hint{display:none !important}
@@ -1037,8 +1037,11 @@ html.v2 #bands .play-on{display:none}
 .ln-f{font-size:.66rem;color:#8d877c}
 .alb-formed{font-size:.8rem;color:#a9a397}
 .col-badge{background:#7a3db8!important}
-#colBox{display:grid;gap:22px}
-.col-row{border-bottom:1px solid #2a2826}.col-row summary{list-style:none;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"k s" "k a";gap:0 10px;padding:10px 4px;cursor:pointer;align-items:center}
+#colBox,#col2Box{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+#colBox *,#col2Box *{min-width:0;overflow-wrap:anywhere}
+#col2Box{gap:0}.tee-k{margin:4px 0 0;font-size:.76rem;color:#ffb27a}.tee-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.8rem;color:#c9c2b6;line-height:1.55}.tee-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 6px}.tee-list li b{color:#ffb27a}.tee-list li .col-src{grid-column:2}
+.col-pick .col-row:last-child{border-bottom:0}.col-pick .col-body{padding-bottom:10px}
+.col-row{border-bottom:1px solid #2a2826}.col-row summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"k s" "k a";gap:0 10px;padding:10px 4px;cursor:pointer;align-items:center}
 .col-row summary::-webkit-details-marker{display:none}
 .col-k{grid-area:k;font-size:.66rem;padding:3px 6px;border-radius:5px;background:#2a2826;color:#c9c2b6;white-space:nowrap;align-self:center}
 .col-k-anime{background:#3a2552;color:#e3cdfc}.col-k-cm{background:#4a2c12;color:#ffd2ae}.col-k-sports{background:#123a2c;color:#b5f0d6}.col-k-tv,.col-k-drama{background:#1d2e4a;color:#c6dcff}
@@ -1046,7 +1049,7 @@ html.v2 #bands .play-on{display:none}
 .col-body{display:grid;gap:6px;padding:0 4px 14px}
 .col-where{margin:0;font-size:.82rem;color:#c9c2b6}.col-ja{margin:0;font-size:.82rem;color:#a9a397;line-height:1.6}
 .col-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.col-pick{display:grid;padding:12px 14px;border-radius:12px;background:#1b1a18;border:1px solid #7a3db8}.col-pick h3{margin:0 0 4px}
+.col-pick{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 12px;border-radius:12px;background:#1b1a18;border:1px solid #7a3db8}.col-pick h3{margin:0 0 4px}
 .col-chips{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}.col-chips .chip{white-space:nowrap;flex:none;writing-mode:horizontal-tb}
 .col-src{font-size:.72rem;color:#8d877c;justify-self:start}
 .fest-badge{background:#2b5ea8!important;white-space:nowrap;flex:none}
@@ -1597,6 +1600,15 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
       <p class="lede" id="colLede"></p>
     </div>
     <div id="colBox"></div>
+  </section>
+
+  <section id="col2">
+    <div class="sec-head">
+      <p class="eyebrow">Column</p>
+      <h2 class="chromed" id="col2H">あのTシャツのバンド</h2>
+      <p class="lede" id="col2Lede"></p>
+    </div>
+    <div id="col2Box"></div>
   </section>
 
   <section id="fest">
@@ -5058,6 +5070,8 @@ function renderHomeV2(box) {
     fb.addEventListener("click", () => { track("home/fest"); showView("fest"); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(fb); }
   { const cb = el("button", "v2-newline v2-fest"); cb.type = "button"; cb.append(el("span", "new-badge fest-badge col-badge", T("コラム", "Column")), el("span", null, T("あの曲、実はメタル（アニメ・CM・テレビ）", "Heard it on TV? Metal in anime, ads and shows")), el("span", "v2-go", "→"));
     cb.addEventListener("click", () => { track("home/col"); showView("col"); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(cb); }
+  { const cb = el("button", "v2-newline v2-fest"); cb.type = "button"; cb.append(el("span", "new-badge fest-badge col-badge", T("コラム", "Column")), el("span", null, T("あのTシャツのバンド（GAP・GU・古着で見かける）", "That band on the T-shirt")), el("span", "v2-go", "→"));
+    cb.addEventListener("click", () => { track("home/col2"); showView("col2"); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(cb); }
   box.append(searchBox(false));
   // where to start: three ways in, then situations
   const st = el("section", "v2-start"); st.append(el("h2", null, T("メタル、何から聴けばいい？", "Metal: where do I start?")));
@@ -5146,11 +5160,11 @@ function renderCol() {
   const bandOf = n => { const k = n.toLowerCase(); return BAND_DB.find(b => b.n.toLowerCase() === k || [].concat(ALIAS[b.n] || []).some(x => String(x).toLowerCase().split(/[,、|]/).map(y => y.trim()).includes(k))); };
   const KIND = { all: T("すべて", "All"), anime: T("アニメ", "Anime"), cm: T("CM", "TV ads"), drama: T("ドラマ", "Drama"), tv: T("テレビ", "TV"), sports: T("スポーツ・プロレス", "Sports") };
   // one compact row per song; tapping a row opens the fact, the listen button and the source
-  const row = ([k, ar, so, wk, yr, ja, src]) => {
+  const row = ([k, ar, so, wk, yr, ja, src], pick) => {
     const d = el("details", "col-row"), sm = el("summary");
     sm.append(el("span", "col-k col-k-" + k, KIND[k] || k), el("b", "col-song", so), el("span", "col-art", ar));
     const body = el("div", "col-body");
-    body.append(el("p", "col-where", wk + (yr ? `（${yr}）` : "")), LANG === "en" ? "" : el("p", "col-ja", ja));
+    body.append(el("p", "col-where", wk + (yr ? `（${yr}）` : "")), LANG === "en" || pick ? "" : el("p", "col-ja", ja));
     const acts = el("div", "col-acts");
     const pl = play(el("a", "btn forge small"), `${ar} ${so}`); pl.textContent = T("▶ 聴く", "▶ Listen"); pl.addEventListener("click", () => track("play/col")); acts.append(pl);
     const b = bandOf(ar); if (b) { const a = el("a", "btn steel small", T("バンド辞典で見る", "Band encyclopedia")); a.href = "#b-" + bslug(b.n); acts.append(a); }
@@ -5160,13 +5174,35 @@ function renderCol() {
   // three songs most people in Japan are likely to know, first
   const PICK = ["甲賀忍法帖", "The Rumbling", "紅"];
   const pk = el("div", "col-pick"); pk.append(el("h3", null, T("まずはこの3曲", "Start with these three")));
-  PICK.forEach(t => { const x = COL_TV.find(y => y[2] === t); if (x) { const r = row(x); r.open = true; pk.append(r); } });
+  PICK.forEach(t => { const x = COL_TV.find(y => y[2] === t); if (x) { const r = row(x, true); r.open = true; pk.append(r); } });
   box.append(pk);
   const st = { k: "all" }, chips = el("div", "chips col-chips"), list = el("div", "col-list");
   const draw = () => { list.replaceChildren(); COL_TV.filter(x => (st.k === "all" || x[0] === st.k) && !(x[2] === "甲賀忍法帖" && x[0] === "anime" && st.k === "all" && false)).slice().sort((a, b) => (b[4] || 0) - (a[4] || 0)).forEach(x => list.append(row(x))); };
   Object.keys(KIND).forEach(k => { const n = k === "all" ? COL_TV.length : COL_TV.filter(x => x[0] === k).length; if (!n) return; const c = el("button", "chip" + (k === "all" ? " on" : ""), `${KIND[k]} ${n}`); c.type = "button"; c.addEventListener("click", () => { st.k = k; chips.querySelectorAll(".chip").forEach(z => z.classList.toggle("on", z === c)); draw(); }); chips.append(c); });
   const all = el("div", "col-allbox"); all.append(el("h3", null, T("ぜんぶの曲", "All songs")), chips, list); box.append(all); draw();
   box.append(el("p", "fest-note", T("使われた番組やCMの名前と年は、出典に書かれているとおりです。年が分からないものは書いていません。", "Programme and ad names and years are as the sources give them; years are left out where the source has none.")));
+}
+/* ---------- column 2: the band on that T-shirt ---------- */
+// [band, who they are (ja), source for that, [[year, where it was seen (ja), source]]]
+const COL_TEE = [["Nirvana","ニルヴァーナはシアトル発のグランジ・ムーブメントを代表する人気バンドで、グランジはパンクとヘヴィメタルの両方をルーツに持つとされる。","https://www.wikiwand.com/simple/articles/Nirvana_(band)",[[2026,"WEGOの2026年春の古着売れ筋で1位はバンドTシャツで、ニルヴァーナ、ガンズ・アンド・ローゼズ、メタリカ、ストーンズ、レッチリなどが人気だった。","https://www.wwdjapan.com/?p=2431449"],[2025,"OCEANSによると、サイズ感の良い90年代のニルヴァーナTは平均7万〜8万円で、希少な一枚は100万円を超えることもある。","https://oceans.tokyo.jp/article/detail/51576"],[2024,"GAPが2024年3月19日、ニルヴァーナなど伝説的アーティストのバンドTシャツを一部店舗と公式オンラインで税込4,990円で発売した。","https://www.fashionsnap.com/article/2024-03-15/gap-bandtee/"],[2024,"GAPは2024年8月27日、ニルヴァーナを含む8組のアーティストTシャツを全国のGAPストアと公式オンラインで各5,990円で発売した。","https://www.wwdjapan.com/?p=1894326"],[2024,"200枚以上のレアなニルヴァーナTを収めた写真集『NIRVANA T-SHIRT BOOK HOW LOWNG?』がリットーミュージックから12月20日に発売された。","https://www.fashionsnap.com/article/2024-11-06/nirvana-tshirt-book/"],[2018,"2018年のOCEANSの記事は、ジャスティン・ビーバーが着用したデザインのニルヴァーナTが世界的に値上がりしたと伝えている。","https://oceans.tokyo.jp/article/detail/21893"]]],["Metallica","メタリカはスレイヤー、メガデス、アンスラックスとともに米国スラッシュメタルの『ビッグ4（四天王）』と呼ばれる。","https://en.wikipedia.org/wiki/Thrash_metal",[[2026,"OCEANSの2026年8月のスナップ企画では、26歳の男性が『メタルの王者』メタリカのTシャツ（Monkey Time）をコーディネートの主役にしていた。","https://oceans.tokyo.jp/article/detail/55265"],[2026,"WEGOの2026年春の古着売れ筋で1位はバンドTシャツで、ニルヴァーナ、ガンズ・アンド・ローゼズ、メタリカ、ストーンズ、レッチリなどが人気だった。","https://www.wwdjapan.com/?p=2431449"],[2025,"アーティストMADSAKIとメタリカのコラボTシャツ4型が2025年6月13日に発売され、PARADISE TOKYOではポップアップも開かれた。","https://www.fashionsnap.com/article/2025-06-04/madsaki-metallica/"],[2024,"2024年のマネーポストWEBの記事で、30年以上メタルTを着る50代男性が『今ではファストファッションのチェーン店でもAC/DCやメタリカのTシャツを売っている』と語っている。","https://www.moneypost.jp/1206072/2/"],[2017,"2017年のGUのロックTラインナップには、メタリカやニルヴァーナ、セックス・ピストルズなどが並び、グラフィックTは790円だった。","https://oggi.jp/190998"]]],["Guns N' Roses","ガンズ・アンド・ローゼズは1985年にロサンゼルスで結成されたハードロック・バンドで、パンクやブルース、メタルを混ぜた初期サウンドのデビュー作『Appetite for Destruction』は米国で最も売れたデビュー・アルバムになった。","https://en.wikipedia.org/wiki/Guns_N%27_Roses",[[2026,"WEGOの2026年春の古着売れ筋で1位はバンドTシャツで、ニルヴァーナ、ガンズ・アンド・ローゼズ、メタリカ、ストーンズ、レッチリなどが人気だった。","https://www.wwdjapan.com/?p=2431449"],[2025,"GAPは2025年10月3日にビリー・アイリッシュやニルヴァーナなどの音楽Tシャツを各7,990円で発売し、同ページにはガンズ・アンド・ローゼズのグラフィックTも並んだ。","https://www.fashionsnap.com/article/2025-10-01/gap-vintage-music-tees/"],[2024,"GAPは5月21日から、ガンズ・アンド・ローゼズやローリング・ストーンズなどのコラボTシャツを一部店舗と公式オンラインで税込4,990円で販売した。","https://hypebeast.com/jp/2024/5/gap-the-rolling-stones-elton-jhon-bob-marle-guns-n-roses-bastie-boys-the-notorious-big-collabo-t-shirt-release-info"]]],["AC/DC","AC/DCは1973年にシドニーで結成されたオーストラリアのバンドで、ハードロックやヘヴィメタルとも呼ばれるが本人たちは『ロックンロール』と称し、『Back in Black』は史上2番目に売れたアルバムとされる。","https://en.wikipedia.org/wiki/AC/DC",[[2024,"GAPのバンドTシリーズにはAC/DCも入り、1979年の北米ツアー『Highway To Hell』のグラフィックを前面に、背面にツアー都市名を配したデザインだった。","https://oceans.tokyo.jp/article/detail/46136"],[2024,"2024年のマネーポストWEBの記事で、30年以上メタルTを着る50代男性が『今ではファストファッションのチェーン店でもAC/DCやメタリカのTシャツを売っている』と語っている。","https://www.moneypost.jp/1206072/2/"]]],["The Rolling Stones","ローリング・ストーンズは1962年にロンドンで結成され、ビートルズやキンクスとともに1960年代の『ブリティッシュ・インヴェイジョン』を牽引した。","https://wikiwand.com/simple/Rolling_Stones",[[2025,"GUは2025年8月12日、ブラーとローリング・ストーンズをテーマにTシャツ（1,290円）や下着、靴下を一部店舗と公式オンラインで発売した。","https://www.wwdjapan.com/articles/2179688"],[2019,"GUは2019年3月4日、ローリング・ストーンズのベロマークをあしらったグラフィックTシャツをメンズ・ウィメンズ・キッズで全国発売した。","https://www.fashionsnap.com/article/2019-02-05/gu-therollingstones/"]]],["Led Zeppelin","レッド・ツェッペリンはハードロックとヘヴィメタルの源流（元祖）の一つとされ、『Led Zeppelin II』はヘヴィメタルの音楽的出発点と評されている。","https://wikiwand.com/en/Led_Zeppelin",[[2025,"GAPは2025年1月25日から、レッド・ツェッペリンなど5組のコラボTシャツをアウトレットを除く全国店舗と公式オンラインで税込7,990円で販売した。","https://hypebeast.com/jp/2025/1/gap-2pac-red-hot-chili-peppers-sonic-youth-led-zeppelin-willie-nelson-colla-t-shirt-release-info"]]],["Sonic Youth","ソニック・ユースはレーベルのゲフィンにニルヴァーナを推薦したとされ、映画『1991: The Year Punk Broke』ではニルヴァーナが前座として登場するなど、グランジ／オルタナ・ブームの橋渡し役だった。","https://www.encyclopedia.com/education/news-wires-white-papers-and-books/sonic-youth-1",[[2025,"同じGAPの2025年春シリーズには、ソニック・ユースのTシャツも含まれていた。","https://hypebeast.com/jp/2025/1/gap-2pac-red-hot-chili-peppers-sonic-youth-led-zeppelin-willie-nelson-colla-t-shirt-release-info"]]],["Ramones","ラモーンズはパンク・ロックの最初期のバンドの一つとされ、米国内外でパンク・ムーブメントを確立するのに貢献した。","https://en.wikipedia.org/wiki/Ramones",[[2025,"GAPは2025年3月、ラモーンズやニルヴァーナ、ローリング・ストーンズなどのTシャツを各7,990円で発売した。","https://www.wwdjapan.com/articles/2068755"]]],["Iron Maiden","アイアン・メイデンは『NWOBHM（ニュー・ウェイヴ・オブ・ブリティッシュ・ヘヴィ・メタル）』の先駆者で、40年以上ほぼ全作品にマスコット『エディ』を登場させている。","https://en.wikipedia.org/wiki/Iron_Maiden",[[2025,"ビューティフルピープルは2025年、アイアン・メイデンの1988年ツアーポスターを基にしたTシャツとニットを発売し、マスコットのエディが馬に乗る図柄を使った。","https://www.fashionsnap.com/article/2025-06-18/beautifulpeople-iron-maiden/"]]],["Motörhead","モーターヘッドはパンクとヘヴィメタルを本格的に融合させた最初のバンドとも評され、その速いサウンドはNWOBHMや後のスラッシュメタルの重要な手本になった。","https://en.wikipedia.org/wiki/NWOBHM",[[2021,"ネイバーフッドは2021年1月2日、レミー・キルミスターが率いたモーターヘッドとのコラボアパレルを発売した。","https://hypebeast.com/2020/12/motorhead-neighborhood-collaboration-collection-fw20"]]],["Misfits","ミスフィッツはB級ホラー趣味のパンクで『ホラー・ロック』と呼ばれ、メタリカが『Garage Inc.』で3曲をカバーするなどメタル勢を通じて広く知られるようになった。","https://www.encyclopedia.com/education/news-wires-white-papers-and-books/misfits",[[2024,"ジュンヤ ワタナベは2024年8月、ミスフィッツのシンボル『クリムゾン・ゴースト』をプリントしたTシャツを一部店舗で発売した。","https://www.fashionsnap.com/article/2024-08-01/junyawatanabe-misfits-tshirt/"]]],["Red Hot Chili Peppers","レッチリは1982年にロサンゼルスで結成され、オルタナティブ、ファンク、パンク、ハードロック、ヒップホップなどを混ぜたサウンドで知られる。","https://en.wikipedia.org/wiki/Red_Hot_Chili_Peppers",[[2025,"ジャーナル スタンダードは2025年6月、写真家ロス・ハルフィンが撮影したレッチリの写真を使ったTシャツを各9,350円で発売した。","https://www.wwdjapan.com/articles/2135752"]]]];
+function renderCol2() {
+  const box = $("#col2Box"); if (!box) return; box.replaceChildren();
+  $("#col2H").textContent = T("あのTシャツのバンド", "That band on the T-shirt");
+  $("#col2Lede").textContent = T("GAPやGUの店頭、古着屋、ブランドのコラボ。音楽を聴かなくても、Tシャツでは見たことがあるバンドは多いはず。どこで売られていたかと、どんなバンドなのかを並べました。気になったら、その場で聴けます。", "From GAP and GU shelves to vintage shops and designer collaborations: bands you may know from a T-shirt before you ever heard them. Where each shirt turned up, who the band are, and one tap to listen.");
+  const bandOf = n => { const k = n.toLowerCase(); return BAND_DB.find(b => b.n.toLowerCase() === k); };
+  COL_TEE.forEach(([n, h, h2, its]) => {
+    const d = el("details", "col-row"), sm = el("summary");
+    const last = its.map(x => x[0]).filter(Boolean).sort().reverse()[0];
+    sm.append(el("span", "col-k col-k-cm", T(`${its.length}件`, String(its.length))), el("b", "col-song", n), el("span", "col-art", last ? T(`最近では${last}年`, `latest ${last}`) : ""));
+    const body = el("div", "col-body");
+    if (h && LANG !== "en") { const p = el("p", "col-where", T("どんなバンド？ ", "") + h); body.append(p); if (h2) body.append(ext(el("a", "col-src", T("出典 ↗", "Source ↗")), h2)); }
+    const ul = el("ul", "tee-list"); its.forEach(([y, t, u]) => { const li = el("li"); li.append(el("b", null, y ? String(y) : "—"), el("span", null, LANG === "en" ? "" : t), ext(el("a", "col-src", T("出典 ↗", "Source ↗")), u)); ul.append(li); });
+    body.append(el("p", "tee-k", T("どこで見かけた？", "Where it turned up")), ul);
+    const acts = el("div", "col-acts"); const pl = play(el("a", "btn forge small"), n); pl.textContent = T("▶ 聴く", "▶ Listen"); pl.addEventListener("click", () => track("play/col2")); acts.append(pl);
+    const b = bandOf(n); if (b) { const a = el("a", "btn steel small", T("バンド辞典で見る", "Band encyclopedia")); a.href = "#b-" + bslug(b.n); acts.append(a); }
+    body.append(acts); d.append(sm, body); box.append(d);
+  });
+  box.append(el("p", "fest-note", T("メタル以外のロックやパンクのバンドも入っています。Tシャツから、その周りにいるメタルのバンドへたどってみてください。", "Some are rock or punk rather than metal: follow them from the shirt to the metal bands around them.")));
 }
 /* ---------- feature: festival headliners, abroad vs Japan ---------- */
 // FEST.fests: [{id, n, cc, side ("o" abroad / "j" Japan), ed: [[year, [headliners], label]], src: [urls]}]; FEST.formed: {name: year}
@@ -5426,7 +5462,7 @@ const TAB_OF = { ask: 2, recOut: 2, everyday: 1, quizBox: 0 };
 let VIEW = "hub";
 // heavy lists are built the first time their page opens, not at start-up
 const LAZY_DONE = {};
-const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands, fest: renderFest, col: renderCol });
+const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands, fest: renderFest, col: renderCol, col2: renderCol2 });
 function ensureRendered(id) { const f = LAZY_FN()[id]; if (!f || LAZY_DONE[id]) return; LAZY_DONE[id] = true; try { f(); } catch (e) { console.warn("render failed", id, e); } }
 function lazyRenderAll() { Object.keys(LAZY_FN()).forEach(id => { if (LAZY_DONE[id]) { try { LAZY_FN()[id](); } catch (e) {} } else if (typeof VIEW !== "undefined" && VIEW === id) ensureRendered(id); }); }
 function showView(id, fromPop) {
