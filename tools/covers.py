@@ -8,6 +8,9 @@ HTML = "index.html"; OUT = "covers.json"
 src = open(HTML, encoding="utf-8").read()
 i = src.index("const ALBUMS"); j = src.index("];", i)
 albums = re.findall(r'\["((?:[^"\\]|\\.)+)","((?:[^"\\]|\\.)+)",(\d{4})', src[i:j])
+# albums shown only in columns (e.g. a band's full discography), not in the guide itself
+if os.path.exists("tools/extra_albums.json"):
+    albums += [(a, t, str(y)) for a, t, y in json.load(open("tools/extra_albums.json", encoding="utf-8"))]
 covers = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
 miss = json.load(open("tools/misses.json", encoding="utf-8")) if os.path.exists("tools/misses.json") else {}
 
