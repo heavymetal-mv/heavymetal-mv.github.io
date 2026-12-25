@@ -1036,6 +1036,9 @@ html.v2 #bands .play-on{display:none}
 .ln-a,.ln-g{font-size:.68rem;color:#a9a397;line-height:1.3;overflow-wrap:anywhere}
 .ln-f{font-size:.66rem;color:#8d877c}
 .alb-formed{font-size:.8rem;color:#a9a397}
+.col-essay{display:grid;gap:12px;font-size:.95rem;line-height:1.9;color:#e4ded3}.col-essay p{margin:0}.col-essay h3{margin:10px 0 0;font-size:1.05rem;color:#ffb27a}
+.col-play{color:#ffcf9e;text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px;white-space:normal}.col-in{color:#9fd0ff}
+.reads{display:grid;gap:10px}.read-card{display:grid;gap:4px;text-align:left;width:100%;font:inherit;color:#ece6dc;padding:14px;border-radius:12px;border:1px solid #3a3530;background:#1b1a18;cursor:pointer}.read-card b{font-size:1.02rem}.read-card span{font-size:.8rem;color:#a9a397;line-height:1.5}.read-card .read-k{font-size:.68rem;color:#ffb27a;letter-spacing:.08em}
 .col-badge{background:#7a3db8!important}
 #colBox,#col2Box{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 #colBox *,#col2Box *{min-width:0;overflow-wrap:anywhere}
@@ -1591,6 +1594,14 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
       <p class="lede" id="enjoyLede">聴くだけで終わらせない。ライブで起きること、初めてのときの場所選び、日本のフェス、メタルTシャツの文化。</p>
     </div>
     <div class="plate enjoy" id="enjoyBox"></div>
+  </section>
+
+  <section id="reads">
+    <div class="sec-head">
+      <p class="eyebrow">Reads</p>
+      <h2 class="chromed" id="readsH">読みもの</h2>
+    </div>
+    <div id="readsBox" class="reads"></div>
   </section>
 
   <section id="col">
@@ -5066,12 +5077,8 @@ function renderHomeV2(box) {
     const nn = ALBUMS.filter(isNew).length;
     if (nn) { const nb = el("button", "v2-newline"); nb.type = "button"; nb.append(el("span", "new-badge", "NEW"), el("span", null, T(`新しく入った名盤 ${nn}枚`, `${nn} newly added albums`)), el("span", "v2-go", "→"));
       nb.addEventListener("click", () => { track("home/new"); ensureRendered("albums"); openSec("albums"); setTimeout(() => window.albNew && window.albNew(), 0); }); box.append(nb); } }
-  { const fb = el("button", "v2-newline v2-fest"); fb.type = "button"; fb.append(el("span", "new-badge fest-badge", T("特集", "Feature")), el("span", null, T("フェスのトリで見る世代交代（海外と日本）", "Festival headliners: the generation gap, abroad vs Japan")), el("span", "v2-go", "→"));
-    fb.addEventListener("click", () => { track("home/fest"); showView("fest"); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(fb); }
-  { const cb = el("button", "v2-newline v2-fest"); cb.type = "button"; cb.append(el("span", "new-badge fest-badge col-badge", T("コラム", "Column")), el("span", null, T("あの曲、実はメタル（アニメ・CM・テレビ）", "Heard it on TV? Metal in anime, ads and shows")), el("span", "v2-go", "→"));
-    cb.addEventListener("click", () => { track("home/col"); showView("col"); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(cb); }
-  { const cb = el("button", "v2-newline v2-fest"); cb.type = "button"; cb.append(el("span", "new-badge fest-badge col-badge", T("コラム", "Column")), el("span", null, T("あのTシャツのバンド（GAP・GU・古着で見かける）", "That band on the T-shirt")), el("span", "v2-go", "→"));
-    cb.addEventListener("click", () => { track("home/col2"); showView("col2"); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(cb); }
+  { const rb = el("button", "v2-newline v2-fest"); rb.type = "button"; rb.append(el("span", "new-badge fest-badge col-badge", T("読みもの", "Reads")), el("span", null, T(`特集とコラム ${READS.length}本（フェスのトリ、アニメ・CMのメタル…）`, `${READS.length} features and columns`)), el("span", "v2-go", "→"));
+    rb.addEventListener("click", () => { track("home/reads"); showView("reads"); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(rb); }
   box.append(searchBox(false));
   // where to start: three ways in, then situations
   const st = el("section", "v2-start"); st.append(el("h2", null, T("メタル、何から聴けばいい？", "Metal: where do I start?")));
@@ -5150,13 +5157,63 @@ let bandFilter = null; let bandFlush = null;
 // on the site each band's history and sources live in bands.json and load the first time a "More" opens
 let BAND_TXT = null;
 const loadBandText = () => BAND_TXT || (BAND_TXT = fetch("bands.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => { BAND_DB.forEach(b => { const x = m[b.n]; if (x) { b.h = x[0]; b.src = x[1]; } }); }).catch(e => { BAND_TXT = null; throw e; }));
+/* ---------- reads: the list of features and columns ---------- */
+const READS = [
+  { id: "col", k: ["コラム", "Column"], t: ["あの曲、実はメタル", "Heard it on TV? It was metal"], d: ["アニメの主題歌、CM、プロレスの入場曲。メタルは思っているより身近なところで鳴っている。", "Anime themes, TV ads, wrestling entrances: metal is closer than you think."] },
+  { id: "col2", k: ["コラム", "Column"], t: ["あのTシャツのバンド", "That band on the T-shirt"], d: ["GAPやGU、古着屋で見かけるバンドTシャツ。そのバンドは何者で、どんな音なのか。", "Band tees from GAP, GU and vintage shops: who are the bands, and what do they sound like?"] },
+  { id: "fest", k: ["特集", "Feature"], t: ["フェスのトリで見る世代交代", "Festival headliners and the generation gap"], d: ["海外と日本のフェスで、トリを務めたバンドの結成年を比べる。", "Comparing headliners' formation years, abroad and in Japan."] },
+];
+function renderReads() {
+  const box = $("#readsBox"); if (!box) return; box.replaceChildren(); $("#readsH").textContent = T("読みもの", "Reads");
+  READS.forEach(r => { const c = el("button", "read-card"); c.type = "button"; c.append(el("span", "read-k", T(...r.k)), el("b", null, T(...r.t)), el("span", null, T(...r.d))); c.addEventListener("click", () => { track("reads/" + r.id); showView(r.id); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(c); });
+}
+/* ---------- columns: shared prose renderer ---------- */
+// paragraphs may contain [[artist|song]] (inline listen link) and [[#b-slug|text]] (in-site link)
+function colProse(box, paras) {
+  const art = el("article", "col-essay");
+  paras.forEach(p => {
+    if (p.startsWith("## ")) { art.append(el("h3", null, p.slice(3))); return; }
+    const para = el("p");
+    p.split(/(\[\[[^\]]+\]\])/).forEach(seg => {
+      const m = seg.match(/^\[\[([^|\]]+)\|([^\]]+)\]\]$/);
+      if (!m) { if (seg) para.append(seg); return; }
+      if (m[1].startsWith("#")) { const a = el("a", "col-in", m[2]); a.href = m[1]; para.append(a); return; }
+      const a = play(el("a", "col-play"), `${m[1]} ${m[2]}`); a.textContent = `「${m[2]}」▶`; a.addEventListener("click", () => track("play/col-essay")); para.append(a);
+    });
+    art.append(para);
+  });
+  box.append(art); return art;
+}
+const COL_ESSAY_TV = [
+  "メタルを「聴いたことがない」と思っている人でも、実はもう耳にしていることが多い。入口はたいてい、アニメの主題歌やCM、スポーツ中継だ。",
+  "## アニメの主題歌は、いちばん身近な入口",
+  "『進撃の巨人』The Final Season Part 2のオープニング[[SiM|The Rumbling]]は、2022年1月からNHK総合で流れた。SiMは翌年の完結編（前編）でも[[SiM|UNDER THE TREE]]を担当している。",
+  "マキシマム ザ ホルモンは、2006年に『DEATH NOTE』第2期のオープニング[[マキシマム ザ ホルモン|What's up, people?!]]を手がけ、2022年には『チェンソーマン』第3話のエンディング[[マキシマム ザ ホルモン|刃渡り2億センチ]]も担当した。",
+  "ほかにも、BAND-MAIDは2024年から2025年にかけて『グレンダイザーU』『全修。』『ロックは淑女の嗜みでして』『桃源暗鬼』と主題歌が続いた。coldrainは『炎炎ノ消防隊』、Fear, and Loathing in Las Vegasは『寄生獣 セイの格率』や『バキ』のオープニングを担当している。アニメから入った人にとって、メタルはもう「知らない音楽」ではない。",
+  "## 「甲賀忍法帖」は、アニメからCMへ",
+  "陰陽座の[[陰陽座|甲賀忍法帖]]は、2005年のアニメ『バジリスク 〜甲賀忍法帖〜』のオープニングだ。同じアニメのパチスロでも流れたことで知られ、のちに日清カップヌードルのCM「カプヌの具紹介タイム」篇では替え歌として使われた。2018年の続編『バジリスク 〜桜花忍法帖〜』でも、陰陽座が[[陰陽座|桜花忍法帖]]でオープニングを担当している。",
+  "## CMとテレビで流れたメタル",
+  "X JAPANの[[X JAPAN|紅]]は、2026年に中古車情報サービス「カーセンサー」のCMで使われた。マキシマム ザ ホルモンの[[マキシマム ザ ホルモン|ハングリー・プライド]]は、2023年の日清食品「カレーメシ」のCMに起用されている。",
+  "## スポーツとプロレス",
+  "プロレスラー蝶野正洋の入場曲として知られるのが、デンマークのROYAL HUNTの曲だ。関西テレビの『プロ野球中継2021』では、Fear, and Loathing in Las Vegasの[[Fear, and Loathing in Las Vegas|One Shot, One Mind]]がテーマ曲になった。",
+  "どの曲も、そのバンドの入口になる。気になった曲があれば、下の一覧から聴いてみてほしい。",
+];
+const COL_ESSAY_TV_EN = [
+  "Many people who think they have never heard metal already have: through anime themes, TV ads and sports broadcasts.",
+  "## Anime themes",
+  "SiM's [[SiM|The Rumbling]] opened Attack on Titan: The Final Season Part 2 on NHK from January 2022. Maximum the Hormone wrote [[マキシマム ザ ホルモン|What's up, people?!]] for Death Note (2006) and an ending for Chainsaw Man (2022). BAND-MAID, coldrain and Fear, and Loathing in Las Vegas have all written anime themes too.",
+  "## From anime to TV ads",
+  "Onmyo-Za's [[陰陽座|甲賀忍法帖]] opened the 2005 anime Basilisk and later turned up, with new lyrics, in a Cup Noodle commercial. X JAPAN's [[X JAPAN|紅]] was used in a Car Sensor ad in 2026.",
+  "## Sports and wrestling",
+  "A Royal Hunt track is known as wrestler Masahiro Chono's entrance music, and Fear, and Loathing in Las Vegas provided Kansai TV's 2021 baseball theme. Every one of these is a way in.",
+];
 /* ---------- column: metal you may have heard on TV ---------- */
 // [kind, artist, song, where it was used, year, one-line fact (ja), source url]
 const COL_TV = [["anime","陰陽座","甲賀忍法帖","TVアニメ『バジリスク ～甲賀忍法帖～』OP","2005","2005年春アニメ『バジリスク ～甲賀忍法帖～』のオープニングテーマで、同アニメのパチスロでも流れたことでも知られる。","https://anime.eiga.com/program/101537/"],["cm","陰陽座","甲賀忍法帖","日清食品 カップヌードル「カプヌの具紹介タイム」篇",null,"カップヌードルの具材を主役にしたCMで『甲賀忍法帖』の替え歌が使われ、和風メタルの重厚な曲調とコミカルな映像のギャップが話題になった（放送年は出典に記載なし）。","https://www.ragnet.co.jp/cupnoodle-songs?disp=more"],["anime","陰陽座","桜花忍法帖","TVアニメ『バジリスク ～桜花忍法帖～』OP","2018","続編『バジリスク ～桜花忍法帖～』（2018年冬アニメ）でも陰陽座がオープニングを担当し、エンディングは前作同様に水樹奈々が務めた。","https://anime.eiga.com/program/106354/"],["anime","SiM","The Rumbling","TVアニメ『進撃の巨人』The Final Season Part 2 OP（NHK総合）","2022","2022年1月9日にNHK総合で放送が始まった『進撃の巨人』The Final Season Part 2のオープニングテーマに起用された。","https://realsound.jp/2022/01/post-944046.html"],["anime","SiM","UNDER THE TREE","TVアニメ『進撃の巨人』The Final Season 完結編（前編）主題歌","2023","2023年3月3日にNHK総合で放送された『進撃の巨人』完結編（前編）の主題歌で、SiMにとって同シリーズ2作連続の主題歌となった。","https://realsound.jp/2023/02/post-1267306.html"],["anime","マキシマム ザ ホルモン","What's up, people?!","TVアニメ『DEATH NOTE』第2期OP（日本テレビ）","2006","2006〜07年に日本テレビで放送されたアニメ『DEATH NOTE』の第2オープニングテーマで、エンディングの「絶望ビリー」もホルモンが担当した。","https://www.wikiwand.com/en/articles/Death_Note_(anime)"],["anime","マキシマム ザ ホルモン","KAMIGAMI-神噛-","アニメ『終末のワルキューレ』OP","2021","神々と人類の代表が一騎打ちする『終末のワルキューレ』（2021年）のオープニングテーマを担当した。","https://anime.eiga.com/program/109120/"],["anime","マキシマム ザ ホルモン","刃渡り2億センチ","TVアニメ『チェンソーマン』第3話ED","2022","話ごとにエンディング曲が変わる『チェンソーマン』で、2022年10月26日放送の第3話エンディングを飾った。","https://www.famitsu.com/news/202210/26280484.html"],["cm","マキシマム ザ ホルモン","ハングリー・プライド","日清食品「カレーメシ」CM","2023","2023年8月から放送された日清食品「カレーメシ」6商品のCMにホルモンの楽曲が起用された。","https://www.advertimes.com/?p=432494"],["anime","JAM Project feat. BABYMETAL","Get No Satisfied !","TVアニメ『ワンパンマン』第3期OP","2025","2025年10月放送開始の『ワンパンマン』第3期オープニングテーマで、アニソン界のJAM ProjectとBABYMETALの初コラボとしてAnime NYC 2025で発表された。","https://natalie.mu/music/news/637343"],["anime","JAM Project","THE HERO !! 〜怒れる拳に火をつけろ〜","TVアニメ『ワンパンマン』第1期OP","2015","2015年10月〜12月放送の『ワンパンマン』第1期オープニングテーマ。","https://times.abema.tv/articles/-/10201843"],["anime","coldrain","MAYDAY (feat. Ryo from Crystal Lake)","TVアニメ『炎炎ノ消防隊』第2クールOP","2019","2019年、『炎炎ノ消防隊』第15話からの第2クールオープニングに、Crystal LakeのRyoを迎えたcoldrainの楽曲が起用された。","https://www.billboard-japan.com/d_news/detail/79323/2"],["anime","coldrain","VENGEANCE","TVアニメ『NINJA KAMUI』テーマソング（TOKYO MX）","2024","2024年7月にTOKYO MXで放送開始したオリジナルアニメ『NINJA KAMUI』のテーマ曲として書き下ろされた。","https://realsound.jp/2024/06/post-1699946.html"],["drama","Crossfaith","Paint The Target","ドラマ『日本統一 東京編』OP（テレビ東京）","2025","2025年7月放送開始のテレビ東京ドラマ『日本統一 東京編』のオープニングテーマに、Crossfaithの新曲が起用された。","https://realsound.jp/2025/06/post-2045389.html"],["anime","BAND-MAID","Protect You","TVアニメ『グレンダイザーU』主題歌（テレビ東京）","2024","2024年10月期の『グレンダイザーU』の主題歌で、ここからBAND-MAIDの4期連続アニメタイアップが始まった。","https://realsound.jp/2025/12/post-2235049.html"],["anime","BAND-MAID","Zen","TVアニメ『全修。』OP（MAPPA／テレビ東京）","2025","MAPPA制作のオリジナルアニメ『全修。』（2025年）のオープニングテーマを担当した。","https://realsound.jp/2025/12/post-2235049.html"],["anime","BAND-MAID","Ready to Rock","TVアニメ『ロックは淑女の嗜みでして』OP（TBS）","2025","『ロックは淑女の嗜みでして』（2025年）のOPに加え、メンバーが演奏シーンのモーションキャプチャーや劇中音楽にも参加した。","https://realsound.jp/2025/12/post-2235049.html"],["anime","BAND-MAID","What is justice?","TVアニメ『桃源暗鬼』第1クールED（日本テレビ）","2025","2025年7月放送開始の『桃源暗鬼』のエンディングテーマで、3期連続の地上波アニメ主題歌となった。","https://realsound.jp/2025/05/post-2013817.html"],["anime","Fear, and Loathing in Las Vegas","Let Me Hear","TVアニメ『寄生獣 セイの格率』OP","2014","2014年放送の『寄生獣 セイの格率』のオープニングテーマ。","https://www.weblio.jp/wkpja/content/Fear%2C+and+loathing+in+Las+Vegas_%E3%82%BF%E3%82%A4%E3%82%A2%E3%83%83%E3%83%97"],["anime","Fear, and Loathing in Las Vegas","Chase the Light!","TVアニメ『逆境無頼カイジ 破戒録篇』OP（日本テレビ）","2011","2011年、日本テレビ系アニメ『逆境無頼カイジ 破戒録篇』のオープニングテーマに起用された。","https://www.weblio.jp/wkpja/content/Fear%2C+and+loathing+in+Las+Vegas_%E3%82%BF%E3%82%A4%E3%82%A2%E3%83%83%E3%83%97"],["anime","Fear, and Loathing in Las Vegas","The Gong of Knockout","TVアニメ『バキ』第2クールOP","2018","2018年のアニメ『バキ』第2クールのオープニングテーマを担当した。","https://www.weblio.jp/wkpja/content/Fear%2C+and+loathing+in+Las+Vegas_%E3%82%BF%E3%82%A4%E3%82%A2%E3%83%83%E3%83%97"],["tv","Fear, and Loathing in Las Vegas","SHINE","テレビ朝日『お願い！ランキング』ED","2017","2017年、テレビ朝日のバラエティ『お願い！ランキング』のエンディングテーマに起用された。","https://www.weblio.jp/wkpja/content/Fear%2C+and+loathing+in+Las+Vegas_%E3%82%BF%E3%82%A4%E3%82%A2%E3%83%83%E3%83%97"],["sports","Fear, and Loathing in Las Vegas","One Shot, One Mind","関西テレビ『プロ野球中継2021』テーマ","2021","2021年、関西テレビのプロ野球中継のテーマ曲として使われた。","https://www.weblio.jp/wkpja/content/Fear%2C+and+loathing+in+Las+Vegas_%E3%82%BF%E3%82%A4%E3%82%A2%E3%83%83%E3%83%97"],["cm","Fear, and Loathing in Las Vegas","Repaint","新日本プロレス『STRONG SPIRITS』『ワールドプロレスリング』告知CM","2022","2022年、セルフカバー版が新日本プロレス関連番組の告知CMソングに使われた。","https://www.weblio.jp/wkpja/content/Fear%2C+and+loathing+in+Las+Vegas_%E3%82%BF%E3%82%A4%E3%82%A2%E3%83%83%E3%83%97"],["anime","GALNERYUS","HUNTING FOR YOUR DREAM","TVアニメ『HUNTER×HUNTER』第2ED","2012","2012年、新作アニメ『HUNTER×HUNTER』の2代目エンディングテーマに日本のネオクラシカル・メタルの雄GALNERYUSが起用された。","https://en.wikipedia.org/wiki/Galneryus"],["anime","GALNERYUS","ATTITUDE TO LIFE","TVアニメ『曇天に笑う』ED","2014","2014年、アニメ『曇天に笑う』のエンディングテーマを担当した。","https://en.wikipedia.org/wiki/Galneryus"],["anime","聖飢魔II","荒涼たる新世界","TVアニメ『テラフォーマーズ リベンジ』主題歌","2016","結成30周年の再集結期に、2016年4月放送の『テラフォーマーズ リベンジ』の主題歌を担当した。","https://www.excite.co.jp/news/article/E1460355857157"],["cm","X JAPAN","紅","中古車情報サービス「カーセンサー」CM","2026","2026年、中古車情報サービス「カーセンサー」の新CMに「紅」が使われ、1989年・2008年のライブ映像も盛り込まれた。","https://www.oricon.co.jp/news/2452746/full/"],["anime","MAN WITH A MISSION×milet","絆ノ奇跡","TVアニメ『鬼滅の刃』刀鍛冶の里編 OP（フジテレビ）","2023","2023年4月放送開始の『鬼滅の刃』刀鍛冶の里編のオープニングテーマで、ハードロック系のMWAMとmiletの初コラボとなった。","https://realsound.jp/2023/02/post-1250999.html"],["anime","Survive Said The Prophet","found & lost","TVアニメ『BANANA FISH』OP","2018","2018年7月放送開始のアニメ『BANANA FISH』のオープニングテーマに、ポストハードコア系バンドのサバプロが起用された。","https://www.oricon.co.jp/news/2112142/full/"],["anime","花冷え。","命短し対する乙女よ","TVアニメ『対ありでした。〜お嬢さまは格闘ゲームなんてしない〜』OP","2026","ガールズ・メタルコアバンド花冷え。が、格闘ゲームを題材にしたアニメ『対ありでした。』のオープニングを担当した（シングルは2026年7月発売）。","https://news.livedoor.com/article/detail/31600577/"],["sports","ROYAL HUNT","MARTIAL ARTS（CRASH 〜戦慄〜）","プロレスラー蝶野正洋の入場曲",null,"デンマークのメロディアス・メタルバンドROYAL HUNTの「MARTIAL ARTS」が、蝶野正洋の入場曲「CRASH 〜戦慄〜」として使われている。","https://www.daily.co.jp/ring/matome/2018/12/23/m_0000651.shtml"]];
 function renderCol() {
   const box = $("#colBox"); if (!box) return; box.replaceChildren();
   $("#colH").textContent = T("あの曲、実はメタル", "Heard it on TV? It was metal");
-  $("#colLede").textContent = T("アニメの主題歌、CM、テレビ番組、プロレスの入場曲。メタルを聴かない人でも、どこかで耳にしているメタルの曲を集めました。どれも、どこで使われたかを出典で確かめています。気になった曲は、その場で聴けます。", "Anime themes, TV ads, shows and wrestling entrances: metal songs you may already have heard without knowing it. Every use is checked against a source, and each song is one tap away.");
+  $("#colLede").textContent = T("アニメの主題歌、CM、プロレスの入場曲。メタルは、思っているより身近なところで鳴っている。", "Anime themes, TV ads, shows and wrestling entrances: metal songs you may already have heard without knowing it. Every use is checked against a source, and each song is one tap away.");
   const bandOf = n => { const k = n.toLowerCase(); return BAND_DB.find(b => b.n.toLowerCase() === k || [].concat(ALIAS[b.n] || []).some(x => String(x).toLowerCase().split(/[,、|]/).map(y => y.trim()).includes(k))); };
   const KIND = { all: T("すべて", "All"), anime: T("アニメ", "Anime"), cm: T("CM", "TV ads"), drama: T("ドラマ", "Drama"), tv: T("テレビ", "TV"), sports: T("スポーツ・プロレス", "Sports") };
   // one compact row per song; tapping a row opens the fact, the listen button and the source
@@ -5172,14 +5229,11 @@ function renderCol() {
     body.append(acts); d.append(sm, body); return d;
   };
   // three songs most people in Japan are likely to know, first
-  const PICK = ["甲賀忍法帖", "The Rumbling", "紅"];
-  const pk = el("div", "col-pick"); pk.append(el("h3", null, T("まずはこの3曲", "Start with these three")));
-  PICK.forEach(t => { const x = COL_TV.find(y => y[2] === t); if (x) { const r = row(x, true); r.open = true; pk.append(r); } });
-  box.append(pk);
+  colProse(box, LANG === "en" ? COL_ESSAY_TV_EN : COL_ESSAY_TV);
   const st = { k: "all" }, chips = el("div", "chips col-chips"), list = el("div", "col-list");
   const draw = () => { list.replaceChildren(); COL_TV.filter(x => (st.k === "all" || x[0] === st.k) && !(x[2] === "甲賀忍法帖" && x[0] === "anime" && st.k === "all" && false)).slice().sort((a, b) => (b[4] || 0) - (a[4] || 0)).forEach(x => list.append(row(x))); };
   Object.keys(KIND).forEach(k => { const n = k === "all" ? COL_TV.length : COL_TV.filter(x => x[0] === k).length; if (!n) return; const c = el("button", "chip" + (k === "all" ? " on" : ""), `${KIND[k]} ${n}`); c.type = "button"; c.addEventListener("click", () => { st.k = k; chips.querySelectorAll(".chip").forEach(z => z.classList.toggle("on", z === c)); draw(); }); chips.append(c); });
-  const all = el("div", "col-allbox"); all.append(el("h3", null, T("ぜんぶの曲", "All songs")), chips, list); box.append(all); draw();
+  const all = el("div", "col-allbox"); all.append(el("h3", null, T(`この記事に関係する曲（${COL_TV.length}曲）`, `All ${COL_TV.length} songs`)), chips, list); box.append(all); draw();
   box.append(el("p", "fest-note", T("使われた番組やCMの名前と年は、出典に書かれているとおりです。年が分からないものは書いていません。", "Programme and ad names and years are as the sources give them; years are left out where the source has none.")));
 }
 /* ---------- column 2: the band on that T-shirt ---------- */
@@ -5462,7 +5516,7 @@ const TAB_OF = { ask: 2, recOut: 2, everyday: 1, quizBox: 0 };
 let VIEW = "hub";
 // heavy lists are built the first time their page opens, not at start-up
 const LAZY_DONE = {};
-const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands, fest: renderFest, col: renderCol, col2: renderCol2 });
+const LAZY_FN = () => ({ people: renderPeople, albums: renderAlbums, bands: renderBands, fest: renderFest, col: renderCol, col2: renderCol2, reads: renderReads });
 function ensureRendered(id) { const f = LAZY_FN()[id]; if (!f || LAZY_DONE[id]) return; LAZY_DONE[id] = true; try { f(); } catch (e) { console.warn("render failed", id, e); } }
 function lazyRenderAll() { Object.keys(LAZY_FN()).forEach(id => { if (LAZY_DONE[id]) { try { LAZY_FN()[id](); } catch (e) {} } else if (typeof VIEW !== "undefined" && VIEW === id) ensureRendered(id); }); }
 function showView(id, fromPop) {
