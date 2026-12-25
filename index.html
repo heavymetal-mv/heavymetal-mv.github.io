@@ -1080,6 +1080,13 @@ html.v2 #bands .play-on{display:none}
 .mw-dc-l{margin:2px 0 0;font-weight:800;color:#ffd2a8;font-size:.95rem;line-height:1.45}.mw-dc-b{margin:0;font-size:.86rem;line-height:1.7;color:#d9d2c5}.mw-dc-m{margin:0;font-size:.72rem;color:#8f897e}
 .mw-dc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px}.mw-dc-src{font-size:.7rem;color:#a9a397}.mw-d-o{margin:0;font-size:.8rem;color:#a9a397;line-height:1.7}
 @media (max-width:420px){.mw-dc{grid-template-columns:88px minmax(0,1fr)}.mw-dc-cv{width:88px;height:88px}}
+.mw-fold{border:1px solid #5a3a22;border-radius:14px;background:#151412;overflow:hidden}
+.mw-fold>summary{list-style:none;cursor:pointer;display:grid;gap:2px;padding:14px 44px 14px 16px;position:relative;background:linear-gradient(90deg,#2a160a,#1b1a18)}
+.mw-fold>summary::-webkit-details-marker{display:none}
+.mw-fold>summary b{font-size:1.08rem;color:#ffb27a}.mw-fold>summary span{font-size:.78rem;color:#a9a397}
+.mw-fold>summary::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:2px solid #ff8a3d;border-bottom:2px solid #ff8a3d;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.mw-fold[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.mw-fold>*:not(summary){margin:0 14px 14px}.mw-fold .mw-d,.mw-fold .mw-q{border-top:0;padding-top:12px;margin-top:0}
 /* MANOWAR feature: a slow, endless strip of every studio album cover (CSS only, pauses when motion is reduced) */
 .mw-reel{position:relative;overflow:hidden;margin:0 -16px;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mw-track{display:flex;gap:12px;width:max-content;animation:mwreel 48s linear infinite;will-change:transform}
@@ -5278,7 +5285,7 @@ const COL_MW_DISCO = {"albums": [{"title": "Battle Hymns", "year": 1982, "line":
 // every album, one card each: cover, the line, what to hear first, a play button
 function mwDisco() {
   if (!COL_MW_DISCO.albums.length) return document.createTextNode("");
-  const sec = el("section", "mw-d"); sec.append(el("h3", null, T(`全アルバム紹介（${COL_MW_DISCO.albums.length}枚）`, `Every album (${COL_MW_DISCO.albums.length})`)));
+  const sec = el("section", "mw-d");
   COL_MW_DISCO.albums.forEach(x => { const c = el("article", "mw-dc"), cv = COVERS["Manowar|" + x.title], art = el("a", "mw-dc-cv am-out");
     if (cv) { art.href = cv.url; art.target = "_blank"; art.rel = "noopener"; art.setAttribute("aria-label", T("Apple Musicで開く", "Open in Apple Music")); const im = new Image(); im.loading = "lazy"; im.decoding = "async"; im.alt = x.title; im.referrerPolicy = "no-referrer"; im.onerror = () => im.remove(); im.src = cv.img.replace("600x600bb", "300x300bb"); art.append(im); }
     const tx = el("div", "mw-dc-tx");
@@ -5292,8 +5299,8 @@ function mwDisco() {
   return sec;
 }
 function mwQuotes() {
-  const sec = el("section", "mw-q"); sec.append(el("h3", null, T("付録：ジョーイ・ディマイオ語録", "Appendix: Joey DeMaio in his own words")));
-  sec.append(el("p", "mw-q-lede", T("MANOWARの創設者でベーシスト。妥協しない男の言葉を、出典つきで。", "Founder and bassist of MANOWAR. The words of a man who never compromised, with sources.")));
+  const sec = el("section", "mw-q");
+  sec.append(el("p", "mw-q-lede", T("MANOWARの創設者でベーシスト。", "Founder and bassist of MANOWAR.")));
   COL_MW_Q.forEach((x, k) => { const c = el("blockquote", "mw-qc" + (k === COL_MW_Q.length - 1 ? " mw-qc-last" : ""));
     if (LANG !== "en") c.append(el("p", "mw-qj", x.ja));
     c.append(el("p", "mw-qe", "“" + x.en + "”"));
@@ -5315,8 +5322,11 @@ function renderCol4() {
   $("#col4H").textContent = T("MANOWAR特集　偽りのメタルに死を", "MANOWAR: Death to False Metal");
   $("#col4Lede").textContent = T("編集部がいちばん愛するバンドを、まだ知らない人へ。音量を上げて読んでほしい。", "The band this guide loves most, for anyone who has not met them yet. Turn it up.");
   box.append(mwReel());
-  colProse(box, LANG === "en" ? COL_MW_EN : COL_MW);
-  box.append(mwDisco(), mwQuotes());
+  // three folded parts, all closed at first, so the appendix is never more than a tap away
+  const fold = (title, sub, fill) => { const d = el("details", "mw-fold"), sm = el("summary"); sm.append(el("b", null, title), el("span", null, sub)); d.append(sm); fill(d); box.append(d); return d; };
+  fold(T("本編：MANOWARの歴史と魅力", "The story"), T("誕生から信条、音、記録、ファンとの絆まで。9章", "From the beginning to the brotherhood, in nine parts"), d => colProse(d, LANG === "en" ? COL_MW_EN : COL_MW));
+  fold(T(`全アルバム紹介（${COL_MW_DISCO.albums.length}枚）`, `Every album (${COL_MW_DISCO.albums.length})`), T("1枚ずつ、まず聴く1曲つき", "One card each, with the song to play first"), d => d.append(mwDisco()));
+  fold(T(`付録：ジョーイ・ディマイオ語録（${COL_MW_Q.length}本）`, `Appendix: Joey DeMaio in his own words (${COL_MW_Q.length})`), T("妥協しない男の言葉を、出典つきで", "A man who never compromised, with sources"), d => d.append(mwQuotes()));
   const go = el("div", "col-acts"); const b = el("a", "btn steel small", T("バンド辞典でMANOWARを見る", "MANOWAR in the band encyclopedia")); b.href = "#b-" + bslug("Manowar"); go.append(b); box.append(go);
   const src = el("p", "psrc", T("出典：", "Sources: ")); COL_MW_SRC.forEach((u, k) => { if (k) src.append("、"); src.append(ext(el("a", null, (u.match(/\/\/([^/]+)/) || [, "link"])[1].replace("www.", "") + " ↗"), u)); }); box.append(src);
 }
