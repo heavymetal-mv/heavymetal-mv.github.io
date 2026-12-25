@@ -1041,6 +1041,9 @@ html.v2 #bands .play-on{display:none}
 .yt-btn{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:#ece6dc;font-size:.92rem;text-align:center;padding:12px}
 .yt-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#ff6a13;color:#fff;font-size:1.3rem;box-shadow:0 6px 20px rgba(255,106,19,.35)}.yt-btn small{color:#a9a397;font-size:.76rem}
 .yt-btn:focus-visible{outline:2px solid #ff8a3d;outline-offset:-4px}
+.col-covers{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.col-cv{flex:none;width:92px;display:grid;gap:4px;text-decoration:none;color:#a9a397}.col-cv .cv-ph{display:block;width:92px;height:92px;border-radius:8px;overflow:hidden;background:#2a2826}.col-cv img{width:100%;height:100%;object-fit:cover;display:block}
+.col-cv small{font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .col-essay{display:grid;gap:12px;font-size:.95rem;line-height:1.9;color:#e4ded3}.col-essay p{margin:0}.col-essay h3{margin:10px 0 0;font-size:1.05rem;color:#ffb27a}
 .col-play{color:#ffcf9e;text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px;white-space:normal}.col-in{color:#9fd0ff}
 .reads{display:grid;gap:10px}.read-card{display:grid;gap:4px;text-align:left;width:100%;font:inherit;color:#ece6dc;padding:14px;border-radius:12px;border:1px solid #3a3530;background:#1b1a18;cursor:pointer}.read-card b{font-size:1.02rem}.read-card span{font-size:.8rem;color:#a9a397;line-height:1.5}.read-card .read-k{font-size:.68rem;color:#ffb27a;letter-spacing:.08em}
@@ -5183,6 +5186,17 @@ function renderReads() {
   READS.forEach(r => { const c = el("button", "read-card"); c.type = "button"; c.append(el("span", "read-k", T(...r.k)), el("b", null, T(...r.t)), el("span", null, T(...r.d))); c.addEventListener("click", () => { track("reads/" + r.id); showView(r.id); window.scrollTo({ top: 0, behavior: "instant" }); }); box.append(c); });
 }
 /* ---------- columns: shared prose renderer ---------- */
+// album covers (Apple Music artwork) of a band's albums in this guide; each opens the album page
+function colCovers(names, max) {
+  const strip = el("div", "col-covers"); const seen = new Set();
+  names.forEach(n => { const k = String(n).toLowerCase(); ALBUMS.filter(a => a[0].toLowerCase() === k).sort((a, b) => isEssential(b) - isEssential(a) || a[2] - b[2]).slice(0, 1).forEach(a => {
+    const key = a[0] + "|" + a[1]; if (seen.has(key) || !COVERS[key] || seen.size >= (max || 8)) return; seen.add(key);
+    const t = el("a", "col-cv"); t.href = "#" + albSlug(a); t.dataset.cv = key; t.title = `${a[0]}『${a[1]}』`; t.append(el("span", "cv-ph")); miniCover(t);
+    const im = t.querySelector("img"); if (im) im.src = COVERS[key].img.replace("600x600bb", "300x300bb");
+    t.append(el("small", null, a[0])); strip.append(t); }); });
+  return strip.childNodes.length ? strip : document.createTextNode("");
+}
+
 // official YouTube videos for column songs: {"artist|song": id}; nothing loads from YouTube until the viewer taps
 const COL_YT = {"SiM|The Rumbling":"OBqw818mQ1E","SiM|UNDER THE TREE":"IPX-L2F78fU"};
 function ytEmbed(id, label) {
@@ -5284,10 +5298,12 @@ function renderCol() {
     const pl = play(el("a", "btn forge small"), `${ar} ${so}`); pl.textContent = T("▶ 聴く", "▶ Listen"); pl.addEventListener("click", () => track("play/col")); acts.append(pl);
     const b = bandOf(ar); if (b) { const a = el("a", "btn steel small", T("バンド辞典で見る", "Band encyclopedia")); a.href = "#b-" + bslug(b.n); acts.append(a); }
     acts.append(ext(el("a", "col-src", T("出典 ↗", "Source ↗")), src));
+    body.append(colCovers([ar], 3));
     const yid = COL_YT[ar + "|" + so]; if (yid) body.append(ytEmbed(yid, `${ar}「${so}」`));
     body.append(acts); d.append(sm, body); return d;
   };
   // three songs most people in Japan are likely to know, first
+  box.append(colCovers([...new Set(COL_TV.map(x => x[1]))], 8));
   colProse(box, LANG === "en" ? COL_ESSAY_TV_EN : COL_ESSAY_TV);
   const st = { k: "all" }, chips = el("div", "chips col-chips"), list = el("div", "col-list");
   const draw = () => { list.replaceChildren(); COL_TV.filter(x => (st.k === "all" || x[0] === st.k) && !(x[2] === "甲賀忍法帖" && x[0] === "anime" && st.k === "all" && false)).slice().sort((a, b) => (b[4] || 0) - (a[4] || 0)).forEach(x => list.append(row(x))); };
@@ -5303,6 +5319,7 @@ function renderCol2() {
   $("#col2H").textContent = T("あのTシャツのバンド", "That band on the T-shirt");
   $("#col2Lede").textContent = T("音楽は聴かなくても、Tシャツでは見たことがある。そのバンド、実はこんな音だ。", "From GAP and GU shelves to vintage shops and designer collaborations: bands you may know from a T-shirt before you ever heard them. Where each shirt turned up, who the band are, and one tap to listen.");
   const bandOf = n => { const k = n.toLowerCase(); return BAND_DB.find(b => b.n.toLowerCase() === k); };
+  box.append(colCovers(COL_TEE.map(x => x[0]), 8));
   colProse(box, LANG === "en" ? COL_ESSAY_TEE_EN : COL_ESSAY_TEE);
   box.append(el("h3", "col-listh", T(`この記事に出てくるバンド（${COL_TEE.length}組）`, `The ${COL_TEE.length} bands`)));
   COL_TEE.forEach(([n, h, h2, its]) => {
@@ -5313,7 +5330,7 @@ function renderCol2() {
     const bd = bandOf(n); if (!h && bd && bd.s) h = T(...bd.s);
     if (h && LANG !== "en") { const p = el("p", "col-where", T("どんなバンド？ ", "") + h); body.append(p); if (h2) body.append(ext(el("a", "col-src", T("出典 ↗", "Source ↗")), h2)); }
     const ul = el("ul", "tee-list"); its.forEach(([y, t, u]) => { const li = el("li"); li.append(el("b", null, y ? String(y) : "—"), el("span", null, LANG === "en" ? "" : t), ext(el("a", "col-src", T("出典 ↗", "Source ↗")), u)); ul.append(li); });
-    body.append(el("p", "tee-k", T("どこで見かけた？", "Where it turned up")), ul);
+    body.append(el("p", "tee-k", T("どこで見かけた？", "Where it turned up")), ul, colCovers([n], 3));
     const acts = el("div", "col-acts"); const pl = play(el("a", "btn forge small"), n); pl.textContent = T("▶ 聴く", "▶ Listen"); pl.addEventListener("click", () => track("play/col2")); acts.append(pl);
     const b = bandOf(n); if (b) { const a = el("a", "btn steel small", T("バンド辞典で見る", "Band encyclopedia")); a.href = "#b-" + bslug(b.n); acts.append(a); }
     body.append(acts); d.append(sm, body); box.append(d);
