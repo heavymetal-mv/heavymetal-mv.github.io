@@ -1062,9 +1062,12 @@ html.v2 #bands .play-on{display:none}
 .col-essay{display:grid;gap:12px;font-size:.95rem;line-height:1.9;color:#e4ded3}.col-essay p{margin:0}.col-essay h3{margin:10px 0 0;font-size:1.05rem;color:#ffb27a}
 .col-play{color:#ffcf9e;text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px;white-space:normal}.col-in{color:#9fd0ff}
 .gmap{padding:10px}.gm-pick{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 4px 8px;font-size:.8rem;color:#d9d2c5}.gm-pick select{background:#1b1a18;color:#e9e4da;border:1px solid #4a4038;border-radius:8px;padding:4px 6px;font:inherit;max-width:100%}.gmap svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
-.gm-ax{stroke:#4a4038;stroke-width:1;stroke-dasharray:3 4}.gm-axl{fill:#a9a397;font-size:10px;font-weight:700}
-.gm-pt{cursor:pointer}.gm-pt text{fill:#e9e4da;font-size:9.5px;paint-order:stroke;stroke:#12110f;stroke-width:3px}.gm-pt circle{stroke:#12110f;stroke-width:1.2}.gm-pt:hover text,.gm-pt:focus text{fill:#fff;font-weight:700}
-.gm-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 4px 0;font-size:.74rem;color:#d9d2c5}.gm-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.gm-grid{stroke:rgba(255,255,255,.04);stroke-width:1}.gm-ax{stroke:rgba(255,190,140,.35);stroke-width:1;stroke-dasharray:3 4}.gm-axl{fill:#d9c8b4;font-size:10px;font-weight:800;letter-spacing:.04em}
+.gm-blob{stroke-width:30;stroke-linejoin:round;stroke-linecap:round;opacity:.13;transition:opacity .2s}
+.gm-pt{cursor:pointer;transition:opacity .2s}.gm-pt text{font-size:9.8px;font-weight:700;paint-order:stroke;stroke:#141210;stroke-width:3.2px;stroke-linejoin:round}.gm-pt circle{stroke:rgba(0,0,0,.55);stroke-width:1}.gm-glow{opacity:.22;stroke:none!important}
+.gm-pt:hover text,.gm-pt:focus text{fill:#fff!important}.gm-pt:focus{outline:none}.gm-pt:focus circle:not(.gm-glow){stroke:#fff;stroke-width:1.6}
+.gm-focus .gm-pt:not(.on){opacity:.18}.gm-focus .gm-blob:not(.on){opacity:.04}.gm-focus .gm-blob.on{opacity:.24}
+.gm-leg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 4px 0}.gm-leg button{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid #3a3530;background:#1b1a18;color:#d9d2c5;font:inherit;font-size:.74rem;cursor:pointer}.gm-leg button.on{border-color:#ff8a3d;color:#fff;background:#2a1a10}.gm-leg i{display:inline-block;width:10px;height:10px;border-radius:50%}
 .gm-note{margin:6px 4px 0;font-size:.72rem;color:#8f897e;line-height:1.6}
 .view-back{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:6px 12px;border-radius:999px;border:1px solid #4a4038;background:#1b1a18;color:#e9e4da;font:inherit;font-size:.86rem;cursor:pointer}.view-back:hover{border-color:var(--temper)}
 .read-share{display:flex;justify-content:flex-end}.reads{display:grid;gap:10px}.read-card{display:grid;gap:4px;text-align:left;width:100%;font:inherit;color:#ece6dc;padding:14px;border-radius:12px;border:1px solid #3a3530;background:#1b1a18;cursor:pointer}.read-card b{font-size:1.02rem}.read-card span{font-size:.8rem;color:#a9a397;line-height:1.5}.read-card .read-k{font-size:.68rem;color:#ffb27a;letter-spacing:.08em}
@@ -2622,7 +2625,17 @@ function renderGenreMap() {
     let pick = null; for (const [x, y, a] of cand) { const x1 = a === "start" ? x : a === "end" ? x - w : x - w / 2, b = { x1, y1: y - h + 1, x2: x1 + w, y2: y + 2 }; if (b.x1 < 2 || b.x2 > W - 2) continue; if (!hit(b)) { pick = [x, y, a, b]; break; } }
     if (!pick) { const [x, y, a] = q.X < W / 2 ? cand[0] : cand[1]; const x1 = a === "start" ? x : x - w; pick = [x, y, a, { x1, y1: y - h + 1, x2: x1 + w, y2: y + 2 }]; }
     boxes.push(pick[3]); q.lab = pick; });
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("ジャンル地図", "Genre map")}">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("ジャンル地図", "Genre map")}"><defs><radialGradient id="gmBg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#221c17"/><stop offset="1" stop-color="#121110"/></radialGradient></defs>`;
+  svg += `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="url(#gmBg)"/>`;
+  for (let gx = L; gx <= W - R + 0.1; gx += (W - L - R) / 8) svg += `<line class="gm-grid" x1="${gx.toFixed(1)}" y1="${Tp}" x2="${gx.toFixed(1)}" y2="${H - B}"/>`;
+  for (let gy = Tp; gy <= H - B + 0.1; gy += (H - Tp - B) / 10) svg += `<line class="gm-grid" x1="${L}" y1="${gy.toFixed(1)}" x2="${W - R}" y2="${gy.toFixed(1)}"/>`;
+  // a soft blob around each family: the convex hull of its dots drawn with a thick rounded stroke
+  const hull = P => { if (P.length < 3) return P; P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], hi = [];
+    for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of P.slice().reverse()) { while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); } return lo.slice(0, -1).concat(hi.slice(0, -1)); };
+  FAMILIES.forEach(f => { const P = pts.filter(q => fam(q.g.id) === f[0]).map(q => [q.X, q.Y]); if (!P.length) return; const h = hull(P), c = GMAP_COL[f[0]] || "#bbb";
+    const d = h.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ") + (h.length > 2 ? "Z" : "");
+    svg += `<path class="gm-blob" data-f="${f[0]}" d="${d}" stroke="${c}" fill="${h.length > 2 ? c : "none"}"/>`; });
   svg += `<line class="gm-ax" x1="${L}" y1="${sy(0)}" x2="${W - R}" y2="${sy(0)}"/><line class="gm-ax" x1="${sx(5.5)}" y1="${Tp}" x2="${sx(5.5)}" y2="${H - B}"/>`;
   const nm = a => a === "mix" ? null : T(DIM_JA[+a], DIM_EN[+a]);
   const up = ax[1] === "mix" ? T("▲ 旋律・壮大", "▲ Melodic, grand") : T(`▲ ${nm(ax[1])}が強い`, `▲ More ${nm(ax[1])}`), dn = ax[1] === "mix" ? T("▼ 闇・激しい声", "▼ Dark, harsh vocals") : T(`▼ ${nm(ax[1])}が弱い`, `▼ Less ${nm(ax[1])}`);
@@ -2630,11 +2643,14 @@ function renderGenreMap() {
   svg += `<text class="gm-axl" x="${W / 2}" y="16" text-anchor="middle">${up}</text><text class="gm-axl" x="${W / 2}" y="${H - 8}" text-anchor="middle">${dn}</text>`;
   svg += `<text class="gm-axl" x="${L}" y="${sy(0) + 13}">${lf}</text><text class="gm-axl" x="${W - R}" y="${sy(0) + 13}" text-anchor="end">${rt}</text>`;
   pts.forEach(q => { const c = GMAP_COL[fam(q.g.id)] || "#bbb", [lx, ly, la] = q.lab;
-    svg += `<g class="gm-pt" data-g="${q.g.id}" tabindex="0" role="button" aria-label="${gName(q.g)}"><circle cx="${q.X.toFixed(1)}" cy="${q.Y.toFixed(1)}" r="${q.r.toFixed(1)}" fill="${c}"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${la}">${gName(q.g)}</text></g>`; });
+    svg += `<g class="gm-pt" data-g="${q.g.id}" data-f="${fam(q.g.id) || ""}" tabindex="0" role="button" aria-label="${gName(q.g)}"><circle class="gm-glow" cx="${q.X.toFixed(1)}" cy="${q.Y.toFixed(1)}" r="${(q.r + 4).toFixed(1)}" fill="${c}"/><circle cx="${q.X.toFixed(1)}" cy="${q.Y.toFixed(1)}" r="${q.r.toFixed(1)}" fill="${c}"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${la}" fill="color-mix(in srgb, ${c} 55%, #fff)">${gName(q.g)}</text></g>`; });
   svg += "</svg>"; box.insertAdjacentHTML("beforeend", svg);
   box.querySelectorAll(".gm-pt").forEach(n => { const go = () => { tlOpenNext = true; selectGenre(n.dataset.g); }; n.addEventListener("click", go); n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
-  const leg = el("div", "gm-leg"); FAMILIES.forEach(f => { const s2 = el("span"); const d = el("i"); d.style.background = GMAP_COL[f[0]] || "#bbb"; s2.append(d, T(f[1], f[2])); leg.append(s2); });
-  box.append(leg, el("p", "gm-note", T("位置は、診断テストにも使っている各ジャンルの7項目の数値（スピード・攻撃性・メロディ・技巧・闇・壮大さ・激しい声）から計算した目安です。ジャンルの関係は2本の軸だけでは表しきれないので、上の切り替えで軸を選び直して、いろいろな角度から見てください。点の大きさは技巧の高さ。押すとそのジャンルの説明が開きます。", "Positions come from each genre's seven scores (the same ones the test uses). Two axes can't capture how genres relate, so switch the axes above to look from other angles. Bigger dots mean more technical. Tap a genre to open it.")));
+  const leg = el("div", "gm-leg"); let focus = null;
+  FAMILIES.forEach(f => { if (!pts.some(q => fam(q.g.id) === f[0])) return; const s2 = el("button"); s2.type = "button"; const d = el("i"); d.style.background = GMAP_COL[f[0]] || "#bbb"; s2.append(d, T(f[1], f[2]));
+    s2.addEventListener("click", () => { focus = focus === f[0] ? null : f[0]; box.classList.toggle("gm-focus", !!focus); box.querySelectorAll("[data-f]").forEach(n => n.classList.toggle("on", n.dataset.f === focus)); leg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === s2 && !!focus)); });
+    leg.append(s2); });
+  box.append(leg, el("p", "gm-note", T("色の枠をタップすると、その系統だけを目立たせます。位置は、診断テストにも使っている各ジャンルの7項目の数値（スピード・攻撃性・メロディ・技巧・闇・壮大さ・激しい声）から計算した目安です。ジャンルの関係は2本の軸だけでは表しきれないので、上の切り替えで軸を選び直して、いろいろな角度から見てください。点の大きさは技巧の高さ。押すとそのジャンルの説明が開きます。", "Positions come from each genre's seven scores (the same ones the test uses). Two axes can't capture how genres relate, so switch the axes above to look from other angles. Bigger dots mean more technical. Tap a genre to open it.")));
 }
 function applyTreeMode() {
   const list = treeIsList();
