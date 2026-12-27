@@ -1061,6 +1061,11 @@ html.v2 #bands .play-on{display:none}
 .col-cv small{font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .col-essay{display:grid;gap:12px;font-size:.95rem;line-height:1.9;color:#e4ded3}.col-essay p{margin:0}.col-essay h3{margin:10px 0 0;font-size:1.05rem;color:#ffb27a}
 .col-play{color:#ffcf9e;text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px;white-space:normal}.col-in{color:#9fd0ff}
+.gmap{padding:10px}.gmap svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.gm-ax{stroke:#4a4038;stroke-width:1;stroke-dasharray:3 4}.gm-axl{fill:#a9a397;font-size:10px;font-weight:700}
+.gm-pt{cursor:pointer}.gm-pt text{fill:#e9e4da;font-size:9.5px;paint-order:stroke;stroke:#12110f;stroke-width:3px}.gm-pt circle{stroke:#12110f;stroke-width:1.2}.gm-pt:hover text,.gm-pt:focus text{fill:#fff;font-weight:700}
+.gm-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 4px 0;font-size:.74rem;color:#d9d2c5}.gm-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.gm-note{margin:6px 4px 0;font-size:.72rem;color:#8f897e;line-height:1.6}
 .view-back{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:6px 12px;border-radius:999px;border:1px solid #4a4038;background:#1b1a18;color:#e9e4da;font:inherit;font-size:.86rem;cursor:pointer}.view-back:hover{border-color:var(--temper)}
 .read-share{display:flex;justify-content:flex-end}.reads{display:grid;gap:10px}.read-card{display:grid;gap:4px;text-align:left;width:100%;font:inherit;color:#ece6dc;padding:14px;border-radius:12px;border:1px solid #3a3530;background:#1b1a18;cursor:pointer}.read-card b{font-size:1.02rem}.read-card span{font-size:.8rem;color:#a9a397;line-height:1.5}.read-card .read-k{font-size:.68rem;color:#ffb27a;letter-spacing:.08em}
 .col-badge{background:#7a3db8!important}
@@ -1578,6 +1583,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
     </div>
     <div class="tree-mode" id="treeMode" role="group" aria-label="表示の切り替え"></div>
     <div class="tree-list plate" id="treeList"></div>
+    <div class="gmap plate" id="treeMap" hidden></div>
     <div class="tree-scroll plate" id="treeScroll"><svg id="treeSvg" role="group" aria-label="ジャンル系統樹"></svg></div>
     <div class="tree-hint tree-legend-box"><p class="kinds" id="treeKinds"></p> <p id="treeLegend"></p></div>
     <p class="tree-hint" id="treeScrollHint">幅が足りない画面では横にスクロールできます。</p>
@@ -2517,14 +2523,14 @@ function selectGenre(id, scroll) {
 /* ---------- phone-friendly list view of the tree ---------- */
 // narrow screens default to a vertical list by era; the drawn tree stays one tap away
 let treeMode = "auto"; try { treeMode = localStorage.getItem("hmm-treemode") || "auto"; } catch (e) {}
-const treeIsList = () => treeMode === "list";
+const treeIsList = () => treeMode === "list" || treeMode === "map", treeIsMap = () => treeMode === "map";
 const TL_ROWS = {};
 function renderTreeList() {
   const box = $("#treeList"), modeBox = $("#treeMode"); if (!box) return;
   // genres the 7-question test put at the top (if the test was finished)
   const forYou = new Set(); try { if (qi >= Q.length) compute().top.forEach(x => forYou.add(x.g.id)); } catch (e) {}
   box.replaceChildren(); modeBox.replaceChildren();
-  [["chart", T("図で見る", "Chart")], ["list", T("リストで見る", "List")]].forEach(([k, lab]) => {
+  [["chart", T("系統樹", "Tree")], ["list", T("リスト", "List")], ["map", T("ジャンル地図", "Genre map")]].forEach(([k, lab]) => {
     const b = el("button", "chip", lab); b.type = "button"; b.dataset.k = k;
     b.addEventListener("click", () => { treeMode = k; try { localStorage.setItem("hmm-treemode", k); localStorage.setItem("hmm-tree-hint", "1"); } catch (e) {} modeBox.querySelector(".tree-tip")?.remove(); applyTreeMode(); });
     modeBox.append(b);
@@ -2588,10 +2594,44 @@ function drawTreeLines() {
   }));
   svg.innerHTML = paths;
 }
+/* ---------- genre map: every genre placed by its own 7-axis profile (the same numbers the 7-question test uses) ---------- */
+// x = speed (slow → fast); y = melody & grandeur minus darkness & harsh vocals; colour = the genre family
+const GMAP_EXTRA = { hard: [5, 3, 7, 4, 3, 4, 1], heavy: [6, 5, 6, 6, 5, 5, 2], grind: [10, 10, 1, 6, 7, 1, 10], stoner: [3, 5, 5, 4, 5, 4, 2], altmetal: [5, 6, 5, 5, 5, 3, 5], hardcore: [8, 9, 2, 4, 5, 1, 8] };
+const GMAP_COL = { classic: "#e8b04a", thrash: "#ff6a3d", death: "#e0405a", black: "#a77ae0", doom: "#c9a35a", prog: "#4fb0e8", power: "#6fd08a", modern: "#9aa0a8" };
+function renderGenreMap() {
+  const box = $("#treeMap"); if (!box) return; box.replaceChildren();
+  const fam = id => (FAMILIES.find(f => f[3].includes(id)) || [])[0];
+  const pts = G.map(g => { const p = g.p || GMAP_EXTRA[g.id]; if (!p) return null; return { g, x: p[0], y: (p[2] + p[5]) / 2 - (p[4] + p[6]) / 2, t: p[3] }; }).filter(Boolean);
+  const W = 360, H = 520, L = 16, R = 16, Tp = 30, B = 30;
+  const sx = x => L + (x - 0.5) / 10 * (W - L - R), sy = y => Tp + (9 - y) / 18 * (H - Tp - B);
+  pts.forEach(q => { q.X = sx(q.x); q.Y = sy(q.y); q.r = 3 + q.t * 0.45; });
+  // nudge dots apart so none overlap (each stays close to where its numbers put it)
+  for (let it = 0; it < 160; it++) pts.forEach((a, i) => pts.forEach((b, j) => { if (j <= i) return; let dx = b.X - a.X, dy = b.Y - a.Y, d = Math.hypot(dx, dy) || 0.01, min = a.r + b.r + 12;
+    if (d < min) { const f = (min - d) / 2; dx /= d; dy /= d; if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) dy = 1; a.X -= dx * f; a.Y -= dy * f * 1.4; b.X += dx * f; b.Y += dy * f * 1.4; } }));
+  pts.forEach(q => { q.X = Math.max(L + 6, Math.min(W - R - 6, q.X)); q.Y = Math.max(Tp + 6, Math.min(H - B - 6, q.Y)); });
+  // labels: try right, left, above, below; keep the first spot that hits no other label or dot
+  const boxes = pts.map(q => ({ x1: q.X - q.r, y1: q.Y - q.r, x2: q.X + q.r, y2: q.Y + q.r })).concat([{ x1: L, y1: sy(0) + 2, x2: L + 44, y2: sy(0) + 16 }, { x1: W - R - 44, y1: sy(0) + 2, x2: W - R, y2: sy(0) + 16 }]), hit = b => boxes.some(o => b.x1 < o.x2 && b.x2 > o.x1 && b.y1 < o.y2 && b.y2 > o.y1);
+  pts.slice().sort((a, b) => a.Y - b.Y).forEach(q => { const name = gName(q.g), w = name.length * 9.6 + 2, h = 11;
+    const cand = [[q.X + q.r + 3, q.Y + 4, "start"], [q.X - q.r - 3, q.Y + 4, "end"], [q.X, q.Y - q.r - 4, "middle"], [q.X, q.Y + q.r + 11, "middle"], [q.X + q.r + 3, q.Y + 14, "start"], [q.X - q.r - 3, q.Y - 6, "end"], [q.X + q.r + 3, q.Y - 7, "start"], [q.X - q.r - 3, q.Y + 15, "end"], [q.X, q.Y - q.r - 16, "middle"], [q.X, q.Y + q.r + 23, "middle"]];
+    let pick = null; for (const [x, y, a] of cand) { const x1 = a === "start" ? x : a === "end" ? x - w : x - w / 2, b = { x1, y1: y - h + 1, x2: x1 + w, y2: y + 2 }; if (b.x1 < 2 || b.x2 > W - 2) continue; if (!hit(b)) { pick = [x, y, a, b]; break; } }
+    if (!pick) { const [x, y, a] = q.X < W / 2 ? cand[0] : cand[1]; const x1 = a === "start" ? x : x - w; pick = [x, y, a, { x1, y1: y - h + 1, x2: x1 + w, y2: y + 2 }]; }
+    boxes.push(pick[3]); q.lab = pick; });
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("ジャンル地図", "Genre map")}">`;
+  svg += `<line class="gm-ax" x1="${L}" y1="${sy(0)}" x2="${W - R}" y2="${sy(0)}"/><line class="gm-ax" x1="${sx(5.5)}" y1="${Tp}" x2="${sx(5.5)}" y2="${H - B}"/>`;
+  svg += `<text class="gm-axl" x="${W / 2}" y="16" text-anchor="middle">${T("▲ 旋律・壮大", "▲ Melodic, grand")}</text><text class="gm-axl" x="${W / 2}" y="${H - 8}" text-anchor="middle">${T("▼ 闇・激しい声", "▼ Dark, harsh vocals")}</text>`;
+  svg += `<text class="gm-axl" x="${L}" y="${sy(0) + 13}">${T("◀ 遅い", "◀ Slow")}</text><text class="gm-axl" x="${W - R}" y="${sy(0) + 13}" text-anchor="end">${T("速い ▶", "Fast ▶")}</text>`;
+  pts.forEach(q => { const c = GMAP_COL[fam(q.g.id)] || "#bbb", [lx, ly, la] = q.lab;
+    svg += `<g class="gm-pt" data-g="${q.g.id}" tabindex="0" role="button" aria-label="${gName(q.g)}"><circle cx="${q.X.toFixed(1)}" cy="${q.Y.toFixed(1)}" r="${q.r.toFixed(1)}" fill="${c}"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${la}">${gName(q.g)}</text></g>`; });
+  svg += "</svg>"; box.innerHTML = svg;
+  box.querySelectorAll(".gm-pt").forEach(n => { const go = () => { tlOpenNext = true; selectGenre(n.dataset.g); }; n.addEventListener("click", go); n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+  const leg = el("div", "gm-leg"); FAMILIES.forEach(f => { const s2 = el("span"); const d = el("i"); d.style.background = GMAP_COL[f[0]] || "#bbb"; s2.append(d, T(f[1], f[2])); leg.append(s2); });
+  box.append(leg, el("p", "gm-note", T("位置は、診断テストにも使っている各ジャンルの7項目の数値（スピード・攻撃性・メロディ・技巧・闇・壮大さ・激しい声）から計算した目安です。横は速さ、縦は「メロディと壮大さ」から「闇と激しい声」を引いたもの。点の大きさは技巧の高さ。押すとそのジャンルの説明が開きます。", "Positions come from each genre's seven scores (the same ones the test uses): across is speed; up/down is melody and grandeur minus darkness and harsh vocals. Bigger dots mean more technical. Tap a genre to open it.")));
+}
 function applyTreeMode() {
   const list = treeIsList();
-  $("#treeList").hidden = !list; $("#treeScroll").hidden = list;
-  document.querySelectorAll("#treeMode .chip").forEach(b => b.classList.toggle("on", (b.dataset.k === "list") === list));
+  const map = treeIsMap();
+  $("#treeList").hidden = !list || map; $("#treeScroll").hidden = list; $("#treeMap").hidden = !map; if (map) renderGenreMap();
+  document.querySelectorAll("#treeMode .chip").forEach(b => b.classList.toggle("on", b.dataset.k === (map ? "map" : list ? "list" : "chart")));
   // list: the detail opens in a sheet over the list (closing it returns you to the same row); chart: under the chart
   const P = $("#gPanel"), home = $("#treeLegend");
   if (!list) { closeSheet(); const box = home.closest(".tree-legend-box"), hint = box.nextElementSibling; if (P.parentNode !== box.parentNode) box.parentNode.insertBefore(P, hint && hint.classList.contains("tree-hint") ? hint.nextElementSibling : hint); }
