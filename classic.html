@@ -1061,7 +1061,7 @@ html.v2 #bands .play-on{display:none}
 .col-cv small{font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .col-essay{display:grid;gap:12px;font-size:.95rem;line-height:1.9;color:#e4ded3}.col-essay p{margin:0}.col-essay h3{margin:10px 0 0;font-size:1.05rem;color:#ffb27a}
 .col-play{color:#ffcf9e;text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px;white-space:normal}.col-in{color:#9fd0ff}
-.gmap{padding:10px}.gmap svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.gmap{padding:10px}.gm-pick{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 4px 8px;font-size:.8rem;color:#d9d2c5}.gm-pick select{background:#1b1a18;color:#e9e4da;border:1px solid #4a4038;border-radius:8px;padding:4px 6px;font:inherit;max-width:100%}.gmap svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
 .gm-ax{stroke:#4a4038;stroke-width:1;stroke-dasharray:3 4}.gm-axl{fill:#a9a397;font-size:10px;font-weight:700}
 .gm-pt{cursor:pointer}.gm-pt text{fill:#e9e4da;font-size:9.5px;paint-order:stroke;stroke:#12110f;stroke-width:3px}.gm-pt circle{stroke:#12110f;stroke-width:1.2}.gm-pt:hover text,.gm-pt:focus text{fill:#fff;font-weight:700}
 .gm-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 4px 0;font-size:.74rem;color:#d9d2c5}.gm-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
@@ -2601,7 +2601,13 @@ const GMAP_COL = { classic: "#e8b04a", thrash: "#ff6a3d", death: "#e0405a", blac
 function renderGenreMap() {
   const box = $("#treeMap"); if (!box) return; box.replaceChildren();
   const fam = id => (FAMILIES.find(f => f[3].includes(id)) || [])[0];
-  const pts = G.map(g => { const p = g.p || GMAP_EXTRA[g.id]; if (!p) return null; return { g, x: p[0], y: (p[2] + p[5]) / 2 - (p[4] + p[6]) / 2, t: p[3] }; }).filter(Boolean);
+  // axes the reader can change: any of the seven scores, or the default "melody & grandeur vs darkness & harsh vocals"
+  const AX = [["mix", T("旋律・壮大 ↔ 闇・激しい声", "Melodic ↔ Dark")]].concat(DIM_JA.map((n, k) => [String(k), T(n, DIM_EN[k])]));
+  let ax = window.__gmAx || ["0", "mix"]; const val = (p, a) => a === "mix" ? ((p[2] + p[5]) / 2 - (p[4] + p[6]) / 2 + 9) / 18 * 10 : p[+a];
+  const pick = el("div", "gm-pick"); [[0, T("横", "Across")], [1, T("縦", "Up")]].forEach(([i, lab]) => { const s2 = el("select"); s2.setAttribute("aria-label", lab); AX.forEach(([v, n]) => { const o = el("option", null, n); o.value = v; if (v === ax[i]) o.selected = true; s2.append(o); });
+    s2.addEventListener("change", () => { window.__gmAx = i ? [ax[0], s2.value] : [s2.value, ax[1]]; renderGenreMap(); }); const w = el("label"); w.append(lab + " ", s2); pick.append(w); });
+  box.append(pick);
+  const pts = G.map(g => { const p = g.p || GMAP_EXTRA[g.id]; if (!p) return null; return { g, x: val(p, ax[0]), y: val(p, ax[1]) * 1.8 - 9, t: p[3] }; }).filter(Boolean);
   const W = 360, H = 520, L = 16, R = 16, Tp = 30, B = 30;
   const sx = x => L + (x - 0.5) / 10 * (W - L - R), sy = y => Tp + (9 - y) / 18 * (H - Tp - B);
   pts.forEach(q => { q.X = sx(q.x); q.Y = sy(q.y); q.r = 3 + q.t * 0.45; });
@@ -2618,14 +2624,17 @@ function renderGenreMap() {
     boxes.push(pick[3]); q.lab = pick; });
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("ジャンル地図", "Genre map")}">`;
   svg += `<line class="gm-ax" x1="${L}" y1="${sy(0)}" x2="${W - R}" y2="${sy(0)}"/><line class="gm-ax" x1="${sx(5.5)}" y1="${Tp}" x2="${sx(5.5)}" y2="${H - B}"/>`;
-  svg += `<text class="gm-axl" x="${W / 2}" y="16" text-anchor="middle">${T("▲ 旋律・壮大", "▲ Melodic, grand")}</text><text class="gm-axl" x="${W / 2}" y="${H - 8}" text-anchor="middle">${T("▼ 闇・激しい声", "▼ Dark, harsh vocals")}</text>`;
-  svg += `<text class="gm-axl" x="${L}" y="${sy(0) + 13}">${T("◀ 遅い", "◀ Slow")}</text><text class="gm-axl" x="${W - R}" y="${sy(0) + 13}" text-anchor="end">${T("速い ▶", "Fast ▶")}</text>`;
+  const nm = a => a === "mix" ? null : T(DIM_JA[+a], DIM_EN[+a]);
+  const up = ax[1] === "mix" ? T("▲ 旋律・壮大", "▲ Melodic, grand") : T(`▲ ${nm(ax[1])}が強い`, `▲ More ${nm(ax[1])}`), dn = ax[1] === "mix" ? T("▼ 闇・激しい声", "▼ Dark, harsh vocals") : T(`▼ ${nm(ax[1])}が弱い`, `▼ Less ${nm(ax[1])}`);
+  const lf = ax[0] === "mix" ? T("◀ 闇", "◀ Dark") : ax[0] === "0" ? T("◀ 遅い", "◀ Slow") : T("◀ 弱い", "◀ Less"), rt = ax[0] === "mix" ? T("旋律 ▶", "Melodic ▶") : ax[0] === "0" ? T("速い ▶", "Fast ▶") : T(`${nm(ax[0])} ▶`, `${nm(ax[0])} ▶`);
+  svg += `<text class="gm-axl" x="${W / 2}" y="16" text-anchor="middle">${up}</text><text class="gm-axl" x="${W / 2}" y="${H - 8}" text-anchor="middle">${dn}</text>`;
+  svg += `<text class="gm-axl" x="${L}" y="${sy(0) + 13}">${lf}</text><text class="gm-axl" x="${W - R}" y="${sy(0) + 13}" text-anchor="end">${rt}</text>`;
   pts.forEach(q => { const c = GMAP_COL[fam(q.g.id)] || "#bbb", [lx, ly, la] = q.lab;
     svg += `<g class="gm-pt" data-g="${q.g.id}" tabindex="0" role="button" aria-label="${gName(q.g)}"><circle cx="${q.X.toFixed(1)}" cy="${q.Y.toFixed(1)}" r="${q.r.toFixed(1)}" fill="${c}"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${la}">${gName(q.g)}</text></g>`; });
-  svg += "</svg>"; box.innerHTML = svg;
+  svg += "</svg>"; box.insertAdjacentHTML("beforeend", svg);
   box.querySelectorAll(".gm-pt").forEach(n => { const go = () => { tlOpenNext = true; selectGenre(n.dataset.g); }; n.addEventListener("click", go); n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
   const leg = el("div", "gm-leg"); FAMILIES.forEach(f => { const s2 = el("span"); const d = el("i"); d.style.background = GMAP_COL[f[0]] || "#bbb"; s2.append(d, T(f[1], f[2])); leg.append(s2); });
-  box.append(leg, el("p", "gm-note", T("位置は、診断テストにも使っている各ジャンルの7項目の数値（スピード・攻撃性・メロディ・技巧・闇・壮大さ・激しい声）から計算した目安です。横は速さ、縦は「メロディと壮大さ」から「闇と激しい声」を引いたもの。点の大きさは技巧の高さ。押すとそのジャンルの説明が開きます。", "Positions come from each genre's seven scores (the same ones the test uses): across is speed; up/down is melody and grandeur minus darkness and harsh vocals. Bigger dots mean more technical. Tap a genre to open it.")));
+  box.append(leg, el("p", "gm-note", T("位置は、診断テストにも使っている各ジャンルの7項目の数値（スピード・攻撃性・メロディ・技巧・闇・壮大さ・激しい声）から計算した目安です。ジャンルの関係は2本の軸だけでは表しきれないので、上の切り替えで軸を選び直して、いろいろな角度から見てください。点の大きさは技巧の高さ。押すとそのジャンルの説明が開きます。", "Positions come from each genre's seven scores (the same ones the test uses). Two axes can't capture how genres relate, so switch the axes above to look from other angles. Bigger dots mean more technical. Tap a genre to open it.")));
 }
 function applyTreeMode() {
   const list = treeIsList();
