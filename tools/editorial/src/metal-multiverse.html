@@ -919,6 +919,18 @@ html.v2 .back-fab{bottom:76px}
 .v2-find{display:grid;gap:4px;padding:16px;border-radius:10px;background:linear-gradient(120deg,#3a1d08,#1b1b1b 70%);border:1px solid #4a2a12;color:#fff}
 .v2-find b{font-size:1.15rem}
 .v2-go{font-size:.82rem;font-weight:700;color:#ffb27a}
+.v2-today{display:grid;gap:4px;margin:6px 0 14px}.v2-today-h{margin:0;font-size:1.05rem;color:#fff}.v2-today-sub{margin:0 0 6px;font-size:.74rem;color:#a9a397}
+.v2-today-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v2-today-card{display:grid;align-content:start;gap:4px;text-align:left;font:inherit;color:#e8e2d6;text-decoration:none;background:linear-gradient(180deg,#1d1b19,#151413);border:1px solid #2e2a26;border-radius:14px;padding:10px;cursor:pointer;min-width:0;transition:border-color .2s,transform .2s}
+.v2-today-card:hover{border-color:#ff8a3d;transform:translateY(-1px)}.v2-today-card::after{content:none!important}
+.v2-today-art{display:block;width:100%;aspect-ratio:1;border-radius:9px;overflow:hidden;background:repeating-radial-gradient(circle,#0c0c0c 0 2px,#1b1b1b 2px 3px);box-shadow:0 8px 20px rgba(0,0,0,.5);margin-bottom:4px}
+.v2-today-art img{width:100%;height:100%;object-fit:cover;display:block}
+.v2-today-card b{font-size:.98rem;line-height:1.3;color:#fff;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.v2-today-meta{font-size:.76rem;color:#c9c1b4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.v2-today-d{font-size:.74rem;color:#a9a397;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.v2-today-go{font-size:.78rem;font-weight:700;color:#ffb27a;margin-top:2px}
+.v2-today-play{justify-self:start;margin-top:4px;padding:5px 10px;border-radius:999px;background:linear-gradient(180deg,#ff8a3d,#e0601a);color:#1a0d05;font-size:.76rem;font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.v2-today-song .v2-today-art{position:relative}.v2-today-song .v2-today-art::after{content:"▶";position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:.9rem}
 .v2-hero{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;text-align:left;font:inherit;color:#e8e2d6;background:#181818;border:1px solid #262626;border-radius:10px;padding:12px;cursor:pointer}
 .v2-hero-art{width:132px;height:132px;border-radius:4px;overflow:hidden;background:repeating-radial-gradient(circle,#0c0c0c 0 2px,#1b1b1b 2px 3px)}
 .v2-hero-art img{width:100%;height:100%;object-fit:cover;display:block}
@@ -5263,10 +5275,6 @@ function renderHomeV2(box) {
     card.append(el("span", "v2-k", T("今週の物語", "Story of the week")), el("b", null, T(sc.j, sc.e)), gs.length ? el("span", "v2-story-gs", gs.join(" → ")) : "", el("span", "v2-story-lead", T(sc.ej, sc.ee)), cvs, el("span", "v2-go", T("5枚をたどる →", "Follow the five →")));
     card.addEventListener("click", () => { track("home/story/" + sc.id); openScene(sc.id); });
     box.append(card);
-    const kt = STORY_KT[sc.id];
-    if (kt) { const [ar, ti] = kt[0].split("|"); const row = el("div", "v2-wk1"); row.append(el("span", "v2-k", T("今週の1曲", "Song of the week")));
-      const b = play(el("a", "btn forge small v2-wk1-btn"), `${ar} ${kt[1]}`); b.textContent = T(`▶ ${ar}「${kt[1]}」`, `▶ ${ar}: "${kt[1]}"`); b.addEventListener("click", () => track("play/week1"));
-      row.append(b, el("small", null, T(`『${ti}』から。物語の最初の1枚です`, `From ${ti}, the story's first album`))); box.append(row); }
     const nn = ALBUMS.filter(isNew).length;
     if (nn) { const nb = el("button", "v2-newline"); nb.type = "button"; nb.append(el("span", "new-badge", "NEW"), el("span", null, T(`新しく入ったアルバム ${nn}枚`, `${nn} newly added albums`)), el("span", "v2-go", "→"));
       nb.addEventListener("click", () => { track("home/new"); ensureRendered("albums"); openSec("albums"); setTimeout(() => window.albNew && window.albNew(), 0); }); box.append(nb); } }
@@ -5291,10 +5299,21 @@ function renderHomeV2(box) {
   if (done) { const t = compute().top[0]; fb.append(el("span", "v2-k", T("あなたのメタル", "Your metal")), el("b", null, gName(t.g)), el("span", "v2-go", T("結果を見る →", "See result →"))); }
   if (done) box.append(fb);
   // this week's album, big
-  const wk = todayAlbum(), hero = el("button", "v2-hero"); hero.type = "button"; hero.addEventListener("click", () => openAlbum(albSlug(wk)));
-  const cv = coverOf(wk), art = el("span", "v2-hero-art"); if (cv) { const im = new Image(); im.src = cv.img; im.alt = ""; im.referrerPolicy = "no-referrer"; art.append(im); }
-  const tx = el("span", "v2-hero-tx"); tx.append(el("span", "v2-k", T("今日の1枚（毎日替わる）", "Album of the day")), el("b", null, wk[1]), el("span", null, `${flagEmoji(wk[3])} ${wk[0]} · ${wk[2]}`), el("span", "v2-d", T(wk[6], wk[7])));
-  hero.append(art, tx); box.append(hero);
+  // today's pair: an album to read about and a song to play, both change every day
+  { const pair = el("section", "v2-today"); pair.append(el("h2", "v2-today-h", T("今日の1枚と1曲", "Today's album & song")), el("p", "v2-today-sub", T("毎日替わります", "New every day")));
+    const row = el("div", "v2-today-row");
+    const art = a => { const sp = el("span", "v2-today-art"), cv = a && coverOf(a); if (cv) { const im = new Image(); im.onerror = () => im.remove(); im.src = cv.img.replace("600x600bb", "400x400bb"); im.alt = ""; im.referrerPolicy = "no-referrer"; sp.append(im); } return sp; };
+    const wk = todayAlbum(), c1 = el("button", "v2-today-card"); c1.type = "button"; c1.addEventListener("click", () => { track("home/today-album"); openAlbum(albSlug(wk)); });
+    c1.append(art(wk), el("span", "v2-k", T("今日の1枚", "Album of the day")), el("b", null, wk[1]), el("span", "v2-today-meta", `${flagEmoji(wk[3])} ${wk[0]} · ${wk[2]}`), el("span", "v2-today-d", T(wk[6], wk[7])), el("span", "v2-today-go", T("解説を読む ›", "Read the notes ›")));
+    row.append(c1);
+    // the song: an official video from the list of bands (mv.json), else the stories' first songs
+    const mk = Object.keys(MVS).sort(), pool = mk.length ? mk.map(b => [b, MVS[b].song]) : Object.values(STORY_KT).map(([k, song]) => [k.split("|")[0], song]);
+    let pi = (DAY_NO * 7 + 3) % (pool.length || 1); if (pool.length > 1 && pool[pi][0] === wk[0]) pi = (pi + 1) % pool.length; // never the same band as the album
+    if (pool.length) { const [band, song] = pool[pi], al = ALBUMS.find(a => a[0] === band && coverOf(a)) || ALBUMS.find(a => a[0] === band);
+      const c2 = play(el("a", "v2-today-card v2-today-song"), `${band} ${song}`); c2.addEventListener("click", () => track("play/today-song"));
+      c2.append(art(al), el("span", "v2-k", T("今日の1曲", "Song of the day")), el("b", null, `「${song}」`), el("span", "v2-today-meta", `${al ? flagEmoji(al[3]) + " " : ""}${band}`), el("span", "v2-today-play", T(`▶ ${SVC[svc].name}で聴く ↗`, `▶ Play on ${SVC[svc].name} ↗`)));
+      row.append(c2); }
+    pair.append(row); box.append(pair); }
   // this week's playlist as a shelf of song cards
   const keys = Object.keys(MVS).sort();
   if (keys.length >= 10) {
