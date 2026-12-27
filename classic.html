@@ -2638,8 +2638,12 @@ function renderGenreMap() {
     svg += `<path class="gm-blob" data-f="${f[0]}" d="${d}" stroke="${c}" fill="${h.length > 2 ? c : "none"}"/>`; });
   svg += `<line class="gm-ax" x1="${L}" y1="${sy(0)}" x2="${W - R}" y2="${sy(0)}"/><line class="gm-ax" x1="${sx(5.5)}" y1="${Tp}" x2="${sx(5.5)}" y2="${H - B}"/>`;
   const nm = a => a === "mix" ? null : T(DIM_JA[+a], DIM_EN[+a]);
-  const up = ax[1] === "mix" ? T("▲ 旋律・壮大", "▲ Melodic, grand") : T(`▲ ${nm(ax[1])}が強い`, `▲ More ${nm(ax[1])}`), dn = ax[1] === "mix" ? T("▼ 闇・激しい声", "▼ Dark, harsh vocals") : T(`▼ ${nm(ax[1])}が弱い`, `▼ Less ${nm(ax[1])}`);
-  const lf = ax[0] === "mix" ? T("◀ 闇", "◀ Dark") : ax[0] === "0" ? T("◀ 遅い", "◀ Slow") : T("◀ 弱い", "◀ Less"), rt = ax[0] === "mix" ? T("旋律 ▶", "Melodic ▶") : ax[0] === "0" ? T("速い ▶", "Fast ▶") : T(`${nm(ax[0])} ▶`, `${nm(ax[0])} ▶`);
+  // words for each end of an axis (high, low)
+  const POLE = [[["速い", "遅い"], ["Fast", "Slow"]], [["攻撃的", "穏やか"], ["Aggressive", "Calm"]], [["旋律的", "旋律は控えめ"], ["Melodic", "Less melodic"]], [["技巧が高い", "技巧が低い"], ["Technical", "Simple"]],
+    [["ダーク", "明るい"], ["Dark", "Bright"]], [["壮大", "コンパクト"], ["Grand", "Compact"]], [["激しい声", "穏やかな声"], ["Harsh vocals", "Clean vocals"]]];
+  const pole = (a, hi) => T(POLE[+a][0][hi ? 0 : 1], POLE[+a][1][hi ? 0 : 1]);
+  const up = "▲ " + (ax[1] === "mix" ? T("旋律・壮大", "Melodic, grand") : pole(ax[1], true)), dn = "▼ " + (ax[1] === "mix" ? T("闇・激しい声", "Dark, harsh vocals") : pole(ax[1], false));
+  const lf = "◀ " + (ax[0] === "mix" ? T("闇・激しい声", "Dark, harsh") : pole(ax[0], false)), rt = (ax[0] === "mix" ? T("旋律・壮大", "Melodic") : pole(ax[0], true)) + " ▶";
   svg += `<text class="gm-axl" x="${W / 2}" y="16" text-anchor="middle">${up}</text><text class="gm-axl" x="${W / 2}" y="${H - 8}" text-anchor="middle">${dn}</text>`;
   svg += `<text class="gm-axl" x="${L}" y="${sy(0) + 13}">${lf}</text><text class="gm-axl" x="${W - R}" y="${sy(0) + 13}" text-anchor="end">${rt}</text>`;
   pts.forEach(q => { const c = GMAP_COL[fam(q.g.id)] || "#bbb", [lx, ly, la] = q.lab;
