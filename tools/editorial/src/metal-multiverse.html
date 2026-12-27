@@ -168,7 +168,8 @@ section.collapsed .sec-head{margin-bottom:0}
 .chart-box{position:relative;height:300px;padding:16px}
 .chart-cap{color:var(--ash);font-size:.84rem}
 .era .lead{font-size:1.02rem;line-height:1.85;max-width:66ch}
-.era .more{display:grid;gap:20px}
+.era .more{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);min-width:0}.era .more > *{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.era .body{grid-template-columns:minmax(0,1fr)}
 .era .toggle{justify-self:start}
 .era .toggle[aria-expanded="true"]::after{content:" ▲"}
 .era .toggle[aria-expanded="false"]::after{content:" ▼"}
@@ -1035,6 +1036,7 @@ html.v2 #bands .play-on{display:none}
 .col-cv small{font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .col-essay{display:grid;gap:12px;font-size:.95rem;line-height:1.9;color:#e4ded3}.col-essay p{margin:0}.col-essay h3{margin:10px 0 0;font-size:1.05rem;color:#ffb27a}
 .col-play{color:#ffcf9e;text-decoration:underline;text-decoration-color:#ff6a13;text-underline-offset:3px;white-space:normal}.col-in{color:#9fd0ff}
+.view-back{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:6px 12px;border-radius:999px;border:1px solid #4a4038;background:#1b1a18;color:#e9e4da;font:inherit;font-size:.86rem;cursor:pointer}.view-back:hover{border-color:var(--temper)}
 .read-share{display:flex;justify-content:flex-end}.reads{display:grid;gap:10px}.read-card{display:grid;gap:4px;text-align:left;width:100%;font:inherit;color:#ece6dc;padding:14px;border-radius:12px;border:1px solid #3a3530;background:#1b1a18;cursor:pointer}.read-card b{font-size:1.02rem}.read-card span{font-size:.8rem;color:#a9a397;line-height:1.5}.read-card .read-k{font-size:.68rem;color:#ffb27a;letter-spacing:.08em}
 .col-badge{background:#7a3db8!important}
 .col-shout{margin:18px 0;padding:6px 0 6px 14px;border-left:4px solid #ff6a13;font-size:clamp(1.35rem,5.6vw,1.9rem);font-weight:900;line-height:1.35;letter-spacing:.02em;background:linear-gradient(180deg,#fff 0%,#ffd2a8 55%,#ff7a2a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -4639,8 +4641,8 @@ function albSheetEl() {
   const bg = el("div", "tsheet-bg"), box = el("div", "tsheet-box"), hd = el("div", "tsheet-h"), body = el("div", "tsheet-body");
   const back = el("button", "tsheet-x asheet-back"); back.type = "button";
   const ttl = el("div", "tsheet-t"), x = el("button", "tsheet-x"); x.type = "button";
-  x.addEventListener("click", closeAlbum); bg.addEventListener("click", closeAlbum);
-  back.addEventListener("click", () => { albStack.pop(); const p = albStack.pop(); if (p) openAlbum(p); });
+  x.addEventListener("click", () => { RETURN_TO = null; closeAlbum(); }); bg.addEventListener("click", () => { RETURN_TO = null; closeAlbum(); });
+  back.addEventListener("click", () => { if (albStack.length < 2 && RETURN_TO) { const r = RETURN_TO; RETURN_TO = null; closeAlbum(); r.fn(); return; } albStack.pop(); const p = albStack.pop(); if (p) openAlbum(p); });
   hd.append(back, ttl, x); box.append(hd, body); albSheet.append(bg, box); document.body.append(albSheet);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !albSheet.hidden) closeAlbum(); });
   return albSheet;
@@ -4809,7 +4811,7 @@ function openAlbum(slug) {
   if (albStack[albStack.length - 1] !== slug) albStack.push(slug);
   body.replaceChildren(albDetail(a)); body.scrollTop = 0;
   const t = sh.querySelector(".tsheet-t"); t.replaceChildren(); const b = el("b"); b.append(gIcon(a[4]), T("アルバム", "Albums")); t.append(b);
-  const back = sh.querySelector(".asheet-back"); back.hidden = albStack.length < 2; back.textContent = T("← 前の盤", "← Back");
+  const back = sh.querySelector(".asheet-back"); back.hidden = albStack.length < 2 && !RETURN_TO; back.textContent = albStack.length < 2 && RETURN_TO ? T(`← ${RETURN_TO.label}`, `← ${RETURN_TO.label}`) : T("← 前の盤", "← Back");
   sh.querySelector(".tsheet-x:not(.asheet-back)").textContent = T("✕ 閉じる", "✕ Close");
   if (sh.hidden) { sh.hidden = false; document.documentElement.classList.add("sheet-open"); }
   setParam("a", slug);
@@ -5153,15 +5155,18 @@ function storyOfWeek(offset = 0) { const L = STORY_LIST(); const wk = Math.floor
 // albums added most recently get a NEW mark for two weeks
 const NEW_ADD = { from: 874, until: Date.UTC(2027, 0, 7) };
 const isNew = a => Date.now() < NEW_ADD.until && ALBUMS.indexOf(a) >= NEW_ADD.from;
+// where the album sheet should go back to when it was opened from a list in a pop-up (a scene, a story)
+let RETURN_TO = null;
 function openScene(id) {
   const sc = SCENES.find(x => x.id === id); if (!sc) return; track("scene/" + id);
   openModal(T(sc.j, sc.e), sc.story ? T("今週の物語", "Story of the week") : T("場面から探す", "By situation")); const body = $("#mBody"); body.replaceChildren(); body.classList.add("scene-body");
   body.append(el("p", "scene-lead", T(sc.ej, sc.ee)));
   const find = k => { const [ar, ti] = k.split("|"); return ALBUMS.find(a => a[0] === ar && a[1] === ti); };
-  const grid = list => { const g = el("div", "scene-grid"); list.map(find).filter(Boolean).forEach(a => { const t = albTile(a); t.addEventListener("click", () => closeModal(), true); g.append(t); }); return g; };
+  const leave = () => { RETURN_TO = { label: T(sc.j, sc.e), fn: () => openScene(id) }; closeModal(); };
+  const grid = list => { const g = el("div", "scene-grid"); list.map(find).filter(Boolean).forEach(a => { const t = albTile(a); t.addEventListener("click", leave, true); g.append(t); }); return g; };
   if (sc.story) {
     const ol = el("ol", "story-list");
-    sc.a.map(find).filter(Boolean).forEach((a, n) => { const li = el("li", "story-item"); const t = albTile(a); t.addEventListener("click", () => closeModal(), true);
+    sc.a.map(find).filter(Boolean).forEach((a, n) => { const li = el("li", "story-item"); const t = albTile(a); t.addEventListener("click", leave, true);
       const tx = el("div", "story-tx"); tx.append(el("span", "story-n", T(`${n + 1}枚目 ・ ${a[2]}年`, `No. ${n + 1} · ${a[2]}`)), el("b", null, `${a[1]}`), el("span", "story-a", a[0]), el("p", null, T(a[6], a[7])));
       li.append(t, tx); ol.append(li); });
     body.append(ol);
@@ -5800,6 +5805,9 @@ function showView(id, fromPop) {
   });
   if (id !== VIEW && !fromPop) { try { history.pushState({ v: id }, ""); } catch (e) {} }
   VIEW = id;
+  { const up = { reads: "hub", quiz: "hub", mine: "hub", enjoy: "hub", fest: "reads", col: "reads", col2: "reads", col3: "reads", col4: "reads" }[id];
+    if (up && target) { let bb = target.querySelector(":scope > .view-back"); if (!bb) { bb = el("button", "view-back"); bb.type = "button"; target.prepend(bb); bb.addEventListener("click", () => { showView(bb.dataset.up); window.scrollTo({ top: 0, behavior: "instant" }); }); }
+      bb.dataset.up = up; bb.textContent = up === "hub" ? T("← ホームへ", "← Home") : T("← 読みもの一覧へ", "← All reads"); } }
   if (DICT.includes(id)) { try { localStorage.setItem("hmm-dict", id); } catch (e) {} }
   if (id === "albums" && albumResume) requestAnimationFrame(() => albumResume());
   if (id === "hub" && typeof renderWeekly === "function") { if (UIV2) renderHub(); else renderWeekly(); }
