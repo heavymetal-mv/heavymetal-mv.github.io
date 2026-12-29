@@ -836,7 +836,9 @@ html.big .atile{aspect-ratio:auto;min-height:150px}
 .asheet .tsheet-body{padding:14px}
 .asheet .alb-full{border-left:0;background:none;padding:0;overflow:visible}
 .asheet .alb-full .alb-name b{font-size:1.25rem}
-.asheet .alb-dl{display:grid;gap:4px;margin:6px 0}
+.asheet .alb-essay p{margin:0 0 .9em;line-height:1.9}.alb-essay .alb-wr{font-size:.74rem;color:#8f887c;text-align:right;margin:.2em 0 0}.alb-essay p:last-child{margin-bottom:0}
+.alb-hito{margin:6px 0 14px!important;padding:14px 16px;border-radius:12px;border:1px solid #6a3a17;background:linear-gradient(180deg,#24170f,#1a1410);position:relative}.alb-hito p{margin:0;line-height:1.85}.alb-hito .alb-hito-k{font-size:.78rem;font-weight:800;color:#ff8a3d;letter-spacing:.08em;margin-bottom:6px}
+.alb-dl{display:grid;gap:4px;margin:6px 0}
 .asheet .alb-dl dt{font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--forge);margin-top:10px}
 .asheet .alb-dl dd{margin:0;font-size:1rem;line-height:1.85;color:#ddd8d0}
 .asheet .alb-d{font-size:1.02rem;line-height:1.85}
@@ -1000,8 +1002,10 @@ html.v2 #bands .play-on{display:none}
 .alb-fams::-webkit-scrollbar{display:none}
 .alb-fams .chip{flex:none;white-space:nowrap}
 .hl-more{margin-top:8px;font-size:.9em;color:#c9c2b6}.hl-more summary{cursor:pointer;color:#ffb27a;font-size:.86em;min-height:32px;display:flex;align-items:center}.hl-more p{margin:4px 0 0;line-height:1.75}
-.alb-def{margin:2px 0 6px;font-size:.74rem;line-height:1.6;color:#a9a397}
-.alb-tierrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:nowrap;margin:8px 0 4px}
+.alb-def{margin:2px 0 6px;font-size:.74rem;line-height:1.6;color:#a9a397}.alb-def summary{cursor:pointer;color:#ffb27a;font-weight:700;list-style:none}.alb-def summary::-webkit-details-marker{display:none}.alb-def summary::before{content:'? ';}.alb-def p{margin:4px 0 0}
+.alb-view{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;flex:1 1 100%!important}.alb-view button{padding:9px 4px;font-size:.8rem;text-align:center}
+.alb-tierrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0 4px}
+.alb-view{flex-wrap:wrap;max-width:100%}.alb-view button{white-space:nowrap}
 .alb-tierrow .seg{flex:none}
 .seg{display:inline-flex;border:1px solid #333;border-radius:20px;overflow:hidden}
 .seg button{font:inherit;font-size:.82rem;font-weight:800;padding:8px 11px;white-space:nowrap;background:#181818;color:#b9b3a8;border:0;cursor:pointer;min-height:38px}
@@ -4755,6 +4759,7 @@ const NO_STREAM = new Set([]);
 const noStream = a => NO_STREAM.has(a[0] + "|" + a[1]);
 // "listen here first": the first song the notes name, one tap from reading to hearing
 function keyTrack(a, d) {
+  if (d && d.key) return d.key;
   const hl = d && d.hl ? (Array.isArray(d.hl) ? d.hl[0] : d.hl) : ""; if (!hl) return null;
   const q = hl.indexOf("「"), t = hl.indexOf("表題曲");
   if (t >= 0 && (q < 0 || t < q)) return a[1];
@@ -4771,7 +4776,7 @@ function keyTrackBox(a, d) {
   const b = play(el("a", "btn forge kt-btn"), `${a[0]} ${song}`);
   b.dataset.kt = song; b.textContent = ktLabel(song);
   b.addEventListener("click", () => track("play/keytrack"));
-  box.append(b, el("p", "kt-note", T("解説で最初に名前が挙がっている曲です。", "The first song the notes mention.")));
+  box.append(b, el("p", "kt-note", d && d.key ? T("解説がいちばんに薦める曲です。", "The song the notes recommend first.") : T("解説で最初に名前が挙がっている曲です。", "The first song the notes mention.")));
   return box;
 }
 // where this album came from and where it led, along the genre family tree
@@ -4859,11 +4864,18 @@ function albDetail(a) {
   } else { wrap.append(top, desc, acts, svcNote(a), meta); }
   wrap.append(keyTrackBox(a, d), lineageBox(a));
   const dl = el("dl", "alb-dl");
+  if (d && d.essay) {
+    // essay format: one flowing write-up (background → picked songs → place in history), then the reviewer's note
+    const dd = el("dd", "alb-essay"); T(...d.essay).split(/\n\n+/).forEach(p => dd.append(el("p", null, p)));
+    if (d.wr) { const m = String(d.wr).match(/^(\d{4})-(\d{1,2})/); if (m) dd.append(el("p", "alb-wr", T(`${m[1]}年${+m[2]}月執筆`, `Written ${["January","February","March","April","May","June","July","August","September","October","November","December"][+m[2] - 1]} ${m[1]}`))); }
+    dl.append(el("dt", null, T("解説", "The album")), dd);
+    if (d.hito) { const hb = el("dd", "alb-hito"); hb.append(el("p", "alb-hito-k", T("評者のひとこと", "Reviewer's note")), el("p", null, T(...d.hito))); dl.append(hb); }
+  }
   if (d) {
-    [["bg", "背景", "Background"], ["hl", "聴きどころ", "What to listen for"], ["pos", "歴史的な位置", "Place in history"]].forEach(([k, j, e]) => { if (!d[k]) return; const dd = el("dd", null, T(...d[k])); dl.append(el("dt", null, T(j, e)), dd);
+    [["bg", "背景", "Background"], ["hl", "聴きどころ", "What to listen for"], ["pos", "歴史的な位置", "Place in history"]].forEach(([k, j, e]) => { if (!d[k] || d.essay) return; const dd = el("dd", null, T(...d[k])); dl.append(el("dt", null, T(j, e)), dd);
       // extra listening notes that did not fit the short 聴きどころ
       if (k === "hl" && d.more) { const m = el("details", "hl-more"); m.append(el("summary", null, T("もっと深く", "Go deeper")), el("p", null, T(...d.more))); dd.append(m); } });
-    const recs = [...(rs ? [[`Rolling Stone「史上最高のメタルアルバム100」（2017年）${rs}位`, `Rolling Stone "100 Greatest Metal Albums" (2017): No. ${rs}`]] : []), ...d.rec];
+    const recs = [...(rs ? [[`Rolling Stone「史上最高のメタルアルバム100」（2017年）${rs}位`, `Rolling Stone "100 Greatest Metal Albums" (2017): No. ${rs}`]] : []), ...d.rec.filter(r => !(rs && /Rolling Stone/.test(r[0]) && /(100 Greatest Metal|史上最高のメタル)/.test(r[0])))];
     if (recs.length) { const ul = el("ul"); recs.forEach(r => ul.append(el("li", null, T(...r)))); const dd = el("dd"); dd.append(ul); dl.append(el("dt", null, T("評価の記録", "Recognition")), dd); }
   }
   // next albums as shelves: same band, then nearby genre and era
@@ -4961,7 +4973,7 @@ function renderAlbums() {
   const box = $("#albumBox"); if (!box) return; box.replaceChildren();
   $("#albumH").textContent = T(`ディスクガイド ${ALBUMS.length}枚`, `Disc guide: ${ALBUMS.length} albums`);
   $("#albumLede").textContent = T(`1969年から2020年代まで、まず聴いてほしい${ALBUMS.length}枚（追加中）。カードを押すと解説が開きます。▶や↗の付いたリンクは、外部の音楽サービスで再生します。解説はこのサイト独自のもので、評価の記録には出典を付けています。`, `From 1969 to the 2020s, ${ALBUMS.length} albums to hear first (still growing). Tap a card for the notes. Links marked ▶ or ↗ play on an outside music service. The notes are this site's own; recorded accolades come with sources.`);
-  const st = { q: "", era: "all", g: "all", jp: false, rs: false, unheard: false, abroad: false, hidden: false, fam: "all", tier: "ess", sort: "year" };
+  const st = { q: "", era: "all", g: "all", jp: false, rs: false, unheard: false, abroad: false, hidden: false, fam: "all", tier: "ess", view: "ess", sort: "year" };
   const tools = el("div", "alb-tools");
   // genre families as tabs
   const fams = el("div", "chips alb-fams");
@@ -4969,16 +4981,19 @@ function renderAlbums() {
     b.addEventListener("click", () => { track("albums/family/" + k); st.fam = k; st.g = "all"; gs.value = "all"; fams.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); b.scrollIntoView({ inline: "nearest", block: "nearest" }); }); fams.append(b); });
   // starter 100 or everything
   // what "名盤100" means in this guide (shown while the 100 are selected)
-  const def = el("p", "alb-def", T("名盤100：Rolling Stone誌「史上最高のメタル・アルバム100」（2017年）から73枚と、そのリストにない日本のバンドや基本の名盤27枚を合わせた、このガイドの名盤です。「すべて」には、ジャンルを深く聴くための約1,000枚が入っています。", "The 100: 73 albums from Rolling Stone's \"100 Greatest Metal Albums\" (2017) plus 27 cornerstones the list leaves out, including Japanese bands. \"All\" adds about 1,000 albums for going deeper into each genre."));
-  const tier = el("div", "seg alb-tier"), tEss = el("button", "on"), tAll = el("button"); tEss.type = tAll.type = "button";
-  const paintTier = () => { tEss.classList.toggle("on", st.tier === "ess"); tAll.classList.toggle("on", st.tier === "all"); tEss.textContent = T("★ 名盤100", "★ The 100"); tAll.textContent = T(`すべて ${ALBUMS.length}`, `All ${ALBUMS.length}`); def.hidden = st.tier !== "ess"; };
-  tEss.addEventListener("click", () => { track("albums/tier/ess"); st.tier = "ess"; paintTier(); draw(); }); tAll.addEventListener("click", () => { track("albums/tier/all"); st.tier = "all"; paintTier(); draw(); }); tier.append(tEss, tAll); paintTier();
+  const def = el("details", "alb-def"); def.append(el("summary", null, T("名盤100とは？", "What is The 100?")), el("p", null, T("名盤100：Rolling Stone誌「史上最高のメタル・アルバム100」（2017年）から73枚と、そのリストにない日本のバンドや基本の名盤27枚を合わせた、このガイドの名盤です。「すべて」には、ジャンルを深く聴くための約1,000枚が入っています。", "The 100: 73 albums from Rolling Stone's \"100 Greatest Metal Albums\" (2017) plus 27 cornerstones the list leaves out, including Japanese bands. \"All\" adds about 1,000 albums for going deeper into each genre.")));
+  // three ways to look: the 100 (default), everything, or themed shelves
+  const tier = el("div", "seg alb-tier alb-view"), tEss = el("button", "on"), tAll = el("button"), tShelf = el("button"); tEss.type = tAll.type = tShelf.type = "button";
+  const paintTier = () => { if (st.view !== "shelf") st.view = st.tier; tEss.classList.toggle("on", st.view === "ess"); tAll.classList.toggle("on", st.view === "all"); tShelf.classList.toggle("on", st.view === "shelf");
+    tEss.textContent = T("★ 名盤100", "★ The 100"); tAll.textContent = T(`すべて ${ALBUMS.length}`, `All ${ALBUMS.length}`); tShelf.textContent = T("棚で探す", "Shelves"); def.hidden = st.view !== "ess"; };
+  const setView = v => { st.view = v; if (v !== "shelf") st.tier = v; paintTier(); draw(); };
+  tEss.addEventListener("click", () => { track("albums/tier/ess"); setView("ess"); }); tAll.addEventListener("click", () => { track("albums/tier/all"); setView("all"); }); tShelf.addEventListener("click", () => { track("albums/tier/shelf"); setView("shelf"); }); tier.append(tEss, tAll, tShelf); paintTier();
   // sort order
   const so = el("select", "alb-sort"); so.setAttribute("aria-label", T("並び順", "Sort"));
   [["year", T("年代順", "By year")], ["new", T("新しく入った順", "Newly added")], ["unheard", T("まだ聴いていない順", "Not heard first")]].forEach(([v, l]) => so.append(new Option(l, v)));
   so.addEventListener("change", () => { track("albums/sort/" + so.value); st.sort = so.value; draw(); });
   const q = el("input"); q.type = "search"; q.placeholder = T("バンド・アルバム名（カタカナ可）", "Search band or album"); q.className = "alb-q";
-  q.addEventListener("input", () => { st.q = q.value.trim().toLowerCase(); draw(); });
+  q.addEventListener("input", () => { st.q = q.value.trim().toLowerCase(); if (st.view === "shelf" && st.q) { st.view = st.tier; paintTier(); } draw(); });
   const eras = el("div", "chips");
   [["all", T("すべて", "All")], ["70", "〜1979"], ["80", "1980s"], ["90", "1990s"], ["00", "2000s"], ["10", "2010s〜"]].forEach(([k, lab]) => {
     const b = el("button", "chip" + (k === "all" ? " on" : ""), lab); b.type = "button"; b.dataset.k = k; b.dataset.era = k;
@@ -5020,14 +5035,16 @@ function renderAlbums() {
     const a = id && albBySlug(id); resume.hidden = !a || scrollY > 600; if (resume.hidden) return;
     resume.textContent = T("前回見た盤：", "Last opened: ") + a[2] + " " + a[1]; resume.onclick = () => openAlbum(id); };
   albumReset = () => { st.q = ""; q.value = ""; st.era = "all"; st.g = "all"; gs.value = "all"; st.fam = "all"; ["jp", "rs", "unheard", "abroad", "hidden"].forEach(k => st[k] = false); tools.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.k === "all" || c.dataset.f === "all")); draw(); };
-  window.albNew = () => { albumReset(); st.tier = "all"; paintTier(); st.sort = "new"; so.value = "new"; draw(); scrollToEl(grid); };
+  window.albNew = () => { albumReset(); st.tier = "all"; st.view = "all"; paintTier(); st.sort = "new"; so.value = "new"; draw(); scrollToEl(grid); };
   // from a genre elsewhere (tree): show every album of that genre
-  window.albGenre = gid => { albumReset(); st.g = gid; gs.value = gid; st.tier = "all"; paintTier(); more.hidden = false; mb.classList.add("on"); draw(); scrollToEl(grid); };
-  const setOnly = key => { albumReset(); st[key] = true; TG[key].classList.add("on"); more.hidden = false; mb.classList.add("on"); draw(); scrollToEl(grid); };
+  window.albGenre = gid => { albumReset(); st.g = gid; gs.value = gid; st.tier = "all"; st.view = "all"; paintTier(); more.hidden = false; mb.classList.add("on"); draw(); scrollToEl(grid); };
+  const setOnly = key => { albumReset(); st.tier = "all"; st.view = "all"; paintTier(); st[key] = true; TG[key].classList.add("on"); more.hidden = false; mb.classList.add("on"); draw(); scrollToEl(grid); };
   const activeN = () => [st.q, st.g !== "all", st.fam !== "all", st.jp, st.rs, st.unheard, st.abroad, st.hidden].filter(Boolean).length;
   // shelves: a few ways in when nothing is filtered yet
   const drawShelves = () => {
-    shelves.replaceChildren(); if (activeN() || st.era !== "all") { shelves.hidden = true; return; } shelves.hidden = false;
+    shelves.replaceChildren(); const anyHeard = Object.keys(HEARD).length > 0;
+    // shelves live in their own view; in the 100 view only "not heard yet" shows, for people who are logging
+    if (st.view !== "shelf") { shelves.hidden = true; return; } shelves.hidden = false;
     const byYear = ALBUMS.slice().sort((a, b) => a[2] - b[2]);
     const unheard = byYear.filter(a => !HEARD[albKey(a)]);
     const wk = Math.floor(Date.now() / 6048e5);
@@ -5067,13 +5084,14 @@ function renderAlbums() {
     count.textContent = (st.tier === "ess" && !st.q && !activeN() ? T(`名盤100を表示中（全${ALBUMS.length}枚は「すべて」）`, `Showing The 100 (all ${ALBUMS.length} under "All")`) : T(`${rows.length}枚を表示中`, `Showing ${rows.length} albums`)) + (activeN() ? T(`（絞り込み ${activeN()}件）`, ` (${activeN()} filter${activeN() > 1 ? "s" : ""})`) : "");
     { const fn = [st.g !== "all", st.jp, st.rs, st.unheard, st.abroad, st.hidden].filter(Boolean).length; mb.textContent = T("条件", "Filter") + (fn ? ` ${fn}` : ""); }
     drawShelves();
+    { const sv = st.view === "shelf"; [tools, allH, grid, sentinel, cnt, so].forEach(x => { x.hidden = sv; }); }
     const nh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 0, y0 = box.getBoundingClientRect().top + scrollY - nh;
     if (scrollY > y0) window.scrollTo({ top: y0, behavior: "instant" });
     if (!rows.length) grid.append(el("p", "disclaimer", T("条件に合うアルバムはありません。", "No albums match.")));
     allH.textContent = (st.tier === "ess" && !st.q ? T("★ 入門の100枚", "★ Starter 100") : T("すべてのアルバム", "All albums")) + T(`（${rows.length}枚・${so.options[so.selectedIndex].text}）`, ` (${rows.length}, ${so.options[so.selectedIndex].text})`);
   };
   const allH = el("h3", "alb-allh", T("年代順にすべて", "Everything, by year"));
-  box.append(srow, shelves, tools, tierRow, def, allH, grid, sentinel, el("p", "disclaimer", T("「Wikipediaで調べる」は検索結果を開きます。Rolling Stoneの順位は2017年の「The 100 Greatest Metal Albums of All Time」に基づきます。名盤は今後も追加していきます。", "\"Look up on Wikipedia\" opens a search. Rolling Stone ranks are from its 2017 \"The 100 Greatest Metal Albums of All Time\". More albums will be added.")));
+  box.append(srow, tierRow, def, shelves, tools, allH, grid, sentinel, el("p", "disclaimer", T("「Wikipediaで調べる」は検索結果を開きます。Rolling Stoneの順位は2017年の「The 100 Greatest Metal Albums of All Time」に基づきます。名盤は今後も追加していきます。", "\"Look up on Wikipedia\" opens a search. Rolling Stone ranks are from its 2017 \"The 100 Greatest Metal Albums of All Time\". More albums will be added.")));
   draw();
 }
 
