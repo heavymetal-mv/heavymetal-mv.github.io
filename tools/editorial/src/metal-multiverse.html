@@ -787,6 +787,7 @@ html[lang="en"] .tl-row.sel .tl-n::after{content:"selected"}
 .ab-deep ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
 .ab-hint{color:var(--ash)}
 .am-why{margin:4px 0 0;font-size:.72rem;line-height:1.55;color:#8f897f}
+.tree-count{margin:6px 0 0;font-size:.74rem;line-height:1.6;color:#a9a397}
 .ab-why{margin:2px 0 8px;font-size:.74rem;line-height:1.6;color:#a9a397}
 .view-share{margin:4px 0 10px;display:flex;justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:60;max-width:min(92vw,520px);padding:12px 16px;border-radius:8px;background:#1c1b19;border:1px solid var(--temper);color:var(--chrome);font-weight:700;font-size:.92rem;box-shadow:0 10px 24px rgba(0,0,0,.7);transition:.3s}
@@ -978,7 +979,7 @@ html.v2 .setbtn.hd-gear.hd-lab{height:42px;border-radius:12px;min-width:38px;pad
 html.v2 nav.top .ctrls{gap:0;padding-block:6px}
 html.v2 #bands .play-on{display:none}
 .band-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.band-cv{display:grid;justify-items:center;gap:1px;color:#9a958c;font-size:.62rem}
+.band-cv{display:grid;justify-items:center;gap:1px;color:#9a958c;font-size:.62rem}.band-cv .band-cv-t{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b8b2a7}
 .band-cv .cv-ph{display:block;width:44px;height:44px}
 .ab-move{margin-top:12px;padding:10px 12px;border:1px solid #2a2a2a;border-radius:8px;background:#151515;display:grid;gap:8px}
 .ab-move summary{cursor:pointer;font-weight:700;color:#e8e2d6}
@@ -1596,6 +1597,7 @@ html.v2 .tabbar{background:#0e0e0e;backdrop-filter:none}
       <p class="eyebrow">Genealogy</p>
       <h2 class="chromed">メタル系統樹</h2>
       <p class="lede">ジャンルのつながりを年代順にたどる。ジャンルを押すと、入門の3曲と、影響元・ここから生まれたジャンルが分かる。</p>
+      <p class="tree-count" id="treeCount"></p>
     </div>
     <div class="tree-mode" id="treeMode" role="group" aria-label="表示の切り替え"></div>
     <div class="tree-list plate" id="treeList"></div>
@@ -1637,6 +1639,7 @@ html.v2 .tabbar{background:#0e0e0e;backdrop-filter:none}
         <div class="chips">
           <button type="button" class="chip" id="jpToggle" aria-pressed="false">日本のバンドから選ぶ</button>
         </div>
+        <p class="quiz-note" id="jpNote" hidden></p>
         <div id="recOut"></div>
       </div>
     </div>
@@ -2157,10 +2160,14 @@ function transferBox() {
 }
 // today's song: one unheard ladder song, the same all day, matched to how deep you are
 let todayShift = 0;
+// the ladder song shown as "Next step" in My Abyss (today's track avoids repeating it)
+function nextStepKey() { const order = G.filter(g => LADDER[g.id]).sort((a, b) => LADDER[a.id].h - LADDER[b.id].h);
+  for (const g of order) { const k = LADDER[g.id].s.findIndex((_, i) => !HEARD[g.id + ":L" + i]); if (k >= 0) return g.id + ":L" + k; } return null; }
 function todaySong(lv) {
+  const skipKey = nextStepKey();
   const maxStep = Math.min(2, Math.floor(lv / 2)), maxH = Math.min(5, 2 + lv);
   const pool = [], loose = [];
-  G.forEach(g => { const L = LADDER[g.id]; if (!L) return; L.s.forEach((st, k) => { const key = g.id + ":L" + k; if (HEARD[key]) return; const it = { g, k, key, st }; loose.push(it); if (k <= maxStep && L.h <= maxH) pool.push(it); }); });
+  G.forEach(g => { const L = LADDER[g.id]; if (!L) return; L.s.forEach((st, k) => { const key = g.id + ":L" + k; if (HEARD[key] || key === skipKey) return; const it = { g, k, key, st }; loose.push(it); if (k <= maxStep && L.h <= maxH) pool.push(it); }); });
   const list = pool.length ? pool : loose;
   const box = el("div", "today"), lb = el("p", "label", "Today's Track"); lb.append(el("i", null, T("今日の1曲（日替わり・まだ聴いていない曲から）", "a new one each day, from songs you haven't marked")));
   box.append(lb);
@@ -2214,8 +2221,8 @@ function renderAbyss() {
   head.append(lb, el("p", "ab-lv", `Lv.${lv}　${T(steps[lv][1], steps[lv][2])}`));
   const gauge = el("div", "ab-gauge"), fill = el("i"); fill.style.width = `${Math.round(n / total * 100)}%`; gauge.append(fill);
   const meta = el("p", "ab-meta", next ? T(`ジャンル別の入門曲・アルバム ${n}/${total}　次の深さ「${next[1]}」まであと${next[0] - n}`, `Heard ${n}/${total}. ${next[0] - n} more to "${next[2]}"`) : T(`ジャンル別の入門曲・アルバム ${n}/${total}　すべて制覇しました`, `Heard ${n}/${total}. You've heard them all`));
-  const nAll = ALBUMS.filter(a => HEARD[albKey(a)]).length;
-  box.append(head, gauge, meta, el("p", "ab-why", T(`沼の深さは、ジャンルごとに選んだ入門曲・アルバム${total}件のうち、いくつ聴いたかで決まります。ホームに出ている「${ALBUMS.length}枚のうち${nAll}枚」は、ディスクガイド全体で聴いたアルバムの数です。`, `Your depth counts the ${total} genre starter songs and albums you've heard. The home page's "${nAll} of ${ALBUMS.length}" counts every album in the guide.`)));
+  const nAll = ALBUMS.filter(a => HEARD[albKey(a)]).length, nLad = G.filter(g => LADDER[g.id]).length, nSong = G.reduce((a, g) => a + (LADDER[g.id] ? LADDER[g.id].s.length : 0), 0);
+  box.append(head, gauge, meta, el("p", "ab-why", T(`沼の深さは、ジャンルごとに選んだ入門曲・アルバム${total}件（${nLad}ジャンルの入門曲${nSong}曲と、各ジャンルの必聴盤${total - nSong}枚）のうち、いくつ聴いたかで決まります。ホームに出ている「${ALBUMS.length}枚のうち${nAll}枚」は、ディスクガイド全体で聴いたアルバムの数です。`, `Your depth counts the ${total} genre starter songs and albums you've heard. The home page's "${nAll} of ${ALBUMS.length}" counts every album in the guide.`)));
   box.append(todaySong(lv));
   box.append(transferBox());
   // deep dive: one less-canonical album you haven't heard opens per level (Lv.1 → 1, up to 5)
@@ -2470,6 +2477,11 @@ const BROUGHT = {
   idolpop: ["アイドルの歌、ダンス、演出", "idol vocals, choreography and staging"],
   edm: ["シンセ、ドロップ、ダンスビート", "synths, drops and dance beats"]
 };
+// why the genre counts differ between the tree, the map and the test (filled in once, from the data)
+function fillTreeCount() { const t = $("#treeCount"); if (!t) return;
+  const all = G.length, out = G.filter(g => KIND[g.id]).length, metal = all - out, quiz = G.filter(g => g.p).length, map = G.filter(g => g.p || GMAP_EXTRA[g.id]).length;
+  t.textContent = T(`系統樹には${all}の札があります。メタルのジャンルが${metal}、メタルの源流になったメタル以外の音楽が${out}です。7問の診断が判定するのは、このうち${quiz}ジャンルです。ジャンル地図の${map}枚には、源流のうちハードロックだけを、メタルのすぐ隣の土台として入れています。`,
+    `The tree has ${all} entries: ${metal} metal genres and ${out} non-metal sources. The 7-question test scores ${quiz} of them. The genre map's ${map} cards include hard rock, the one source that sits right next to metal.`); }
 const KIND = { hard:"rock", progrock:"rock", punk:"rock", gothrock:"rock", blues:"other", classical:"other", hiphop:"other", idolpop:"other", edm:"other", industrialmusic:"other" };
 const dim = g => g.root ? { w: RW, h: RH } : { w: NW, h: NH };
 const pos = g => ({ x: LEFT + g.c * COLW, y: TOP + g.r * ROWH + (g.root ? (NH - RH) / 2 : 0) });
@@ -3021,6 +3033,7 @@ function renderResult(box) {
     box.append(el("p", "q-title", T("すべて「こだわらない」でした。1問でも答えると結果が出ます。", "You skipped every question. Answer at least one to get a result.")), again0); return;
   }
   const { user, top, ranked } = compute(); lastResult = top[0].g;
+  box.append(el("p", "quiz-note q-saved", T("これは、この端末で前に答えた診断の結果です。答えはこの端末にだけ保存され、ほかの人には見えません。", "This is the result of the test you took on this device. Your answers are saved only here; nobody else sees them.")));
   try { if (typeof renderTreeList === "function" && $("#treeList").children.length) { renderTreeList(); if (curGenre && tlPicked) syncTreeList(curGenre); } } catch (e) {}
   const res = el("div", "result");
   const L = el("div"); L.style.cssText = "display:grid;gap:12px;min-width:0";
@@ -3050,12 +3063,13 @@ function renderResult(box) {
   const runnerRow = (t, rank) => { const r = el("div", "runner"); const b = el("button", null, `${rank}. ${gName(t.g)}`); b.type = "button";
     b.addEventListener("click", () => selectGenre(t.g.id, true)); r.append(b, el("span", "match", `${t.pct}%`)); return r; };
   top.slice(1).forEach((t, k) => run.append(runnerRow(t, k + 2)));
-  const pool = ranked.slice(3, 12).filter(t => t.score > 0);
+  const pool = ranked.slice(3);
   if (pool.length) {
     let shown = 0; const mb = el("button", "btn steel small", T("もっと見る", "Show more")); mb.type = "button"; mb.style.marginTop = "8px";
-    mb.addEventListener("click", () => { pool.slice(shown, shown + 3).forEach((t, k) => run.insertBefore(runnerRow(t, shown + k + 4), mb)); shown += 3; if (shown >= pool.length) mb.remove(); });
+    mb.addEventListener("click", () => { pool.slice(shown, shown + 8).forEach((t, k) => run.insertBefore(runnerRow(t, shown + k + 4), mb)); shown += 8; if (shown >= pool.length) mb.remove(); });
     run.append(mb);
   }
+  run.append(el("p", "quiz-note", T(`適合度は、あなたの答えがそのジャンルの特徴とどれだけ重なったかを点数にしたものです（最大99%、30%未満は30%と表示）。判定の対象は${QUIZ_G.length}ジャンルです。`, `Match is how much your answers overlap each genre's traits (max 99%; anything under 30% shows as 30%). ${QUIZ_G.length} genres are scored.`)));
   L.append(run);
   // branch out: 1-2 neighbouring genres on the tree (not already in the top 3), each with a key band and a must-hear album
   const inTop = new Set(top.map(t => t.g.id));
@@ -3232,7 +3246,8 @@ function renderEveryday() {
 }
 /* ---------- recommender ---------- */
 let jpOnly = false;
-const setJp = on => { jpOnly = on; const t = $("#jpToggle"); t.classList.toggle("on", on); t.setAttribute("aria-pressed", String(on)); };
+const setJp = on => { jpOnly = on; const t = $("#jpToggle"); t.classList.toggle("on", on); t.setAttribute("aria-pressed", String(on)); t.textContent = on ? T("✓ 日本のバンドから選ぶ", "✓ Japanese bands only") : T("日本のバンドから選ぶ", "Japanese bands only");
+  const n = $("#jpNote"); if (n) { n.hidden = !on; n.textContent = T("オンにしました。次にAIに尋ねると、日本のバンドだけを挙げてもらいます。", "On. Your next question will ask the AI for Japanese bands only."); } };
 $("#jpToggle").addEventListener("click", () => setJp(!jpOnly));
 function renderRecEx() {
   const box = $("#recEx"); box.replaceChildren(el("span", "ex-label", T("メタル以外でもOK：", "Non-metal works too:")));
@@ -3422,21 +3437,26 @@ function renderEnjoy() {
   });
   if (typeof glossify === "function") box.querySelectorAll("dd").forEach(x => glossify(x));
 }
+try { fillTreeCount(); } catch (e) {}
 /* ---------- collapse each chapter to its summary ---------- */
 (() => {
   document.querySelectorAll(".history-sec .era").forEach((art, i) => {
-    const en = art.closest(".history-sec").lang === "en", openTxt = en ? "Read more (timeline, Japan)" : "詳細を見る（年表・日本のシーン）", closeTxt = en ? "Close" : "閉じる";
+    const en = art.closest(".history-sec").lang === "en", openTxt = en ? "Read more (timeline, Japan)" : "詳細を見る（年表・日本のシーン）", closeTxt = en ? "▲ Close the details" : "▲ 詳細を閉じる";
     const body = art.querySelector(".body");
     const more = el("div", "more"); more.id = "era-more-" + i; more.hidden = true;
     more.append(...[...body.children]);
     const lead = el("p", "lead", art.dataset.lead || "");
     const btn = el("button", "btn steel small toggle", openTxt); btn.type = "button";
     btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", more.id);
-    btn.addEventListener("click", () => {
+    const toggle = () => {
       const open = more.hidden; more.hidden = !open; btn.setAttribute("aria-expanded", String(open));
       btn.textContent = open ? closeTxt : openTxt;
       if (!open) art.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    };
+    btn.addEventListener("click", toggle);
+    // a second close button at the end of the details, so readers needn't scroll back up
+    const btn2 = el("button", "btn steel small toggle", closeTxt); btn2.type = "button"; btn2.setAttribute("aria-controls", more.id); btn2.addEventListener("click", toggle);
+    more.append(btn2);
     body.append(eraPhoto(i % 6, en), eraQuick(i % 6, en), lead, eraTop(i % 6, en), btn, more);
   });
 })();
@@ -4998,7 +5018,7 @@ function renderAlbums() {
     b.addEventListener("click", () => { track("albums/family/" + k); st.fam = k; st.g = "all"; gs.value = "all"; fams.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); b.scrollIntoView({ inline: "nearest", block: "nearest" }); }); fams.append(b); });
   // starter 100 or everything
   // what "名盤100" means in this guide (shown while the 100 are selected)
-  const def = el("details", "alb-def"); def.append(el("summary", null, T("名盤100とは？", "What is The 100?")), el("p", null, T("名盤100：Rolling Stone誌「史上最高のメタル・アルバム100」（2017年）から73枚と、そのリストにない日本のバンドや基本の名盤27枚を合わせた、このガイドの名盤です。「すべて」には、ジャンルを深く聴くための約1,000枚が入っています。", "The 100: 73 albums from Rolling Stone's \"100 Greatest Metal Albums\" (2017) plus 27 cornerstones the list leaves out, including Japanese bands. \"All\" adds about 1,000 albums for going deeper into each genre.")));
+  const def = el("details", "alb-def"); def.append(el("summary", null, T("名盤100とは？", "What is The 100?")), el("p", null, T("名盤100：Rolling Stone誌「史上最高のメタル・アルバム100」（2017年）から73枚と、そのリストにない日本のバンドや基本の名盤27枚を合わせた、このガイドの名盤です。一覧やホームで★が付いているのが、この100枚です。「すべて」には、ジャンルを深く聴くための約1,000枚が入っています。", "The 100: 73 albums from Rolling Stone's \"100 Greatest Metal Albums\" (2017) plus 27 cornerstones the list leaves out, including Japanese bands. \"All\" adds about 1,000 albums for going deeper into each genre.")));
   // three ways to look: the 100 (default), everything, or themed shelves
   const tier = el("div", "seg alb-tier alb-view"), tEss = el("button", "on"), tAll = el("button"), tShelf = el("button"); tEss.type = tAll.type = tShelf.type = "button";
   const paintTier = () => { if (st.view !== "shelf") st.view = st.tier; tEss.classList.toggle("on", st.view === "ess"); tAll.classList.toggle("on", st.view === "all"); tShelf.classList.toggle("on", st.view === "shelf");
@@ -5105,7 +5125,7 @@ function renderAlbums() {
     const nh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 0, y0 = box.getBoundingClientRect().top + scrollY - nh;
     if (scrollY > y0) window.scrollTo({ top: y0, behavior: "instant" });
     if (!rows.length) grid.append(el("p", "disclaimer", T("条件に合うアルバムはありません。", "No albums match.")));
-    allH.textContent = (st.tier === "ess" && !st.q ? T("★ 入門の100枚", "★ Starter 100") : T("すべてのアルバム", "All albums")) + T(`（${rows.length}枚・${so.options[so.selectedIndex].text}）`, ` (${rows.length}, ${so.options[so.selectedIndex].text})`);
+    allH.textContent = (st.tier === "ess" && !st.q ? T("★ 名盤100", "★ The 100") : T("すべてのアルバム", "All albums")) + T(`（${rows.length}枚・${so.options[so.selectedIndex].text}）`, ` (${rows.length}, ${so.options[so.selectedIndex].text})`);
   };
   const allH = el("h3", "alb-allh", T("年代順にすべて", "Everything, by year"));
   box.append(srow, tierRow, def, shelves, tools, allH, grid, sentinel, el("p", "disclaimer", T("「Wikipediaで調べる」は検索結果を開きます。Rolling Stoneの順位は2017年の「The 100 Greatest Metal Albums of All Time」に基づきます。名盤は今後も追加していきます。", "\"Look up on Wikipedia\" opens a search. Rolling Stone ranks are from its 2017 \"The 100 Greatest Metal Albums of All Time\". More albums will be added.")));
@@ -5340,7 +5360,7 @@ function renderHomeV2(box) {
   scs.forEach((sc, i) => { const c = el("button", "chip", T(sc.j, sc.e)); c.type = "button"; c.addEventListener("click", () => openScene(sc.id)); if (i >= 5) { c.hidden = true; hidden.push(c); } chips.append(c); });
   if (hidden.length) { const mo = el("button", "chip v2-chipmore", T(`ほか${hidden.length}本 ▾`, `${hidden.length} more ▾`)); mo.type = "button"; mo.setAttribute("aria-expanded", "false");
     mo.addEventListener("click", () => { hidden.forEach(c => c.hidden = false); mo.remove(); }); chips.append(mo); }
-  const c100 = el("button", "chip", T("★ 入門の100枚", "★ Starter 100")); c100.type = "button"; c100.addEventListener("click", () => openSec("albums")); chips.append(c100);
+  const c100 = el("button", "chip", T("★ 名盤100", "★ The 100")); c100.type = "button"; c100.addEventListener("click", () => openSec("albums")); chips.append(c100);
   st.append(chips); box.append(st);
   };
   startSec();
@@ -5394,7 +5414,7 @@ function renderHomeV2(box) {
   if (rc.length) box.append(shelfV2(T("続きから", "Pick up where you left off"), rc.map(albTile)));
   // for you: albums in the genre the test picked
   if (done) { const g = compute().top[0].g, near = new Set([g.id, ...g.kids, ...g.par]); const fy = ALBUMS.filter(a => near.has(a[4]) && !HEARD[albKey(a)]).slice(0, 12);
-    if (fy.length) box.append(shelfV2(T(`あなた向け：${gName(g)}の周辺`, `For you: around ${gName(g)}`), fy.map(albTile))); }
+    if (fy.length) box.append(shelfV2(T(`あなた向け：${gName(g)}の周辺（7問の診断の結果から）`, `For you: around ${gName(g)} (from your test result)`), fy.map(albTile))); }
   const extra = [shelfV2(T("新しく入ったアルバム", "Newly added albums"), newestByBand(12).map(albTile), [T("すべて →", "All →"), () => openSec("albums")]),
     shelfV2(T("隠れた名盤", "Hidden classics"), ALBUMS.filter(isHidden).slice(0, 12).map(albTile)),
     shelfV2(T("英米以外から", "Beyond the US and UK"), ALBUMS.filter(isAbroad).slice(-12).reverse().map(albTile))];
@@ -5765,12 +5785,12 @@ function renderBands() {
     // with ~480 bands, build the first cards now and the rest in small batches so the page stays responsive
     const mk = b => {
       const card = el("article", "alb band"); card.id = "b-" + bslug(b.n); if (b.__key) card.dataset.key = b.__key; card.dataset.era = b.y < 1980 ? "70" : b.y < 1990 ? "80" : b.y < 2000 ? "90" : b.y < 2010 ? "00" : "10";
-      const top = el("div", "alb-top"); top.append(el("span", "alb-y", String(b.y)));
+      const top = el("div", "alb-top"); top.append(el("span", "alb-y", T(`${b.y}年結成`, `formed ${b.y}`)));
       const nm = el("div", "alb-name"); nm.append(el("b", null, flagEmoji(b.cc) + " " + b.n), el("span", null, b.fr ? T(`${b.fr[0]}で結成`, `Formed in ${b.fr[1]}`) : "")); top.append(nm);
       // a small cover of the band's earliest album in the list, once covers are known
       // every album of the band in the list, as small covers under its name
       { if (!window.__albByArt) { window.__albByArt = {}; ALBUMS.forEach(x => (window.__albByArt[x[0]] = window.__albByArt[x[0]] || []).push(x)); Object.values(window.__albByArt).forEach(l => l.sort((p, q) => p[2] - q[2])); } const als = window.__albByArt[b.n] || []; if (als.length) { const strip = el("div", "band-strip");
-        als.forEach(al => { const bc = el("a", "band-cv"); bc.href = "#" + albSlug(al); bc.dataset.cv = al[0] + "|" + al[1]; bc.title = `${al[2]}『${al[1]}』`; bc.setAttribute("aria-label", bc.title); bc.append(el("span", "cv-ph"), el("small", null, String(al[2]))); miniCover(bc); strip.append(bc); });
+        als.forEach(al => { const bc = el("a", "band-cv"); bc.href = "#" + albSlug(al); bc.dataset.cv = al[0] + "|" + al[1]; bc.title = `${al[2]}『${al[1]}』`; bc.setAttribute("aria-label", bc.title); bc.append(el("span", "cv-ph"), el("small", null, String(al[2])), el("small", "band-cv-t", al[1])); miniCover(bc); strip.append(bc); });
         nm.append(strip); } }
       card.append(top, el("p", "alb-d", T(...b.s)));
       const meta = el("div", "alb-meta");
