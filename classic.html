@@ -407,7 +407,7 @@ body[data-view] section{padding-top:20px}
 .alb-box{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .alb-tools{display:grid;gap:10px;position:sticky;top:var(--navh,96px);z-index:6;margin:0 -16px;padding:10px 16px;background:linear-gradient(180deg,#2b2a27,#1f1e1c);border-bottom:1px solid #000;box-shadow:0 6px 12px -8px rgba(0,0,0,.8);scroll-margin-top:var(--navh,96px)}
 .alb-bar{display:flex;gap:8px;align-items:center;min-width:0}
-.alb-eras{flex:1;min-width:0;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:22px}
+.alb-eras{flex:1;min-width:0;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;padding-right:22px}
 .band-tools .alb-eras{flex-wrap:wrap !important;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0}
 @media (max-width:1180px){body[data-view="bands"] main,body[data-view="albums"] main{padding-right:20px}}
 .tree-box{position:relative}
@@ -811,6 +811,7 @@ html[lang="en"] .tl-row.sel .tl-n::after{content:"selected"}
 .ab-deep{display:grid;gap:6px;margin-top:10px;padding:12px 14px;border:1px solid rgba(156,195,221,.4);border-radius:6px;background:rgba(156,195,221,.06)}
 .ab-deep ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
 .ab-hint{color:var(--ash)}
+.am-why{margin:4px 0 0;font-size:.72rem;line-height:1.55;color:#8f897f}
 .ab-why{margin:2px 0 8px;font-size:.74rem;line-height:1.6;color:#a9a397}
 .view-share{margin:4px 0 10px;display:flex;justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:60;max-width:min(92vw,520px);padding:12px 16px;border-radius:8px;background:#1c1b19;border:1px solid var(--temper);color:var(--chrome);font-weight:700;font-size:.92rem;box-shadow:0 10px 24px rgba(0,0,0,.7);transition:.3s}
@@ -1025,7 +1026,7 @@ html.v2 #bands .play-on{display:none}
 .hd-svc select{min-width:0 !important;width:auto;max-width:5.4em !important;min-height:0 !important;height:30px;background:none !important;box-shadow:none !important;border:0 !important;padding:0 2px !important;color:#ffb27a !important;text-overflow:ellipsis;overflow:hidden;-webkit-appearance:none;appearance:none;font-size:.78rem !important}
 .hd-svc::after{content:"▾";font-size:.7rem;color:#ffb27a;margin-right:6px}
 @media (max-width:380px){.hd-svc{max-width:100px;padding-left:10px}.hd-svc .hd-play,.hd-svc::after{display:none}.hd-svc select{max-width:5.4em !important}}
-.alb-fams{margin-bottom:8px;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.alb-fams{margin-bottom:8px;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;}
 .alb-fams::-webkit-scrollbar{display:none}
 .alb-fams .chip{flex:none;white-space:nowrap}
 .hl-more{margin-top:8px;font-size:.9em;color:#c9c2b6}.hl-more summary{cursor:pointer;color:#ffb27a;font-size:.86em;min-height:32px;display:flex;align-items:center}.hl-more p{margin:4px 0 0;line-height:1.75}
@@ -1214,6 +1215,10 @@ a:not(.btn), .term, .ab-reset{text-decoration:none}
 .alb .psrc a, .person .psrc a, .alb-wiki, .sources a, .news-list a, .ab-reset{color:var(--temper)}
 @media (hover:hover){a:not(.btn):not(.chip):hover, .term:hover{text-decoration:underline;text-underline-offset:3px}}
 a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offset:2px;border-radius:2px}
+
+/* the mask fade turned the chip rows into a black band on some phones: scroll hint is the cut-off chip instead */
+html.v2 .tabbar{background:#0e0e0e;backdrop-filter:none}
+@media (max-width:899px){html.v2 .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
 </style>
 
 <div class="wrap">
@@ -1782,7 +1787,7 @@ a:focus-visible, .term:focus-visible{outline:2px solid var(--forge);outline-offs
   <p>グラフの数値は傾向を示すための編集部評価です。AIの回答は誤りを含むことがあります。</p>
   <div class="about-site" id="aboutSite"><p class="label">About<i>このサイトについて</i></p>
   <p id="aboutTxt">メタルを好きな人が一人でも増えたらうれしい、という気持ちで作っている個人運営のディスクガイドです。事実は出典で確かめ、確かめられないことは書かない方針です。</p>
-  <p class="about-meta"><span id="aboutUpd">最終更新：<time id="lastUpd">2026-12-27</time></span>　<a id="aboutFix" href="https://github.com/heavymetal-mv/heavymetal-mv.github.io/issues/new" target="_blank" rel="noopener">誤りの指摘・ご意見はこちら ↗</a></p></div>
+  <p class="about-meta"><span id="aboutUpd">最終更新：<time id="lastUpd">2026-12-30</time></span>　<a id="aboutFix" href="https://github.com/heavymetal-mv/heavymetal-mv.github.io/issues/new" target="_blank" rel="noopener">誤りの指摘・ご意見はこちら ↗</a></p></div>
   <details class="sources-fold"><summary id="srcSum">出典・参考資料を見る</summary>
   <div class="sources">
     <p class="label">Sources<i>主な参考資料（公式記録・専門誌・日本語報道・学術を中心に検証）</i></p>
@@ -4876,7 +4881,7 @@ function albDetail(a) {
   const other = play(el("a", "btn small", cv ? T(`${svcName}で聴く`, `Listen on ${svcName}`) : T("聴く", "Listen")), `${art} ${ttl} album`);
   if (cv && svcSel && svcSel.value !== "apple") {
     // the service picked in "Play on" comes first and stands out; Apple Music (where the cover comes from) second
-    const am = el("a", "btn small steel am-out", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(other, am, hb);
+    const am = el("a", "btn small steel am-out", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(other, am, hb); acts.after && setTimeout(() => { if (acts.isConnected && !acts.nextElementSibling?.classList.contains("am-why")) acts.after(el("p", "am-why", T(`ジャケット画像はApple Musicの公式画像を使っているため、Apple Musicのボタンも並べています。ふだんは「${svcName}で聴く」をどうぞ。`, `The cover art is Apple Music's official image, so an Apple Music button sits here too. Use "Listen on ${svcName}" as usual.`))); }, 0);
   } else if (cv) { const am = el("a", "btn small am-out", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, hb); }
   else acts.append(other, hb);
   acts.append(shareBtn(SITE_URL + "a/" + albSlug(a) + ".html", `${ttl} / ${art}（${yr}）`));
@@ -4937,7 +4942,7 @@ function shareBtn(url, title) {
   const b = el("button", "btn small steel share-btn", T("🔗 共有", "🔗 Share")); b.type = "button";
   b.addEventListener("click", async () => { track("share/" + url.replace(SITE_URL, ""));
     if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-    try { await navigator.clipboard.writeText(url); b.textContent = T("✓ リンクをコピーしました", "✓ Link copied"); setTimeout(() => b.textContent = T("🔗 共有", "🔗 Share"), 2200); }
+    try { await navigator.clipboard.writeText(url); b.textContent = T("✓ リンクをコピーしました", "✓ Link copied"); toast(T("リンクをコピーしました。貼り付けて共有できます。", "Link copied. Paste it anywhere to share.")); setTimeout(() => b.textContent = T("🔗 共有", "🔗 Share"), 2200); }
     catch (e) { window.prompt(T("このリンクをコピーしてください", "Copy this link"), url); } });
   return b;
 }
