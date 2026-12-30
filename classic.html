@@ -1765,7 +1765,7 @@ html.v2 .tabbar{background:#0e0e0e;backdrop-filter:none}
     <div class="sec-head">
       <p class="eyebrow">My Abyss</p>
       <h2 class="chromed" id="mineH">私の沼</h2>
-      <p class="lede" id="mineLede">聴いた記録、今日の1曲、クリアしたジャンル、ほかの端末への引き継ぎ。</p>
+      <p class="lede" id="mineLede">聴いた記録、今日の入門曲、クリアしたジャンル、ほかの端末への引き継ぎ。</p>
     </div>
     <div class="abyss" id="abyss" aria-live="polite"></div>
   </section>
@@ -2194,7 +2194,7 @@ function todaySong(lv) {
   const pool = [], loose = [];
   G.forEach(g => { const L = LADDER[g.id]; if (!L) return; L.s.forEach((st, k) => { const key = g.id + ":L" + k; if (HEARD[key] || key === skipKey) return; const it = { g, k, key, st }; loose.push(it); if (k <= maxStep && L.h <= maxH) pool.push(it); }); });
   const list = pool.length ? pool : loose;
-  const box = el("div", "today"), lb = el("p", "label", "Today's Track"); lb.append(el("i", null, T("今日の1曲（日替わり・まだ聴いていない曲から）", "a new one each day, from songs you haven't marked")));
+  const box = el("div", "today"), lb = el("p", "label", "Today's Track"); lb.append(el("i", null, T("今日の入門曲（まだ聴いていない入門曲から日替わり。ホームの「今日の1曲」とは別の枠です）", "a new one each day, from songs you haven't marked")));
   box.append(lb);
   if (!list.length) { box.append(el("p", "ab-meta", T("入門の階段の曲はすべて聴きました。系統樹の必聴盤に進みましょう。", "You've heard every ladder song. Move on to the must-hear albums on the tree."))); return box; }
   const d = new Date(), seed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
@@ -2247,7 +2247,7 @@ function renderAbyss() {
   const gauge = el("div", "ab-gauge"), fill = el("i"); fill.style.width = `${Math.round(n / total * 100)}%`; gauge.append(fill);
   const meta = el("p", "ab-meta", next ? T(`ジャンル別の入門曲・アルバム ${n}/${total}　次の深さ「${next[1]}」まであと${next[0] - n}`, `Heard ${n}/${total}. ${next[0] - n} more to "${next[2]}"`) : T(`ジャンル別の入門曲・アルバム ${n}/${total}　すべて制覇しました`, `Heard ${n}/${total}. You've heard them all`));
   const nAll = ALBUMS.filter(a => HEARD[albKey(a)]).length, nLad = G.filter(g => LADDER[g.id]).length, nSong = G.reduce((a, g) => a + (LADDER[g.id] ? LADDER[g.id].s.length : 0), 0);
-  box.append(head, gauge, meta, el("p", "ab-why", T(`沼の深さは、ジャンルごとに選んだ入門曲・アルバム${total}件（${nLad}ジャンルの入門曲${nSong}曲と、各ジャンルの必聴盤${total - nSong}枚）のうち、いくつ聴いたかで決まります。ホームに出ている「${ALBUMS.length}枚のうち${nAll}枚」は、ディスクガイド全体で聴いたアルバムの数です。`, `Your depth counts the ${total} genre starter songs and albums you've heard. The home page's "${nAll} of ${ALBUMS.length}" counts every album in the guide.`)));
+  box.append(head, gauge, meta, el("p", "ab-why", T(`沼の深さは、ジャンルごとに選んだ入門曲・アルバム${total}件（${nLad}ジャンルの入門曲${nSong}曲と、各ジャンルの必聴盤${total - nSong}枚）のうち、いくつ聴いたかで決まります。入門曲がある${nLad}ジャンルのうち、${G.filter(g => LADDER[g.id] && !g.p).map(gName).join("と")}は、7問の診断の判定には入っていません（診断は${QUIZ_G.length}ジャンル）。ホームに出ている「${ALBUMS.length}枚のうち${nAll}枚」は、ディスクガイド全体で聴いたアルバムの数です。`, `Your depth counts the ${total} genre starter songs and albums you've heard. The home page's "${nAll} of ${ALBUMS.length}" counts every album in the guide.`)));
   box.append(todaySong(lv));
   box.append(transferBox());
   // deep dive: one less-canonical album you haven't heard opens per level (Lv.1 → 1, up to 5)
@@ -2295,7 +2295,7 @@ function renderAbyss() {
     hl.append(el("span", "label", T("私の沼 ", "My abyss ")), go);
     const hm = $("#hubMineMeta"); if (hm) hm.textContent = go.textContent;
     const td = box.querySelector(".today .hl-band");
-    if (td) { const a2 = td.cloneNode(true); hl.append(el("span", "ab-meta", T("　・今日の1曲：", " · Today: ")), a2); }
+    if (td) { const a2 = td.cloneNode(true); hl.append(el("span", "ab-meta", T("　・今日の入門曲：", " · Today: ")), a2); }
     if (window.fsQuickEl) hl.append(window.fsQuickEl);
   }
   box.append(el("p", "ab-note", syncOn
@@ -3013,8 +3013,8 @@ function scoreQuiz(ans, genres, ladder) {
 
 const QUIZ_G = G.filter(g => g.p);
 let answers = new Array(Q.length).fill(null), qi = 0, lastResult = null;
-try { const s0 = JSON.parse(localStorage.getItem("hmm-quiz2") || "null"); if (s0 && s0.answers && s0.answers.length === Q.length) { answers = s0.answers; if (answers.every(a => a != null)) qi = Q.length; } } catch (e) {}
-const saveQuiz = () => { try { localStorage.setItem("hmm-quiz2", JSON.stringify({ answers })); } catch (e) {} };
+try { const s0 = JSON.parse(localStorage.getItem("hmm-quiz2") || "null"); if (s0 && s0.answers && s0.answers.length === Q.length) { answers = s0.answers; if (answers.every(a => a != null)) { qi = Q.length; window.__quizStored = true; } } } catch (e) {}
+const saveQuiz = () => { window.__quizStored = false; try { localStorage.setItem("hmm-quiz2", JSON.stringify({ answers })); } catch (e) {} };
 
 function compute() {
   const ranked = scoreQuiz(answers, QUIZ_G, LADDER);
@@ -3058,7 +3058,7 @@ function renderResult(box) {
     box.append(el("p", "q-title", T("すべて「こだわらない」でした。1問でも答えると結果が出ます。", "You skipped every question. Answer at least one to get a result.")), again0); return;
   }
   const { user, top, ranked } = compute(); lastResult = top[0].g;
-  box.append(el("p", "quiz-note q-saved", T("これは、この端末で前に答えた診断の結果です。答えはこの端末にだけ保存され、ほかの人には見えません。", "This is the result of the test you took on this device. Your answers are saved only here; nobody else sees them.")));
+  box.append(el("p", "quiz-note q-saved", window.__quizStored ? T("これは、この端末で前に答えた診断の結果です。答えはこの端末にだけ保存され、ほかの人には見えません。", "This is the result of the test you took on this device. Your answers are saved only here; nobody else sees them.") : T("答えはこの端末にだけ保存されます。ほかの人には見えず、次に開いたときもこの結果が出ます。", "Your answers are saved only on this device. Nobody else sees them, and this result will be here next time.")));
   try { if (typeof renderTreeList === "function" && $("#treeList").children.length) { renderTreeList(); if (curGenre && tlPicked) syncTreeList(curGenre); } } catch (e) {}
   const res = el("div", "result");
   const L = el("div"); L.style.cssText = "display:grid;gap:12px;min-width:0";
