@@ -434,7 +434,7 @@ body[data-view] section{padding-top:20px}
 .alb-det{border-top:1px solid rgba(255,255,255,.08);padding-top:6px}
 .alb-det summary{cursor:pointer;font-size:.84rem;font-weight:700;color:var(--temper);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
 .alb-det summary::-webkit-details-marker{display:none}
-.alb-det summary::before{content:"▸";transition:transform .15s}
+.alb-det summary,.alb-def summary{list-style:none}.alb-det summary::before{content:"▸";transition:transform .15s}
 .alb-det[open] summary::before{transform:rotate(90deg)}
 .alb-det dl{display:grid;gap:4px;margin:8px 0 6px}
 .alb-det dt{font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--forge);margin-top:8px}
@@ -811,6 +811,8 @@ html[lang="en"] .tl-row.sel .tl-n::after{content:"selected"}
 .ab-deep{display:grid;gap:6px;margin-top:10px;padding:12px 14px;border:1px solid rgba(156,195,221,.4);border-radius:6px;background:rgba(156,195,221,.06)}
 .ab-deep ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
 .ab-hint{color:var(--ash)}
+.ab-why{margin:2px 0 8px;font-size:.74rem;line-height:1.6;color:#a9a397}
+.view-share{margin:4px 0 10px;display:flex;justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:60;max-width:min(92vw,520px);padding:12px 16px;border-radius:8px;background:#1c1b19;border:1px solid var(--temper);color:var(--chrome);font-weight:700;font-size:.92rem;box-shadow:0 10px 24px rgba(0,0,0,.7);transition:.3s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .fs-hint{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:10px 12px;background:#1c1b19;border:1px solid rgba(156,195,221,.4);border-radius:6px;font-size:.92rem}
@@ -2232,7 +2234,8 @@ function renderAbyss() {
   head.append(lb, el("p", "ab-lv", `Lv.${lv}　${T(steps[lv][1], steps[lv][2])}`));
   const gauge = el("div", "ab-gauge"), fill = el("i"); fill.style.width = `${Math.round(n / total * 100)}%`; gauge.append(fill);
   const meta = el("p", "ab-meta", next ? T(`ジャンル別の入門曲・アルバム ${n}/${total}　次の深さ「${next[1]}」まであと${next[0] - n}`, `Heard ${n}/${total}. ${next[0] - n} more to "${next[2]}"`) : T(`ジャンル別の入門曲・アルバム ${n}/${total}　すべて制覇しました`, `Heard ${n}/${total}. You've heard them all`));
-  box.append(head, gauge, meta);
+  const nAll = ALBUMS.filter(a => HEARD[albKey(a)]).length;
+  box.append(head, gauge, meta, el("p", "ab-why", T(`沼の深さは、ジャンルごとに選んだ入門曲・アルバム${total}件のうち、いくつ聴いたかで決まります。ホームに出ている「${ALBUMS.length}枚のうち${nAll}枚」は、ディスクガイド全体で聴いたアルバムの数です。`, `Your depth counts the ${total} genre starter songs and albums you've heard. The home page's "${nAll} of ${ALBUMS.length}" counts every album in the guide.`)));
   box.append(todaySong(lv));
   box.append(transferBox());
   // deep dive: one less-canonical album you haven't heard opens per level (Lv.1 → 1, up to 5)
@@ -2293,18 +2296,19 @@ const ERAS = ["ROOTS","1970s","1980s","1990s","2000s","2010s–"];
 
 /* ---------- AI: Claude in the page, or hand the question to another AI ---------- */
 let sample = null, claudeDenied = false, curGenre = null, aiResolved = false;
+const IN_CLAUDE = !!window.claude;
 const AIS = {
   chatgpt:   { name:"ChatGPT",    url:q => "https://chatgpt.com/?prompt=" + encodeURIComponent(q), prefill:true },
   gemini:    { name:"Gemini",     url:q => "https://gemini.google.com/app?q=" + encodeURIComponent(q), prefill:false },
   perplexity:{ name:"Perplexity", url:q => "https://www.perplexity.ai/search?q=" + encodeURIComponent(q), prefill:true },
-  claudeai:  { name:"Claude（claude.ai）", url:q => "https://claude.ai/new?q=" + encodeURIComponent(q), prefill:true },
+  claudeai:  { name:IN_CLAUDE ? "Claude（claude.ai）" : "Claude", url:q => "https://claude.ai/new?q=" + encodeURIComponent(q), prefill:true },
   muse:      { name:"Muse", url:q => "https://muse.ai/", prefill:false }
 };
 let aiPick = "auto";
 try { const v = localStorage.getItem("hmm-ai"); if (v === "auto" || AIS[v]) aiPick = v; } catch (e) {}
 // the AI actually used right now: "claude" (in this page) or a key of AIS
 // while Claude availability is still being checked, "auto" stays on Claude (clicks wait for the check)
-const effAI = () => aiPick !== "auto" ? aiPick : (!aiResolved || (sample && !claudeDenied) ? "claude" : "claudeai");
+const effAI = () => aiPick !== "auto" ? aiPick : (!IN_CLAUDE ? "chatgpt" : (!aiResolved || (sample && !claudeDenied) ? "claude" : "claudeai"));
 const aiReady = (async () => {
   await null; // let the rest of the script initialise first
   try {
@@ -2327,13 +2331,13 @@ function refreshAI() {
   if (e === "claude") note.hidden = true;
   else {
     note.hidden = false;
-    const why = aiPick === "auto" ? (claudeDenied ? T("Claudeの利用が許可されていないため、", "Claude is not allowed for this page, so ") : T("claude.aiにサインインしていない（またはこの開き方では使えない）ため、ページ内のClaudeは休んでいます。サインインするとこのページの中で答えが出ます。今は", "You're not signed in to claude.ai (or this view can't run it), so in-page Claude is off. Sign in and Claude answers right here. For now, ")) : "";
+    const why = !IN_CLAUDE ? "" : aiPick === "auto" ? (claudeDenied ? T("Claudeの利用が許可されていないため、", "Claude is not allowed for this page, so ") : T("claude.aiにサインインしていない（またはこの開き方では使えない）ため、ページ内のClaudeは休んでいます。サインインするとこのページの中で答えが出ます。今は", "You're not signed in to claude.ai (or this view can't run it), so in-page Claude is off. Sign in and Claude answers right here. For now, ")) : "";
     note.textContent = LANG === "en"
       ? `${why}AI questions open in ${AIS[e].name}. The question is ${AIS[e].prefill ? "filled in automatically" : "copied for you to paste"} and also copied to your clipboard. Change the AI with "Ask with" above.`
       : `${why}AIは${AIS[e].name}で開きます。質問は自動で${AIS[e].prefill ? "入力され" : "コピーされ（貼り付けて送信）"}、同時にクリップボードにもコピーされます。上の「使うAI」で変えられます。`;
   }
   if (aiPick === "auto" && aiResolved && !sample && e !== "claude") {
-    note.append(" ", ext(el("a", null, T("claude.aiにサインインする", "Sign in to claude.ai")), "https://claude.ai/login"));
+    if (IN_CLAUDE) note.append(" ", ext(el("a", null, T("claude.aiにサインインする", "Sign in to claude.ai")), "https://claude.ai/login"));
     const alt = el("span", "ai-alt", T("　AIを使わずに探すなら：", "  Without AI: "));
     const a1 = el("a", null, T("7つの問いで診断", "the 7-question test")); a1.href = "#quizBox";
     const a2 = el("a", null, T("ふだん聴く音楽から探す", "start from what you already like")); a2.href = "#everyday";
@@ -2396,7 +2400,7 @@ function handoffBox(question, lead) {
     });
     rescue.append(b, st); box.append(rescue);
   }
-  if (aiPick === "auto" && aiResolved && !sample) {
+  if (IN_CLAUDE && aiPick === "auto" && aiResolved && !sample) {
     const signin = el("div", "field");
     const a = ext(el("a", "btn small", T("claude.aiにサインインしてこのページで使う", "Sign in to claude.ai to use Claude on this page")), "https://claude.ai/login");
     signin.append(a, el("span", "disclaimer", T("サインインしたら、このページを再読み込みしてください。以後はページの中でClaudeが答えます。", "After signing in, reload this page. Claude will then answer right here.")));
@@ -2857,7 +2861,7 @@ function renderPanel(g) {
 /* ---------- deep dive modal ---------- */
 const overlay = $("#overlay"); let lastFocus = null, ddCtl = null;
 function openModal(title, eye) { lastFocus = document.activeElement; $("#mTitle").textContent = title; { const me = $("#mEye"); if (me) me.textContent = eye || "AI Deep Dive"; } $("#mBody").classList.remove("scene-body"); overlay.hidden = false; $("#mClose").focus(); }
-function closeModal() { overlay.hidden = true; setParam("s", null); if (ddCtl) { ddCtl.abort(); ddCtl = null; } if (lastFocus) lastFocus.focus(); }
+function closeModal() { overlay.hidden = true; setParam("s", null); if (!albSheet || albSheet.hidden) titleBack(); if (ddCtl) { ddCtl.abort(); ddCtl = null; } if (lastFocus) lastFocus.focus(); }
 $("#mClose").addEventListener("click", closeModal);
 overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
@@ -4869,9 +4873,10 @@ function albDetail(a) {
   hb.addEventListener("click", () => { document.querySelectorAll(`.atile[data-s="${albSlug(a)}"]`).forEach(t => t.classList.toggle("is-heard", !!HEARD[key])); });
   // listen buttons side by side: Apple Music (with its official artwork) and the service picked in "▶ Play on"
   const cv = coverOf(a), svcSel = $("#svcSel"), svcName = svcSel ? svcSel.options[svcSel.selectedIndex].textContent : "";
-  const other = play(el("a", "btn small" + (cv ? " steel" : ""), cv ? T(`${svcName}で聴く`, `Listen on ${svcName}`) : T("聴く", "Listen")), `${art} ${ttl} album`);
+  const other = play(el("a", "btn small", cv ? T(`${svcName}で聴く`, `Listen on ${svcName}`) : T("聴く", "Listen")), `${art} ${ttl} album`);
   if (cv && svcSel && svcSel.value !== "apple") {
-    const am = el("a", "btn small am-out", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, other, hb);
+    // the service picked in "Play on" comes first and stands out; Apple Music (where the cover comes from) second
+    const am = el("a", "btn small steel am-out", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(other, am, hb);
   } else if (cv) { const am = el("a", "btn small am-out", T("Apple Musicで聴く", "Listen on Apple Music")); am.href = cv.url; am.target = "_blank"; am.rel = "noopener"; acts.append(am, hb); }
   else acts.append(other, hb);
   acts.append(shareBtn(SITE_URL + "a/" + albSlug(a) + ".html", `${ttl} / ${art}（${yr}）`));
@@ -4924,6 +4929,10 @@ const albChunk = a => { const k = a[0] + "|" + a[1]; let h = 5381; for (let i = 
 // links you can send: /a/<album>.html and /s/<situation>.html carry a preview card, then open the page here
 const SITE_URL = "https://heavymetal-mv.github.io/";
 function setParam(k, v) { try { const u = new URL(location.href); ["a", "s"].forEach(x => u.searchParams.delete(x)); if (v) u.searchParams.set(k, v); history.replaceState(history.state, "", u.pathname + (u.search || "") ); } catch (e) {} }
+// tab title while a sheet or pop-up is open; restored when it closes
+let TITLE_UNDER = null;
+function titleOver(nm) { if (TITLE_UNDER === null) TITLE_UNDER = document.title; document.title = `${nm} | ${T("ヘヴィメタルディスクガイド", "Heavy Metal Disc Guide")}`; }
+function titleBack() { if (TITLE_UNDER !== null) { document.title = TITLE_UNDER; TITLE_UNDER = null; } }
 function shareBtn(url, title) {
   const b = el("button", "btn small steel share-btn", T("🔗 共有", "🔗 Share")); b.type = "button";
   b.addEventListener("click", async () => { track("share/" + url.replace(SITE_URL, ""));
@@ -4950,14 +4959,14 @@ function openAlbum(slug) {
   const back = sh.querySelector(".asheet-back"); back.hidden = albStack.length < 2 && !RETURN_TO; back.textContent = albStack.length < 2 && RETURN_TO ? T(`← ${RETURN_TO.label}`, `← ${RETURN_TO.label}`) : T("← 前の盤", "← Back");
   sh.querySelector(".tsheet-x:not(.asheet-back)").textContent = T("✕ 閉じる", "✕ Close");
   if (sh.hidden) { sh.hidden = false; document.documentElement.classList.add("sheet-open"); }
-  setParam("a", slug);
+  setParam("a", slug); titleOver(`${a[1]} / ${a[0]}`);
   try { localStorage.setItem("hmm-albpos", slug); const rc = JSON.parse(localStorage.getItem("hmm-recent") || "[]").filter(x => x !== slug); rc.unshift(slug); localStorage.setItem("hmm-recent", JSON.stringify(rc.slice(0, 12))); } catch (e) {}
   sh.querySelector(".tsheet-x:not(.asheet-back)").focus({ preventScroll: true });
   return true;
 }
 function closeAlbum(keepStack) {
   if (!albSheet || albSheet.hidden) return;
-  albSheet.hidden = true; setParam("a", null); if (!(sheetEl && !sheetEl.hidden)) document.documentElement.classList.remove("sheet-open");
+  albSheet.hidden = true; setParam("a", null); if (overlay.hidden) titleBack(); else { const mt = $("#mTitle"); if (mt) document.title = `${mt.textContent} | ${T("ヘヴィメタルディスクガイド", "Heavy Metal Disc Guide")}`; } if (!(sheetEl && !sheetEl.hidden)) document.documentElement.classList.remove("sheet-open");
   const last = albStack[albStack.length - 1]; if (keepStack !== true) albStack.length = 0;
   const t = last && document.querySelector(`#albumBox .alb-grid .atile[data-s="${last}"]`);
   if (t) { t.focus({ preventScroll: true }); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }
@@ -5179,7 +5188,7 @@ function aiPicker() {
   [...main.options].forEach(o => { const n = document.createElement("option"); n.value = o.value; n.textContent = o.textContent; sel.append(n); });
   sel.value = main.value;
   sel.addEventListener("change", () => { main.value = sel.value; main.dispatchEvent(new Event("change", { bubbles: true })); document.querySelectorAll(".ai-on select").forEach(x => { x.value = sel.value; }); });
-  wrap.append(sel, el("small", "ai-on-n", T("Claudeを使っていなくても、ChatGPT・Gemini・Perplexityを選べば使えます。", "No Claude account? Pick ChatGPT, Gemini or Perplexity.")));
+  wrap.append(sel, el("small", "ai-on-n", IN_CLAUDE ? T("Claudeを使っていなくても、ChatGPT・Gemini・Perplexityを選べば使えます。", "No Claude account? Pick ChatGPT, Gemini or Perplexity.") : T("質問はお使いのAIアプリで開きます。アカウントがなくても使えるAIもあります。", "Questions open in the AI app you choose. Some work without an account.")));
   return wrap;
 }
 function mountAiPicker() { const h = $("#aiPickHost"); if (h) h.replaceChildren(aiPicker()); }
@@ -5301,7 +5310,7 @@ const isNew = a => Date.now() < NEW_ADD.until && ALBUMS.indexOf(a) >= NEW_ADD.fr
 let RETURN_TO = null;
 function openScene(id) {
   const sc = SCENES.find(x => x.id === id); if (!sc) return; track("scene/" + id);
-  openModal(T(sc.j, sc.e), sc.story ? T("今週の物語", "Story of the week") : T("場面から探す", "By situation")); const body = $("#mBody"); body.replaceChildren(); body.classList.add("scene-body");
+  openModal(T(sc.j, sc.e), sc.story ? T("今週の物語", "Story of the week") : sc.id === "start" ? T("入門", "Start here") : T("場面から探す", "By situation")); titleOver(T(sc.j, sc.e)); const body = $("#mBody"); body.replaceChildren(); body.classList.add("scene-body");
   body.append(el("p", "scene-lead", T(sc.ej, sc.ee)));
   const find = k => { const [ar, ti] = k.split("|"); return ALBUMS.find(a => a[0] === ar && a[1] === ti); };
   const leave = () => { RETURN_TO = { label: T(sc.j, sc.e), fn: () => openScene(id) }; closeModal(); };
@@ -5960,7 +5969,7 @@ function showView(id, fromPop) {
   ensureRendered(id === "history-en" ? "history" : id);
   if (id === "history" || id === "history-en") id = LANG === "en" ? "history-en" : "history";
   const target = id === "hub" ? null : document.getElementById(id);
-  if (id !== "hub" && !target) id = "hub";
+  if (id !== "hub" && !target) { id = "hub"; if (fromPop !== true) toast(T("そのページは見つかりませんでした。ホームを表示しています。", "That page wasn't found, so here's the home page.")); }
   document.body.dataset.view = id;
   document.querySelectorAll("main > section").forEach(sec => {
     const on = sec.id === id; sec.classList.toggle("vw-off", !on);
@@ -5976,6 +5985,12 @@ function showView(id, fromPop) {
   { const up = { reads: "hub", quiz: "hub", mine: "hub", enjoy: "hub", fest: "reads", col: "reads", col2: "reads", col3: "reads", col4: "reads" }[id];
     if (up && target) { let bb = target.querySelector(":scope > .view-back"); if (!bb) { bb = el("button", "view-back"); bb.type = "button"; target.prepend(bb); bb.addEventListener("click", () => { showView(bb.dataset.up); window.scrollTo({ top: 0, behavior: "instant" }); }); }
       bb.dataset.up = up; bb.textContent = up === "hub" ? T("← ホームへ", "← Home") : T("← 読みもの一覧へ", "← All reads"); } }
+  // pages without their own share button get one under the heading (link = ?v=<id>)
+  if (target && ["history", "history-en", "tree", "quiz", "reads", "albums", "bands", "people", "glossary", "enjoy"].includes(id) && !target.querySelector(":scope .view-share")) {
+    const h = target.querySelector("h2"), w = el("div", "view-share"), vid = id === "history-en" ? "history" : id;
+    w.append(shareBtn(SITE_URL + "?v=" + vid, document.title));
+    if (h && h.parentNode) h.parentNode.insertBefore(w, h.nextSibling); else target.prepend(w);
+  }
   if (DICT.includes(id)) { try { localStorage.setItem("hmm-dict", id); } catch (e) {} }
   if (id === "albums" && albumResume) requestAnimationFrame(() => albumResume());
   if (id === "hub" && typeof renderWeekly === "function") { if (UIV2) renderHub(); else renderWeekly(); }
@@ -6284,7 +6299,7 @@ function newsList() {
 
 /* ---------- AI selector ---------- */
 (() => {
-  const sel = $("#aiSel"); sel.value = aiPick;
+  const sel = $("#aiSel"); if (!IN_CLAUDE) { const o = sel.querySelector('option[value="auto"]'); if (o) o.textContent = T("おまかせ（ChatGPT）", "Auto (ChatGPT)"); const c = sel.querySelector('option[value="claudeai"]'); if (c) c.textContent = "Claude"; } sel.value = aiPick;
   sel.addEventListener("change", () => {
     aiPick = sel.value === "auto" || AIS[sel.value] ? sel.value : "auto";
     try { localStorage.setItem("hmm-ai", aiPick); } catch (e) {}
@@ -6312,7 +6327,7 @@ const I18N = [
   [".hero .lede", "Curious about metal but not sure where to start? Used to listen and want to know what happened since? This guide shows, album by album, where each record came from and where it led."],
   ["#backBtn", "← Top"],
   ['nav.top a[href^="#history"] span', "History"], ['nav.top a[href="#tree"] span', "Tree"], ['nav.top a[href="#quiz"] span', "Find"], ['nav.top a[href="#dict"] span', "Dictionary"], ['nav.top a[href="#mine"] span', "Mine"],  ['nav.top a[href="#albums"] span', "Albums"],  ["#mine .sec-head h2", "My Abyss"], ["#mine .sec-head .lede", "Your listening log, today's track, cleared genres and moving to another device."],
-  ['label[for="svcSel"] .svc-l', "Play on"], ['label[for="fsSel"] .svc-l', "Text"], ["#setClose", "✕ Close"], ['#fsSel option[value="n"]', "Standard"], ['#fsSel option[value="l"]', "Large"], ['#aiSel option[value="auto"]', "Claude (auto)"],
+  ['label[for="svcSel"] .svc-l', "Play on"], ['label[for="fsSel"] .svc-l', "Text"], ["#setClose", "✕ Close"], ['#fsSel option[value="n"]', "Standard"], ['#fsSel option[value="l"]', "Large"], ['#aiSel option[value="auto"]', IN_CLAUDE ? "Claude (auto)" : "Auto (ChatGPT)"],
   ["#tree .sec-head h2", "Metal Family Tree"], ["#srcSum", "Sources and references"], ["#aboutTxt", "An independent disc guide, made in the hope of turning even one more person into a metal fan. Facts are checked against sources; what cannot be checked is left out."], ["#aboutFix", "Report an error or send feedback ↗"],
   ["#tree .sec-head .lede", "Follow how the genres connect, era by era. Tap a genre for three starter songs, its influences and what grew from it."],
   ["#treeScrollHint", "On narrow screens you can scroll sideways."],
@@ -6474,7 +6489,8 @@ renderHub(); showView("hub", true);
   else if (qr && READS.some(x => x.id === qr)) { track("arrive/read/" + qr, true); setTimeout(() => { showView(qr); toTop(); }, 0); }
   else if (qs && SCENES.some(x => x.id === qs)) { track("arrive/scene/" + qs, true); setTimeout(() => openScene(qs), 0); }
   else { let qv = null; try { qv = new URLSearchParams(location.search).get("v"); } catch (e) {}
-    if (qv && (document.getElementById(qv) || qv === "history")) { track("arrive/view/" + qv, true); setTimeout(() => { showView(qv); toTop(); }, 0); } } }
+    if (qv && (document.getElementById(qv) || qv === "history")) { track("arrive/view/" + qv, true); setTimeout(() => { showView(qv); toTop(); }, 0); }
+    else if (qv || qa || qs || qr) { track("arrive/bad", true); setTimeout(() => toast(qa ? T("そのアルバムは見つかりませんでした。ホームを表示しています。", "That album wasn't found, so here's the home page.") : T("そのページは見つかりませんでした。ホームを表示しています。", "That page wasn't found, so here's the home page.")), 400); } } }
 toTop(); requestAnimationFrame(toTop);
 window.addEventListener("load", () => { toTop(); setTimeout(toTop, 120); }, { once: true });
 renderQuiz();
