@@ -263,7 +263,7 @@ cite{font-style:normal}
 .why .src{font-size:.78rem}
 .why .wk{font-size:.76rem;color:var(--ash)}
 .term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline wavy var(--brass);text-decoration-thickness:1px;text-underline-offset:4px}
-.term::after{content:"?";display:inline-block;margin-left:2px;width:1.05em;height:1.05em;line-height:1.05em;text-align:center;font-size:.62em;font-weight:700;vertical-align:.45em;border-radius:50%;color:#1a1400;background:var(--brass)}
+.term::after{content:"?";display:inline-block;margin-left:3px;margin-right:2px;width:1.05em;height:1.05em;line-height:1.05em;text-align:center;font-size:.62em;font-weight:700;vertical-align:.45em;border-radius:50%;color:#1a1400;background:var(--brass)}
 .term:hover{color:var(--brass)}
 .termpop{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 32px));z-index:60;display:grid;gap:10px;padding:20px 22px}
 .tp-head{display:flex;justify-content:space-between;align-items:start;gap:10px}
@@ -2988,6 +2988,7 @@ function compute() {
 }
 
 function renderQuiz() {
+  { const f = $("#fl0"); if (f) f.textContent = T(`7つの問いに答えると、${QUIZ_G.length}のジャンルからあなたの音楽的な座標に最も近いものを選び出す。`, `Answer seven questions and we'll pick, from ${QUIZ_G.length} genres, the ones closest to your musical coordinates.`); }
   const box = $("#quizBox"); box.replaceChildren();
   if (radarChart) { radarChart.destroy(); radarChart = null; }
   if (qi >= Q.length) return renderResult(box);
@@ -5323,7 +5324,7 @@ function renderHomeV2(box) {
     hd.append(el("h1", null, T("ヘヴィメタルディスクガイド", "A heavy metal disc guide")),
       el("p", "v2-tag", T("知るほど、聴きたくなる。", "The more you know, the more you want to hear.")));
     const nb = (typeof BAND_DB !== "undefined" ? BAND_DB.length : 0), stt = el("div", "v2-scale");
-    [[ALBUMS.length, T("枚のアルバム解説", "albums, with notes")], [nb, T("組のバンド辞典", "bands in the A–Z")], [(typeof PEOPLE !== "undefined" ? PEOPLE.length : 0), T("人の人物辞典", "people in Who's Who")]].forEach(([v, l]) => { if (v) { const sp = el("span"); sp.append(el("b", null, String(v)), l); stt.append(sp); } });
+    [[ALBUMS.length, T("枚のアルバム解説", "albums, with notes")], [nb, T("組のバンド辞典", "bands in the A–Z")], [(typeof PEOPLE !== "undefined" ? PEOPLE.reduce((n, x) => n + String(x.nj || "").split("／").length, 0) : 0), T("人の人物辞典", "people in Who's Who")]].forEach(([v, l]) => { if (v) { const sp = el("span"); sp.append(el("b", null, String(v)), l); stt.append(sp); } });
     hd.append(stt);
     box.append(hd); }
   const startSec = () => {
@@ -5331,7 +5332,7 @@ function renderHomeV2(box) {
   const ways = el("div", "v2-ways");
   const way = (ic, k, b, fn) => { const w = el("button", "v2-way"); w.type = "button"; w.append(el("span", "v2-way-i", ic), el("b", null, k), el("span", null, b)); w.addEventListener("click", () => { track("home/way/" + k); fn(); }); ways.append(w); };
   way("★", T("はじめての10枚", "Your first ten"), T("時代もジャンルも違う10枚から", "Ten albums, ten directions"), () => openScene("start"));
-  way("?", T("7問で好みを診断", "7-question test"), T("26ジャンルから近いものを", "Your nearest of 26 genres"), () => { location.hash = "quiz"; openSec("quiz"); });
+  way("?", T("7問で好みを診断", "7-question test"), T(`${QUIZ_G.length}ジャンルから近いものを`, `Your nearest of ${QUIZ_G.length} genres`), () => { location.hash = "quiz"; openSec("quiz"); });
   way("↺", T("昔聴いてた人へ", "Coming back?"), T("あの頃のバンドの今と、新しい顔ぶれ", "Old favourites now, and the new names"), () => openScene("back"));
   st.append(ways);
   const chips = el("div", "v2-scenes"); chips.append(el("span", "v2-k", T("場面から探す", "By situation")));
